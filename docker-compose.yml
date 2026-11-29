@@ -25,6 +25,45 @@ services:
       - ./config:/etc/odoo
       - ./addons:/mnt/extra-addons
 
+  # Bắt email gửi từ Odoo để demo (SMTP: host mailpit, port 1025; giao diện http://localhost:8025)
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+
+  # Website WordPress + WooCommerce: http://localhost:8081 (đổi cổng bằng WP_PORT trong .env); gọi Odoo tại http://odoo:8069
+  wp-db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: ${WP_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD}
+    volumes:
+      - wp-db-data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6
+    restart: unless-stopped
+    depends_on:
+      - wp-db
+    ports:
+      - "${WP_PORT:-8081}:80"
+    environment:
+      WORDPRESS_DB_HOST: wp-db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp-data:/var/www/html
+
 volumes:
   db-data:
   odoo-data:
+  wp-db-data:
+  wp-data:
