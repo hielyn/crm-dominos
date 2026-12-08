@@ -48,3 +48,38 @@ Hạn nộp: 16/11. Mỗi phiên ghi: mục tiêu, đã làm, kết quả/file, 
 - Kế tiếp: sau khi nhóm chốt, quay lại Bước 3 và soạn QT-04.
 - [Phiên 2, Bước 3b - ĐẠT] Chốt nền tảng: Odoo Community 17.0 + OCA helpdesk_mgmt (đã cài thành công, addons/oca-helpdesk). Cập nhật README, config/odoo.conf (addons_path). Việc kế: sửa mục 5.3 tài liệu quy trình (bỏ Helpdesk Enterprise), quay lại Bước 3 (user/phân quyền, chờ xác nhận 5 user + quy ước email).
 
+### Phiên làm việc ngày 08/12/2026 — Hoàn thiện Dataset v2 & Kiểm chứng RFM trên Odoo (Trần Hoàng Ngọc Lan)
+* **Nhánh Git:** `lan/dataset-sauloyalty`
+* **Cập nhật dữ liệu (`data/`):**
+  * Bổ sung 12 đơn hàng kênh sàn (`DH0249`–`DH0260` qua `3c_sale_orders_SAN.csv`), gồm 4 đơn khách vãng lai sàn gắn với 2 tài khoản chung `KH061` (Khách Grab) và `KH062` (Khách Shopee).
+  * Tính hạng thành viên và điểm tích lũy (1 điểm = 10.000 VNĐ) cho 60 khách hàng cá nhân (`Kim Cương`: 8, `Vàng`: 15, `Bạc`: 37), xuất tệp `2_partners_v2.csv`.
+  * Chuẩn hóa trạng thái 4 giỏ hàng bỏ quên vãng lai (`AB001`, `AB002`, `AB003`, `AB006`) với `da_quay_lai_mua = Không`.
+  * Cập nhật tài liệu mô tả bộ dữ liệu tại `data/README.md`.
+* **Kiểm chứng trên Odoo 17.0 (`100.95.96.10:8069`):**
+  * Tạo 4 trường tùy chỉnh (`x_dom_birthday`, `x_dom_tier`, `x_dom_fav_food`, `x_dom_pref_channel`) trên `res.partner` và import thành công 62 liên hệ.
+  * Import và xác nhận toàn bộ **260 đơn bán hàng** (tổng doanh thu **106.681.300 VNĐ**).
+  * Chạy tác vụ `Dominos: Tính RFM và gán phân khúc khách hàng` (`_cron_compute_rfm`) và xác nhận dữ liệu hiển thị chính xác trên **Báo cáo RFM**.
+
+  ## Phiên làm việc ngày 08/12/2026 — Kiểm thử ca biên RFM & Sửa lỗi đồng hạng điểm (Nhánh `lan/fix-rfm`)
+
+- **Người thực hiện:** Trần Hoàng Ngọc Lan (Vai trò B — Data & Analytics Specialist)
+- **Nhánh làm việc:** `lan/fix-rfm` (tách từ `main`, không push trực tiếp lên `main`)
+- **Tham số mốc đối chiếu:** `dominos_report.as_of_date = 2026-12-08`
+
+### 1. Chuẩn hóa tài liệu module `dominos_report`
+- Đổi tên tệp hướng dẫn từ `addons/dominos_report/rfm-README.md` sang `addons/dominos_report/README.md` và đối chiếu khớp cấu trúc 8 tệp thực tế của module.
+- **Commit:** `9c1dfbd` (`docs(dominos_report): rename rfm-README.md to README.md and verify directory tree`).
+
+### 2. Kiểm thử thực tế và ca biên trên Odoo (`100.95.96.10:8069`)
+- Tạo 4 khách hàng kiểm thử ca biên và cập nhật `date_order` (trạng thái `sale`) lùi tương ứng 29, 30, 60, 61 ngày so với mốc `2026-12-08`:
+  - `Test Biên 29 ngày` (`2026-11-09 10:00:00`) $\rightarrow$ Phân khúc **Mới** (`new`).
+  - `Test Biên 30 ngày` (`2026-11-08 10:00:00`) $\rightarrow$ Phân khúc **At-risk (30-60 ngày)** (`at_risk`).
+  - `Test Biên 60 ngày` (`2026-10-09 10:00:00`) $\rightarrow$ Phân khúc **At-risk (30-60 ngày)** (`at_risk`).
+  - `Test Biên 61 ngày` (`2026-10-08 10:00:00`) $\rightarrow$ Phân khúc **Không mua lại** (`lost`).
+- Tạo thêm 1 đơn ở trạng thái **Báo giá (`draft`)** cho `Test Biên 29 ngày`: xác nhận tác vụ `_cron_compute_rfm` loại trừ đúng đơn nháp (`x_dom_rfm_order_count = 1`).
+- Ghi nhận hiện tượng trước khi sửa code: các khách hàng có cùng giá trị gốc (ví dụ cùng `1` đơn hàng) bị chấm lệch điểm ngũ phân vị do chia nhóm trực tiếp theo chỉ số mảng `idx` sau khi sắp xếp.
+
+### 3. Sửa lỗi xử lý đồng hạng điểm R/F/M bằng `bisect_left`
+- Cập nhật hàm `_cron_compute_rfm` trong `addons/dominos_report/models/res_partner.py`: sử dụng `bisect.bisect_left` trên danh sách giá trị đã sắp xếp (`r_values`, `f_values`, `m_values`) để các khách hàng có cùng chỉ số gốc R, F, hoặc M nhận chung một mức điểm (1–5).
+- Kiểm tra cú pháp bằng `python -m py_compile addons/dominos_report/models/res_partner.py` (không phát sinh lỗi).
+- **Commit:** `fa7c239` (`fix(dominos_report): handle tied R/F/M scores consistently using bisect_left`).
