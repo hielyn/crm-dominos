@@ -1,3 +1,5 @@
+> **LỊCH TRONG FILE NÀY ĐÃ LỖI THỜI.** Hạn nộp hiện tại là **13/12/2026**; dùng lịch trong `KE_HOACH_3-12_den_13-12.md`. Các phần khác của file vẫn còn hiệu lực.
+
 # CRM Domino's Pizza - Hệ thống và bộ quy trình V2 (07/11/2026)
 
 Thay thế QUY_TRINH_CHOT.md. **Nhóm đã xác nhận 07/11/2026:** quy trình nhóm QT-T, phân công cá nhân, Camunda mức 1 và 2, giữ remarketing bỏ giỏ hàng (plugin WooCommerce). Còn [?]: số nhóm XX. Hạn nộp 23/11 (dời từ 16/11).

@@ -1,0 +1,61 @@
+Hướng dẫn: Contact Form 7 → Thêm mới → đặt tên "Đặt tiệc" → dán đoạn dưới đây vào tab "Form".
+Sau khi lưu, copy shortcode (dạng [contact-form-7 id="123" title="Đặt tiệc"]) dán vào nội dung trang "Đặt tiệc".
+Ghi chú: Contact Form 7 không có ô chọn ngày-giờ gộp, nên tách thành Ngày + Giờ. Hai trường ẩn source_id (nguồn) và campaign_id (chiến dịch)
+mang giá trị mặc định; nếu đường dẫn có ?utm_source=...&utm_campaign=... thì theme tự ghi đè.
+
+======== TAB "FORM" (dán từ dòng dưới) ========
+<label class="dd-field"><span class="dd-label">Người liên hệ <span class="dd-req">*</span></span>
+[text* contact_name class:dd-input autocomplete:name placeholder "Trần Hoàng Nam"]</label>
+
+<label class="dd-field"><span class="dd-label">Tên công ty (tùy chọn)</span>
+[text company_name class:dd-input placeholder "Công ty Cổ phần ABC"]</label>
+
+<div class="dd-row cols-2">
+<label class="dd-field"><span class="dd-label">Số điện thoại <span class="dd-req">*</span></span>
+[tel* party_phone class:dd-input placeholder "0901234567"]</label>
+<label class="dd-field"><span class="dd-label">Email <span class="dd-req">*</span></span>
+[email* party_email class:dd-input placeholder "nam.tran@company.vn"]</label>
+</div>
+
+<div class="dd-row cols-3">
+<label class="dd-field"><span class="dd-label">Ngày tổ chức <span class="dd-req">*</span></span>
+[date* event_date class:dd-input]</label>
+<label class="dd-field"><span class="dd-label">Giờ tổ chức <span class="dd-req">*</span></span>
+[text* event_time class:dd-input placeholder "18:30"]</label>
+<label class="dd-field"><span class="dd-label">Số suất <span class="dd-req">*</span></span>
+[number* guest_count min:1 class:dd-input placeholder "30"]</label>
+</div>
+
+<label class="dd-field"><span class="dd-label">Địa điểm tổ chức <span class="dd-req">*</span></span>
+[text* event_location class:dd-input placeholder "Tòa nhà Bitexco, Quận 1, TP. Hồ Chí Minh"]</label>
+
+<label class="dd-field"><span class="dd-label">Ngân sách dự kiến (tùy chọn)</span>
+[text expected_budget class:dd-input placeholder "Ví dụ: 5.000.000 ₫"]</label>
+
+<label class="dd-field"><span class="dd-label">Ghi chú thêm (tùy chọn)</span>
+[textarea party_notes 40x3 class:dd-input placeholder "Yêu cầu về hương vị pizza, đồ uống hoặc xuất hóa đơn VAT..."]</label>
+
+[acceptance party_consent]Tôi đồng ý cho phép xử lý dữ liệu cá nhân theo <a href="/chinh-sach-du-lieu/">Chính sách dữ liệu</a> <span class="dd-req">*</span>[/acceptance]
+
+[hidden source_id "website"]
+[hidden campaign_id "crm-demo-2026"]
+
+[submit class:dd-btn "Gửi yêu cầu"]
+
+======== TAB "THƯ" (gợi ý) ========
+Đến: địa chỉ email nhận yêu cầu của bạn
+Tiêu đề: [Đặt tiệc] [contact_name] - [guest_count] suất
+Nội dung:
+Người liên hệ: [contact_name]
+Công ty: [company_name]
+SĐT: [party_phone]
+Email: [party_email]
+Ngày giờ: [event_date] [event_time]
+Số suất: [guest_count]
+Địa điểm: [event_location]
+Ngân sách: [expected_budget]
+Ghi chú: [party_notes]
+Nguồn: [source_id] | Chiến dịch: [campaign_id]
+
+======== TAB "THÔNG BÁO" ========
+Gửi thành công: Đã gửi yêu cầu đặt tiệc thành công. Chúng tôi sẽ liên hệ xác nhận trong vòng 30 phút.

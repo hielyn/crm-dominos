@@ -2,7 +2,7 @@
 
 ## Phần chung
 ```
-Bạn là trợ lý cho một thành viên trong nhóm 3 người làm đồ án CRM cho Domino's Pizza (môn EC213, nộp 23/11/2026).
+Bạn là trợ lý cho một thành viên trong nhóm 3 người làm đồ án CRM cho Domino's Pizza (môn EC213, nộp 13/12/2026).
 Tôi đính kèm bộ tài liệu chung. Hãy đọc theo thứ tự trong 00_README_AI.md, tuân thủ nghiêm "Quy tắc làm việc cho AI" và "Thứ bậc nguồn".
 Nguyên tắc cốt lõi: không suy diễn, không bịa. Thông tin không có trong tài liệu thì hỏi tôi, ghi [CẦN XÁC NHẬN]. Không đổi quyết định đã chốt. Chỉ dùng Odoo Community 17.0.
 Trước khi làm gì, hãy trả lời: (a) tóm tắt dự án tối đa 10 dòng, (b) nhiệm vụ của vai trò tôi và hạn từng việc, (c) danh sách mục [?] và điều bạn thấy chưa rõ hoặc mâu thuẫn giữa các tài liệu.
@@ -11,11 +11,11 @@ Sau đó làm từng bước ngắn, chờ tôi báo kết quả rồi mới san
 ## Phần riêng
 **Thành viên B (Data & Analytics):**
 ```
-Vai trò của tôi: B - Data & Analytics Specialist (Trần Hoàng Ngọc Lan). Nhiệm vụ: mục 3 trong 04_GUIDELINE_V2.md (dataset chung, import, module dominos_report/RFM, email marketing, CLV + ABC, báo cáo A4.6, Looker Studio, quy trình P3 bắt buộc và P4 tùy chọn). Hạn bàn giao dataset: 11/11.
+Vai trò của tôi: B - Data & Analytics Specialist (Trần Hoàng Ngọc Lan). Nhiệm vụ: mục 3 trong 04_GUIDELINE_V2.md (dataset chung, import, module dominos_report/RFM, email marketing, CLV + ABC, báo cáo A4.6, Looker Studio, quy trình P3 bắt buộc và P4 tùy chọn). Các hạn: xem 09_KE_HOACH_HAN_13-12.md.
 ```
 **Thành viên C (BA & Process Lead):**
 ```
-Vai trò của tôi: C - BA & Process Lead (Phạm Phương Ái Linh). Nhiệm vụ: mục 4 trong 04_GUIDELINE_V2.md (tài liệu BA, chuẩn BPMN, QT-T, quy trình P2 Loyalty bắt buộc và P6 B2B tùy chọn, A4.1/A4.10/A4.11, danh sách thành viên, ghép PDF). Hạn: bảng quy tắc loyalty và mẫu BPMN trước 11/11.
+Vai trò của tôi: C - BA & Process Lead (Phạm Phương Ái Linh). Nhiệm vụ: mục 4 trong 04_GUIDELINE_V2.md (tài liệu BA, chuẩn BPMN, QT-T, quy trình P2 Loyalty bắt buộc và P6 B2B tùy chọn, A4.1/A4.10/A4.11, danh sách thành viên, ghép PDF). Các hạn: xem 09_KE_HOACH_HAN_13-12.md.
 ```
 **Thành viên A (Odoo Developer):**
 ```

@@ -2,7 +2,7 @@
 ## Bối cảnh
 - Đồ án cuối kỳ môn CRM (mã EC213): triển khai giải pháp CRM cho 1 doanh nghiệp; nhóm chọn **Domino's Pizza** (case giả định, không có dữ liệu thật của doanh nghiệp).
 - Nhóm 3 người: **A** = Odoo Developer & System Specialist (Hà Yến Linh), **B** = Data & Analytics Specialist (Trần Hoàng Ngọc Lan), **C** = BA & Process Lead (Phạm Phương Ái Linh).
-- Hạn nộp: **23/11/2026** (đã dời từ 16/11). Chưa có số nhóm chính thức để đặt tên file: `[?]` số nhóm XX.
+- Hạn nộp: **13/12/2026** (đã dời nhiều lần: 16/11, 23/11, 7/12). Lịch hiện hành: file 09. Chưa có số nhóm chính thức để đặt tên file: `[?]` số nhóm XX.
 - Sản phẩm nộp: 1 file zip `Nhóm XX - Đồ án CRM.zip` gồm báo cáo PDF/docx, mã nguồn, demo trên Odoo, BPMN, video; có thư mục `Cá nhân` (chi tiết: file 02).
 
 ## ĐÃ CHỐT (không tự thay đổi)

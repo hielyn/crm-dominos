@@ -1,3 +1,5 @@
+> **LỊCH TRONG FILE NÀY ĐÃ LỖI THỜI.** Hạn nộp hiện tại là **13/12/2026**; dùng lịch trong `KE_HOACH_3-12_den_13-12.md`. Các phần khác của file vẫn còn hiệu lực.
+
 # GUIDELINE V2 - Đồ án CRM Domino's Pizza (cập nhật 07/11/2026, nộp 23/11)
 
 Thay thế phần "Guideline chi tiết" của CRM TỔNG 4. Ký hiệu: **(BB)** bắt buộc, **(TC)** tùy chọn khi còn thời gian. Mục [?] chờ nhóm chốt.

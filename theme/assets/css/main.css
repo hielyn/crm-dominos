@@ -1,0 +1,63 @@
+/* Domino Demo – CSS bổ sung (phần lớn giao diện dùng Tailwind CDN). Nền trắng, chữ đen cho các khối chung. */
+
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+	display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box;
+	overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+}
+
+/* Khung nội dung do shortcode WooCommerce tạo (Giỏ hàng, Thanh toán, Cảm ơn) */
+.woocommerce { display: flex; flex-direction: column; gap: 16px; }
+
+/* Ẩn liên kết "Xem giỏ hàng" mặc định của Woo sau khi thêm món (đã có thông báo nhỏ ở góc màn hình) */
+.added_to_cart { display: none !important; }
+.add_to_cart_button.loading { opacity: .6; pointer-events: none; }
+
+/* Thông báo WooCommerce */
+.woocommerce-notices-wrapper { display: flex; flex-direction: column; gap: 8px; }
+.woocommerce-message, .woocommerce-info, .woocommerce-error {
+	list-style: none; margin: 0; padding: 12px 16px; border-radius: 8px;
+	border: 1px solid #C1C7D0; background: #FFFFFF; color: #191C1F; font-size: 16px; line-height: 22px;
+}
+.woocommerce-message { border-color: #15803D; }
+.woocommerce-error { border-color: #BA1A1A; background: #FFDAD6; color: #93000A; }
+.woocommerce-message a, .woocommerce-info a, .woocommerce-error a { text-decoration: underline; color: #004269; }
+.woocommerce-error li + li { margin-top: 4px; }
+
+/* Lỗi nhập liệu ngay cạnh trường (thanh toán) – WooCommerce thêm class woocommerce-invalid khi trường sai */
+.dd-err { display: none; }
+.woocommerce-invalid .dd-err { display: block; }
+.woocommerce-invalid input, .woocommerce-invalid textarea { border-color: #BA1A1A; }
+
+/* Ô số lượng: bỏ mũi tên tăng/giảm mặc định của trình duyệt (đã có nút +/−) */
+input.item-qty::-webkit-outer-spin-button, input.item-qty::-webkit-inner-spin-button,
+#product-qty::-webkit-outer-spin-button, #product-qty::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input.item-qty, #product-qty { -moz-appearance: textfield; appearance: textfield; }
+
+/* ---------- Form Đặt tiệc (Contact Form 7) ---------- */
+.dd-form .wpcf7 form { display: flex; flex-direction: column; gap: 16px; }
+.dd-form .dd-field { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.dd-form .dd-row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .dd-form .dd-row.cols-2 { grid-template-columns: 1fr 1fr; } .dd-form .dd-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; } }
+.dd-form .dd-label { font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 14px; line-height: 18px; color: #191C1F; }
+.dd-form .dd-req { color: #BA002A; }
+.dd-form .wpcf7-form-control-wrap { display: block; }
+.dd-form .dd-input {
+	width: 100%; min-height: 44px; padding: 10px 12px; background: #FFFFFF; color: #191C1F;
+	border: 1px solid #717880; border-radius: 8px; font-family: "Alata", sans-serif; font-size: 16px; line-height: 22px;
+}
+.dd-form .dd-input:focus { outline: none; border-color: #004269; box-shadow: 0 0 0 1px #004269; }
+.dd-form .wpcf7-not-valid { border-color: #BA1A1A; }
+.dd-form .wpcf7-not-valid-tip { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: #BA1A1A; }
+.dd-form .wpcf7-list-item { margin: 0; display: block; }
+.dd-form .wpcf7-acceptance label { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; cursor: pointer; }
+.dd-form .wpcf7-acceptance input[type="checkbox"] { margin-top: 4px; width: 20px; height: 20px; flex-shrink: 0; accent-color: #004269; }
+.dd-form .wpcf7-acceptance a { color: #004269; text-decoration: underline; text-underline-offset: 4px; }
+.dd-form .dd-btn {
+	width: 100%; min-height: 44px; padding: 12px 24px; background: #BA002A; color: #FFFFFF; border: 0; border-radius: 8px;
+	font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 16px; cursor: pointer; transition: background-color 120ms ease-out;
+}
+.dd-form .dd-btn:hover { background: #E0253E; }
+.dd-form .wpcf7-spinner { display: none; }
+.dd-form .wpcf7-response-output { margin: 0 !important; padding: 12px 16px !important; border-radius: 8px; border: 1px solid #C1C7D0 !important; font-size: 16px; }
+.dd-form .wpcf7 form.sent .wpcf7-response-output { border-color: #15803D !important; background: #FFFFFF; color: #15803D; }
+.dd-form .wpcf7 form.invalid .wpcf7-response-output, .dd-form .wpcf7 form.failed .wpcf7-response-output { border-color: #BA1A1A !important; color: #93000A; }

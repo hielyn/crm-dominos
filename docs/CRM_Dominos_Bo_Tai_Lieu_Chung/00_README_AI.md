@@ -1,5 +1,5 @@
 # 00 - ĐỌC TRƯỚC: Bộ tài liệu chung đồ án CRM Domino's Pizza (môn EC213)
-Phiên bản bộ tài liệu: 08/11/2026 | Hạn nộp đồ án: **23/11/2026** | Người điều phối kỹ thuật: A (Odoo Developer & System Specialist)
+Phiên bản bộ tài liệu: 08/11/2026 | Hạn nộp đồ án: **13/12/2026** | Người điều phối kỹ thuật: A (Odoo Developer & System Specialist)
 
 Bộ này dành cho **AI trợ lý của thành viên B (Data & Analytics) và C (BA & Process Lead)** (và cả A). Mục tiêu: mọi người làm đúng một dự án, không tự suy diễn.
 
