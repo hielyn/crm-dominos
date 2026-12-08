@@ -1,0 +1,25 @@
+id,name,partner_id/id,date_order,state,order_line/product_id,order_line/name,order_line/product_uom_qty,order_line/price_unit
+dom_dh0249,DH0249,dom_kh061,2026-08-05 12:15:00,sale,SP008,Pizza Rau Củ,2,129000
+,,,,,SP002,Pizza Pepperoni,1,149000
+dom_dh0250,DH0250,dom_kh061,2026-09-07 13:15:00,sale,SP007,Pizza Xúc Xích Ý,2,149000
+,,,,,SP006,Pizza Gà Nướng Dứa,1,159000
+dom_dh0251,DH0251,dom_kh002,2026-10-28 19:48:00,sale,SP014,Mì Ý Hải Sản,1,89000
+,,,,,SP015,Khoai Tây Chiên,1,39000
+dom_dh0252,DH0252,dom_kh003,2026-10-14 14:49:00,sale,SP015,Khoai Tây Chiên,2,39000
+,,,,,SP029,Combo Cá Nhân,1,119000
+dom_dh0253,DH0253,dom_kh008,2026-09-05 09:18:00,sale,SP022,Cánh Gà Cay 6 miếng,1,89000
+,,,,,SP018,Xúc Xích Nướng,1,55000
+dom_dh0254,DH0254,dom_kh011,2026-10-20 10:36:00,sale,SP006,Pizza Gà Nướng Dứa,1,159000
+,,,,,SP025,Trà Đào,2,35000
+dom_dh0255,DH0255,dom_kh062,2026-10-17 18:15:00,sale,SP003,Pizza Hải Sản Xốt Pesto,1,189000
+,,,,,SP030,Combo Bạn Bè 2 Người,2,289000
+dom_dh0256,DH0256,dom_kh062,2026-11-19 19:15:00,sale,SP024,7Up lon,1,19000
+,,,,,SP013,Mì Ý Bò Bằm,1,79000
+dom_dh0257,DH0257,dom_kh014,2026-08-14 16:59:00,sale,SP019,Cánh Gà Nướng BBQ 6 miếng,1,89000
+,,,,,SP006,Pizza Gà Nướng Dứa,1,159000
+dom_dh0258,DH0258,dom_kh017,2026-09-13 18:32:00,sale,SP030,Combo Bạn Bè 2 Người,1,289000
+,,,,,SP024,7Up lon,2,19000
+dom_dh0259,DH0259,dom_kh020,2026-10-24 16:06:00,sale,SP018,Xúc Xích Nướng,1,55000
+,,,,,SP005,Pizza Bò Xốt BBQ,1,169000
+dom_dh0260,DH0260,dom_kh021,2026-10-30 16:37:00,sale,SP025,Trà Đào,1,35000
+,,,,,SP018,Xúc Xích Nướng,2,55000
