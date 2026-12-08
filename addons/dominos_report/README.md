@@ -101,3 +101,15 @@ Có thể điều chỉnh linh hoạt mốc thời gian và ngưỡng phân khú
    - **Hồ sơ khách hàng:** Vào **Liên hệ (Contacts)** $\rightarrow$ mở một khách hàng $\rightarrow$ xem tab **RFM**.
    - **Lọc & Gom nhóm:** Tại danh sách **Liên hệ**, sử dụng bộ lọc nhanh (`RFM: VIP`, `RFM: At-risk`...) hoặc chọn **Nhóm theo (Group By) $\rightarrow$ Phân khúc RFM**.
    - **Báo cáo tổng hợp:** Vào **Bán hàng (Sales) $\rightarrow$ Báo cáo (Reporting) $\rightarrow$ Báo cáo RFM** để xem **Bảng Pivot** và **Biểu đồ cột (Bar Chart)**.
+   ### Các trường phục vụ Tái kích hoạt khách hàng (QT-P3)
+Bổ sung trên model `res.partner` (hiển thị tại tab **RFM** $\rightarrow$ nhóm **Tái kích hoạt (QT-P3)**):
+
+| Tên hiển thị | Tên kỹ thuật | Kiểu dữ liệu | Mô tả nghiệp vụ |
+| :--- | :--- | :--- | :--- |
+| Từ chối nhận tin | `x_dom_opt_out` | `Boolean` | Cờ đánh dấu khách hàng từ chối nhận tin quảng cáo (mặc định `False`). Hệ thống loại trừ các khách hàng này khỏi luồng tái kích hoạt. |
+| Đã tạo tái kích hoạt | `x_dom_reactivated` | `Boolean` | Cờ chống gửi/tạo Activity trùng lặp trong cùng đợt tái kích hoạt (mặc định `False`). |
+| Mã voucher tái kích hoạt | `x_dom_reactivation_voucher` | `Char` | Mã voucher ưu đãi cá nhân duy nhất (định dạng `DOM-RE-XXXXXX`, dùng 1 lần, hiệu lực 30 ngày) tự động sinh khi khách rơi vào nhóm `at_risk` đủ điều kiện. |
+
+**Luồng xử lý tự động trong `_cron_compute_rfm`:**
+- Sau khi gán phân khúc RFM, tác vụ định kỳ lọc các khách hàng thỏa đồng thời: `x_dom_rfm_segment == 'at_risk'`, `x_dom_reactivated == False`, `x_dom_opt_out == False`, và có địa chỉ `email`.
+- Với mỗi khách hàng hợp lệ, hệ thống sinh mã voucher duy nhất (hạn 30 ngày tính từ mốc đối chiếu), bật cờ `x_dom_reactivated = True`, và tạo một hoạt động (`mail.activity`) nhắc nhân viên Marketing kiểm tra ưu đãi và gửi email tái kích hoạt.

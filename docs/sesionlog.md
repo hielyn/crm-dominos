@@ -83,3 +83,11 @@ Hạn nộp: 16/11. Mỗi phiên ghi: mục tiêu, đã làm, kết quả/file, 
 - Cập nhật hàm `_cron_compute_rfm` trong `addons/dominos_report/models/res_partner.py`: sử dụng `bisect.bisect_left` trên danh sách giá trị đã sắp xếp (`r_values`, `f_values`, `m_values`) để các khách hàng có cùng chỉ số gốc R, F, hoặc M nhận chung một mức điểm (1–5).
 - Kiểm tra cú pháp bằng `python -m py_compile addons/dominos_report/models/res_partner.py` (không phát sinh lỗi).
 - **Commit:** `fa7c239` (`fix(dominos_report): handle tied R/F/M scores consistently using bisect_left`).
+### Phiên làm việc ngày 09/12/2026 — Bổ sung trường & logic tự động tạo Activity tái kích hoạt (QT-P3) (Trần Hoàng Ngọc Lan)
+- **Nhánh Git:** `ngoclan/qt-p3` (tách từ mã nguồn RFM mới nhất của `lan/fix-rfm`).
+- **Đã làm:**
+  - Thống nhất nghiệp vụ tái kích hoạt khách hàng `at_risk` (30–60 ngày không mua) với Vai trò C và kỹ thuật với Vai trò A: lọc loại trừ khách từ chối nhận tin và khách thiếu email; hệ thống tự động tạo Activity cho MKT kèm mã voucher cá nhân duy nhất (dùng 1 lần, hạn 30 ngày) và bật cờ chống tạo trùng trước khi MKT gửi email ưu đãi.
+  - Khai báo bổ sung 3 trường tùy chỉnh trên `res.partner` trong `addons/dominos_report/models/res_partner.py`: `x_dom_opt_out`, `x_dom_reactivated`, và `x_dom_reactivation_voucher`.
+  - Cập nhật hàm `_cron_compute_rfm` để tự động sinh mã voucher `DOM-RE-XXXXXX`, gán cờ `x_dom_reactivated = True` và tạo `mail.activity` giao việc cho MKT đối với các khách hàng `at_risk` đủ điều kiện.
+  - Cập nhật giao diện form và bộ lọc tìm kiếm trên hồ sơ liên hệ tại `addons/dominos_report/views/res_partner_views.xml` (nhóm **Tái kích hoạt (QT-P3)**) và kiểm tra cài đặt/nâng cấp thành công trên Odoo 17.0 không phát sinh lỗi.
+- **Vướng mắc:** Không có.

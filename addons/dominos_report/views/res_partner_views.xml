@@ -20,6 +20,11 @@
                             <field name="x_dom_rfm_total_spent"/>
                             <field name="x_dom_rfm_last_computed"/>
                         </group>
+                        <group string="Tái kích hoạt (QT-P3)">
+                            <field name="x_dom_opt_out"/>
+                            <field name="x_dom_reactivated"/>
+                            <field name="x_dom_reactivation_voucher"/>
+                        </group>
                     </group>
                 </page>
             </xpath>
@@ -38,6 +43,8 @@
                 <filter string="RFM: VIP" name="rfm_vip" domain="[('x_dom_rfm_segment', '=', 'vip')]"/>
                 <filter string="RFM: At-risk" name="rfm_at_risk" domain="[('x_dom_rfm_segment', '=', 'at_risk')]"/>
                 <filter string="RFM: Không mua lại" name="rfm_lost" domain="[('x_dom_rfm_segment', '=', 'lost')]"/>
+                <separator/>
+                <filter string="Đã tạo tái kích hoạt" name="rfm_reactivated" domain="[('x_dom_reactivated', '=', True)]"/>
                 <group expand="0" string="Group By">
                     <filter string="Phân khúc RFM" name="group_by_rfm_segment" context="{'group_by': 'x_dom_rfm_segment'}"/>
                 </group>
