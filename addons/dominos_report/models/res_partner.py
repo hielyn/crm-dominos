@@ -1,3 +1,4 @@
+from bisect import bisect_left
 from datetime import datetime
 from odoo import api, fields, models
 
@@ -72,20 +73,23 @@ class ResPartner(models.Model):
             delta_days = (ref_dt - item['last_date']).days
             item['recency_days'] = max(0, delta_days)
 
-        # Chấm điểm ngũ phân vị 1-5 cho R (số ngày càng nhỏ điểm càng cao)
-        by_recency = sorted(metrics_list, key=lambda x: x['recency_days'])
-        for idx, item in enumerate(by_recency):
-            item['r_score'] = 5 - int(idx * 5 / n)
+        # Chấm điểm ngũ phân vị 1-5 cho R (số ngày càng nhỏ điểm càng cao, đồng hạng nhận cùng điểm)
+        r_values = sorted(item['recency_days'] for item in metrics_list)
+        for item in metrics_list:
+            rank_r = bisect_left(r_values, item['recency_days'])
+            item['r_score'] = 5 - int(rank_r * 5 / n)
 
-        # Chấm điểm ngũ phân vị 1-5 cho F (số đơn càng nhiều điểm càng cao)
-        by_freq = sorted(metrics_list, key=lambda x: x['order_count'])
-        for idx, item in enumerate(by_freq):
-            item['f_score'] = 1 + int(idx * 5 / n)
+        # Chấm điểm ngũ phân vị 1-5 cho F (số đơn càng nhiều điểm càng cao, đồng hạng nhận cùng điểm)
+        f_values = sorted(item['order_count'] for item in metrics_list)
+        for item in metrics_list:
+            rank_f = bisect_left(f_values, item['order_count'])
+            item['f_score'] = 1 + int(rank_f * 5 / n)
 
-        # Chấm điểm ngũ phân vị 1-5 cho M (tổng chi càng lớn điểm càng cao)
-        by_monetary = sorted(metrics_list, key=lambda x: x['total_spent'])
-        for idx, item in enumerate(by_monetary):
-            item['m_score'] = 1 + int(idx * 5 / n)
+        # Chấm điểm ngũ phân vị 1-5 cho M (tổng chi càng lớn điểm càng cao, đồng hạng nhận cùng điểm)
+        m_values = sorted(item['total_spent'] for item in metrics_list)
+        for item in metrics_list:
+            rank_m = bisect_left(m_values, item['total_spent'])
+            item['m_score'] = 1 + int(rank_m * 5 / n)
 
         now_ts = fields.Datetime.now()
 
