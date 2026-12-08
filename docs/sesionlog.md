@@ -83,3 +83,14 @@ Hạn nộp: 16/11. Mỗi phiên ghi: mục tiêu, đã làm, kết quả/file, 
 - Cập nhật hàm `_cron_compute_rfm` trong `addons/dominos_report/models/res_partner.py`: sử dụng `bisect.bisect_left` trên danh sách giá trị đã sắp xếp (`r_values`, `f_values`, `m_values`) để các khách hàng có cùng chỉ số gốc R, F, hoặc M nhận chung một mức điểm (1–5).
 - Kiểm tra cú pháp bằng `python -m py_compile addons/dominos_report/models/res_partner.py` (không phát sinh lỗi).
 - **Commit:** `fa7c239` (`fix(dominos_report): handle tied R/F/M scores consistently using bisect_left`).
+### Phiên làm việc ngày 08/12/2026 — Chuẩn hóa Đội ngũ kinh doanh (5 đội) & Đồng bộ RFM tại mốc 2026-11-19 (Trần Hoàng Ngọc Lan)
+#### 1. Bổ sung Đội ngũ kinh doanh `Đơn sàn` và gán `team_id` cho 260 đơn hàng
+- Tạo mới đội ngũ kinh doanh **`Đơn sàn`** trên Odoo (nâng tổng số đội bán hàng của dự án lên 5 đội: `Online (Website/App)`, `Hotline`, `Cửa hàng (POS)`, `Đơn tiệc B2B`, `Đơn sàn`).
+- Chạy script Python bổ sung cột `team_id` vào 3 tệp dữ liệu đơn hàng (`data/3a_sale_orders_TEST5.csv`, `data/3b_sale_orders_REST.csv`, `data/3c_sale_orders_SAN.csv`) ánh xạ từ 6 kênh bán hàng gốc (`App`/`Website` $\rightarrow$ `Online (Website/App)`, `Hotline` $\rightarrow$ `Hotline`, `POS` $\rightarrow$ `Cửa hàng (POS)`, `Grab`/`Shopee` $\rightarrow$ `Đơn sàn`).
+- Import cập nhật trường `team_id` lên toàn bộ 260 đơn bán hàng trên Odoo qua ID bên ngoài (`dom_dh0001`–`dom_dh0260`) mà không làm nhân đôi dòng sản phẩm.
+
+#### 2. Đồng bộ mốc tham chiếu `2026-11-19` và kiểm chứng RFM cho 60 khách hàng
+- Tính lại cột nhãn kiểm thử `nhom_mo_phong_de_kiem_tra_RFM` trong tệp `data/customers.csv` tại mốc đối chiếu `2026-11-19`.
+- Cập nhật tham số hệ thống `dominos_report.as_of_date = 2026-11-19` trên Odoo và nâng cấp module `dominos_report`.
+- Phát hiện và xử lý lỗi ngày đặt hàng (`date_order`) của các đơn hàng trên Odoo bị ghi đè thành ngày hiện tại (`08/12/2026`) khi xác nhận đơn: tiến hành import khôi phục đúng `date_order` lịch sử cho toàn bộ 260 đơn hàng.
+- Chạy lại tác vụ lên lịch `Dominos: Tính RFM và gán phân khúc khách hàng` (`model._cron_compute_rfm()`) và xác nhận 60/60 khách hàng cá nhân hiển thị đúng chỉ số Recency/Frequency/Monetary và phân khúc RFM tại mốc `2026-11-19` (ví dụ `KH001` Đỗ Quốc Phúc chuyển từ `Thường xuyên` về đúng `Không mua lại`).
