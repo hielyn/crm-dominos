@@ -1,15 +1,15 @@
 # Module `dominos_report` — Phân tích & Báo cáo RFM (Odoo 17.0)
 
-Module tùy chỉnh phục vụ đồ án **CRM Domino's Pizza (EC213 - Task A4.9.2)**, tự động hóa việc tính toán chỉ số **RFM (Recency – Frequency – Monetary)**, chấm điểm ngũ phân vị (1–5), phân loại tệp khách hàng định kỳ và cung cấp báo cáo trực quan (Pivot Table & Bar Chart) trên Odoo Community 17.0.
+Module tùy chỉnh phục vụ đồ án **CRM Domino's Pizza (EC213 - Task A4.9.2)**, tự động hóa việc tính toán chỉ số **RFM (Recency – Frequency – Monetary)**, chấm điểm ngũ phân vị (1–5) có xử lý đồng hạng, phân loại tệp khách hàng định kỳ và cung cấp báo cáo trực quan (Pivot Table & Bar Chart) trên Odoo Community 17.0.
 
 ---
 
 ## 1. Thông tin chung
 
-* **Tên kỹ thuật:** `dominos_report`
-* **Phiên bản Odoo:** `17.0.1.0.0`
-* **Phụ thuộc (`depends`):** `base`, `contacts`, `sale_management`
-* **Phụ trách phát triển:** Trần Hoàng Ngọc Lan (`tlan/rfm`)
+- **Tên kỹ thuật:** `dominos_report`
+- **Phiên bản Odoo:** `17.0.1.0.0`
+- **Phụ thuộc (`depends`):** `base`, `contacts`, `sale_management`
+- **Phụ trách phát triển:** Trần Hoàng Ngọc Lan (`lan/fix-rfm`)
 
 ---
 
@@ -24,7 +24,7 @@ addons/dominos_report/
 │   └── ir_cron.xml             # Cấu hình Scheduled Action chạy tự động mỗi ngày
 ├── models/
 │   ├── __init__.py             # Khai báo nạp res_partner.py
-│   └── res_partner.py          # Logic tính RFM, chấm điểm 1-5 và phân khúc khách hàng
+│   └── res_partner.py          # Logic tính RFM, chấm điểm 1-5 (bisect_left) và phân khúc khách hàng
 └── views/
     ├── res_partner_views.xml   # Giao diện tab RFM trên hồ sơ khách & bộ lọc Contacts
     └── rfm_report_views.xml    # Giao diện báo cáo Pivot, biểu đồ cột và menu Báo cáo RFM
@@ -52,14 +52,14 @@ Module kế thừa model `res.partner` và bổ sung 8 trường dữ liệu ch�
 ## 4. Phương pháp tính điểm & Phân khúc RFM
 
 ### 4.1. Phạm vi dữ liệu đầu vào
-* Chỉ tổng hợp các đơn bán hàng (`sale.order`) đã xác nhận (`state` thuộc `['sale', 'done']`) và có ngày đặt hàng `date_order <= ref_dt`.
-* Bỏ qua các đơn ở trạng thái báo giá nháp (`draft`) hoặc đã hủy (`cancel`).
+- Chỉ tổng hợp các đơn bán hàng (`sale.order`) đã xác nhận (`state` thuộc `['sale', 'done']`) và có ngày đặt hàng `date_order <= ref_dt`.
+- Bỏ qua các đơn ở trạng thái báo giá nháp (`draft`) hoặc đã hủy (`cancel`).
 
-### 4.2. Chấm điểm ngũ phân vị (Quintile Scoring 1–5)
-Tập khách hàng có phát sinh đơn hàng được sắp xếp và chia thành 5 nhóm bằng nhau (mỗi nhóm 20%):
-* **Điểm R (`x_dom_rfm_r`):** Sắp xếp tăng dần theo `recency_days` — khách mua càng gần đây điểm càng cao (`5` là mới nhất, `1` là lâu nhất).
-* **Điểm F (`x_dom_rfm_f`):** Sắp xếp tăng dần theo `order_count` — số đơn càng nhiều điểm càng cao (`1` đến `5`).
-* **Điểm M (`x_dom_rfm_m`):** Sắp xếp tăng dần theo `total_spent` — tổng chi tiêu càng lớn điểm càng cao (`1` đến `5`).
+### 4.2. Chấm điểm ngũ phân vị (Quintile Scoring 1–5) & Xử lý đồng hạng
+Tập khách hàng có phát sinh đơn hàng được sắp xếp giá trị tăng dần và sử dụng `bisect.bisect_left` để xác định hạng đầu tiên (`rank`), đảm bảo mọi khách hàng có cùng chỉ số gốc (đồng hạng R, F hoặc M) đều nhận chung một mức điểm:
+- **Điểm R (`x_dom_rfm_r`):** Sắp xếp tăng dần theo `recency_days`, tính theo công thức `5 - int(rank_r * 5 / n)` — khách mua càng gần đây điểm càng cao (`5` là mới nhất, `1` là lâu nhất).
+- **Điểm F (`x_dom_rfm_f`):** Sắp xếp tăng dần theo `order_count`, tính theo công thức `1 + int(rank_f * 5 / n)` — số đơn càng nhiều điểm càng cao (`1` đến `5`).
+- **Điểm M (`x_dom_rfm_m`):** Sắp xếp tăng dần theo `total_spent`, tính theo công thức `1 + int(rank_m * 5 / n)` — tổng chi tiêu càng lớn điểm càng cao (`1` đến `5`).
 
 ### 4.3. Quy tắc gán nhãn phân khúc (theo thứ tự ưu tiên)
 
@@ -76,7 +76,7 @@ Có thể điều chỉnh linh hoạt mốc thời gian và ngưỡng phân khú
 
 | Key | Giá trị mặc định | Ghi chú |
 | :--- | :--- | :--- |
-| `dominos_report.as_of_date` | *(Trống = ngày hiện tại)* | Đặt `2026-11-10` để cố định mốc kiểm thử khớp với bộ Dataset v1 |
+| `dominos_report.as_of_date` | *(Trống = ngày hiện tại)* | Đặt `2026-12-08` để cố định mốc kiểm thử khớp với bộ Dataset v2 (260 đơn hàng) |
 | `dominos_report.at_risk_min_days` | `30` | Ngưỡng ngày tối thiểu của nhóm At-risk |
 | `dominos_report.at_risk_max_days` | `60` | Ngưỡng ngày tối đa của nhóm At-risk (vượt ngưỡng chuyển sang `lost`) |
 | `dominos_report.new_max_orders` | `2` | Số đơn tối đa để xếp vào nhóm Mới |
@@ -87,17 +87,17 @@ Có thể điều chỉnh linh hoạt mốc thời gian và ngưỡng phân khú
 ## 5. Hướng dẫn cài đặt và chạy kiểm thử
 
 1. **Nạp module vào môi trường Odoo Docker:**
-   * Đảm bảo thư mục `dominos_report` nằm trong đường dẫn `addons` đã khai báo ở `odoo.conf`.
-   * Khởi động lại container Odoo (`docker compose restart odoo` hoặc `docker restart <tên_container>`).
+   - Đảm bảo thư mục `dominos_report` nằm trong đường dẫn `addons` đã khai báo ở `odoo.conf`.
+   - Khởi động lại container Odoo (`docker compose restart odoo` hoặc `docker restart <tên_container>`).
 2. **Kích hoạt module:**
-   * Đăng nhập Odoo $\rightarrow$ **Thiết lập (Settings)** $\rightarrow$ bật **Chế độ nhà phát triển (Developer Mode)**.
-   * Vào **Ứng dụng (Apps)** $\rightarrow$ bấm **Cập nhật danh sách ứng dụng (Update Apps List)** $\rightarrow$ tìm `dominos_report` và bấm **Kích hoạt (Activate)**.
-3. **Cấu hình ngày tham chiếu cho Dataset v1:**
-   * Vào **Thiết lập $\rightarrow$ Kỹ thuật $\rightarrow$ Tham số hệ thống (System Parameters)** $\rightarrow$ tạo mới tham số với Key `dominos_report.as_of_date` và Value `2026-11-10`.
+   - Đăng nhập Odoo $\rightarrow$ **Thiết lập (Settings)** $\rightarrow$ bật **Chế độ nhà phát triển (Developer Mode)**.
+   - Vào **Ứng dụng (Apps)** $\rightarrow$ bấm **Cập nhật danh sách ứng dụng (Update Apps List)** $\rightarrow$ tìm `dominos_report` và bấm **Kích hoạt (Activate)** (hoặc **Nâng cấp** nếu cập nhật mã nguồn).
+3. **Cấu hình ngày tham chiếu cho Dataset v2:**
+   - Vào **Thiết lập $\rightarrow$ Kỹ thuật $\rightarrow$ Tham số hệ thống (System Parameters)** $\rightarrow$ tạo mới hoặc cập nhật tham số với Key `dominos_report.as_of_date` và Value `2026-12-08`.
 4. **Chạy Cron tính RFM:**
-   * Đảm bảo các đơn hàng đã import đang ở trạng thái **Đơn bán hàng (`sale`)**.
-   * Vào **Thiết lập $\rightarrow$ Kỹ thuật $\rightarrow$ Tác vụ đã lên lịch (Scheduled Actions)** $\rightarrow$ mở **`Dominos: Tính RFM và gán phân khúc khách hàng`** $\rightarrow$ bấm **Chạy thủ công (Run Manually)** (hệ thống cũng tự động chạy định kỳ 1 ngày/lần).
+   - Đảm bảo các đơn hàng đã import đang ở trạng thái **Đơn bán hàng (`sale`)**.
+   - Vào **Thiết lập $\rightarrow$ Kỹ thuật $\rightarrow$ Tác vụ đã lên lịch (Scheduled Actions)** $\rightarrow$ mở **`Dominos: Tính RFM và gán phân khúc khách hàng`** $\rightarrow$ bấm **Chạy thủ công (Run Manually)** (hệ thống cũng tự động chạy định kỳ 1 ngày/lần).
 5. **Xem kết quả:**
-   * **Hồ sơ khách hàng:** Vào **Liên hệ (Contacts)** $\rightarrow$ mở một khách hàng $\rightarrow$ xem tab **RFM**.
-   * **Lọc & Gom nhóm:** Tại danh sách **Liên hệ**, sử dụng bộ lọc nhanh (`RFM: VIP`, `RFM: At-risk`...) hoặc chọn **Nhóm theo (Group By) $\rightarrow$ Phân khúc RFM**.
-   * **Báo cáo tổng hợp:** Vào **Bán hàng (Sales) $\rightarrow$ Báo cáo (Reporting) $\rightarrow$ Báo cáo RFM** để xem **Bảng Pivot** và **Biểu đồ cột (Bar Chart)**.
+   - **Hồ sơ khách hàng:** Vào **Liên hệ (Contacts)** $\rightarrow$ mở một khách hàng $\rightarrow$ xem tab **RFM**.
+   - **Lọc & Gom nhóm:** Tại danh sách **Liên hệ**, sử dụng bộ lọc nhanh (`RFM: VIP`, `RFM: At-risk`...) hoặc chọn **Nhóm theo (Group By) $\rightarrow$ Phân khúc RFM**.
+   - **Báo cáo tổng hợp:** Vào **Bán hàng (Sales) $\rightarrow$ Báo cáo (Reporting) $\rightarrow$ Báo cáo RFM** để xem **Bảng Pivot** và **Biểu đồ cột (Bar Chart)**.
