@@ -22,7 +22,7 @@
 | `data/odoo-edu/` | file CSV import vào database (sinh bằng `scripts/make_edu_dataset.py`) | A4 |
 | `scripts/` | `make_edu_dataset.py` sinh CSV, `a4_finalize.py` hoàn tất A4 qua API, `check_a4_a9.py` tự kiểm (chỉ đọc), `setup-claude.ps1` | A4, A9 |
 | `integrations/odoo_json2.py` | client JSON-2 dùng chung cho các script | |
-| `integrations/b7_social/` | script đồng bộ tương tác mạng xã hội vào model Studio | A6a, B7 |
+| `integrations/b7_phan_hoi/` | script nhập phản hồi khách hàng vào model Studio "Phản hồi khách hàng" (`b7_social/` là bản cũ, không dùng) | A6a, B7 |
 | `integrations/postman/` | collection và environment mẫu cho Postman | B5 |
 | `integrations/n8n/` | hướng dẫn workflow chúc mừng Won (B5) và 2 nhân viên ảo AI (B10, Gemini miễn phí) | A7e-f, B5, B10 |
 | `integrations/odoo-rules/` | mã Python cho rule On webhook nhận form WordPress | A7e, A8 |

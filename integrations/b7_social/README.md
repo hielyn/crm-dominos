@@ -1,3 +1,5 @@
+> **Không dùng nữa:** B7 đã chuyển sang model "Phản hồi khách hàng", xem `integrations/b7_phan_hoi/`.
+
 # B7 · Lịch sử tương tác mạng xã hội (A6a + B7)
 
 **Bài toán (B7a):** khách Domino's nhắn tin, bình luận qua Facebook, Zalo, Instagram. Odoo chuẩn không lưu các tương tác này theo khách hàng, nên nhân viên không biết khách đã hỏi gì, và tin hỏi giá hay đặt hàng bị bỏ sót, không thành lead.
