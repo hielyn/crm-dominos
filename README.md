@@ -31,9 +31,17 @@ config/ cấu hình Odoo | addons/ module tùy chỉnh | data/ CSV mẫu | db_ba
 scripts/ backup, restore | docs/report báo cáo | docs/bpmn sơ đồ | docs/screenshots ảnh | docs/reference tài liệu tham khảo
 ## Dùng với Claude Code (skill + MCP Odoo)
 - Skill Odoo cho dự án nằm trong `.claude/skills/`: `odoo-sales-crm-expert`, `odoo-docker-deployment`, `odoo-backup-strategy`, `odoo-rpc-api`, `odoo-inventory-optimizer`. Claude Code tự nạp khi mở repo.
-- MCP Odoo cấu hình trong `.mcp.json` (server `odoo-dominos`, gói `mcp-server-odoo`, cần cài `uv`). Mặc định trỏ `http://localhost:8069`, database `dominos`, chế độ chỉ đọc (`ODOO_YOLO=read`, không cần module MCP trên Odoo 17 Community).
-- Mỗi người tự đặt tài khoản trên máy mình (KHÔNG ghi vào repo). Lấy API key trong Odoo: Tùy chọn (Preferences) > Bảo mật tài khoản (Account Security) > New API Key. Chạy trong PowerShell rồi khởi động lại Claude:
-  - `[Environment]::SetEnvironmentVariable('ODOO_DOMINOS_USER','email_dang_nhap_odoo','User')`
-  - `[Environment]::SetEnvironmentVariable('ODOO_DOMINOS_API_KEY', (Read-Host 'Odoo API key'), 'User')`
-  - Tùy chọn: `ODOO_DOMINOS_URL`, `ODOO_DOMINOS_DB`, `ODOO_DOMINOS_YOLO` (`read` hoặc `true` để cho ghi).
+- `.mcp.json` có 2 server MCP. Mỗi người tự đặt key trên máy mình bằng biến môi trường (KHÔNG ghi vào repo), rồi khởi động lại Claude.
+- Lệnh nhập key an toàn (không hiện ký tự), thay `TEN_BIEN` bằng tên biến bên dưới. Chú ý dán key vào dấu nhắc, không dán vào trong lệnh:
+  - `$s = Read-Host 'API key' -AsSecureString; [Environment]::SetEnvironmentVariable('TEN_BIEN', [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)), 'User')`
+
+### `odoo-online`: Odoo Online của nhóm (MCP gốc của Odoo)
+- Endpoint `https://uit-crm-dominos-pizza.odoo.com/mcp` (bản saas 20.1, Enterprise), xác thực bằng header `Authorization: Bearer <API key>`.
+- Lấy key: avatar > Tùy chọn của tôi > Bảo mật > Create API Key. Key chỉ hiện một lần.
+- Biến môi trường: `ODOO_ONLINE_API_KEY` (bắt buộc), `ODOO_ONLINE_URL` (tùy chọn).
+- Lưu ý: server này có cả tool ghi (`ai_tool_create_records`, `ai_tool_update_records`), thao tác thẳng trên dữ liệu thật. Bản Online là Enterprise, khác nền tảng đã chốt (Community 17.0), chỉ dùng tham khảo/thử nghiệm.
+
+### `odoo-dominos`: Odoo Community 17.0 chạy Docker trên máy
+- Gói `mcp-server-odoo` (cần cài `uv`), chế độ chỉ đọc qua XML-RPC (`ODOO_YOLO=read`, không cần module MCP).
+- Biến môi trường: `ODOO_DOMINOS_USER`, `ODOO_DOMINOS_API_KEY` (key tạo trên Odoo local); tùy chọn `ODOO_DOMINOS_URL` (mặc định `http://localhost:8069`), `ODOO_DOMINOS_DB` (mặc định `dominos`), `ODOO_DOMINOS_YOLO` (`read` hoặc `true`).
 - Odoo phải đang chạy (`docker compose up -d`) thì MCP mới kết nối được.
