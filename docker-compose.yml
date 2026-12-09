@@ -61,6 +61,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - wp-data:/var/www/html
+      - ./domino-demo:/var/www/html/wp-content/themes/domino-demo
 
 volumes:
   db-data:

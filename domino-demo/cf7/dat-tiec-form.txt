@@ -1,7 +1,7 @@
 Hướng dẫn: Contact Form 7 → Thêm mới → đặt tên "Đặt tiệc" → dán đoạn dưới đây vào tab "Form".
 Sau khi lưu, copy shortcode (dạng [contact-form-7 id="123" title="Đặt tiệc"]) dán vào nội dung trang "Đặt tiệc".
 Ghi chú: Contact Form 7 không có ô chọn ngày-giờ gộp, nên tách thành Ngày + Giờ. Hai trường ẩn source_id (nguồn) và campaign_id (chiến dịch)
-mang giá trị mặc định; nếu đường dẫn có ?utm_source=...&utm_campaign=... thì theme tự ghi đè.
+mang giá trị mặc định (nguồn = "Form WordPress", trùng cột nguon trong data/leads_b2b.csv; chiến dịch để trống); nếu đường dẫn có ?utm_source=...&utm_campaign=... thì theme tự ghi đè.
 
 ======== TAB "FORM" (dán từ dòng dưới) ========
 <label class="dd-field"><span class="dd-label">Người liên hệ <span class="dd-req">*</span></span>
@@ -37,8 +37,8 @@ mang giá trị mặc định; nếu đường dẫn có ?utm_source=...&utm_cam
 
 [acceptance party_consent]Tôi đồng ý cho phép xử lý dữ liệu cá nhân theo <a href="/chinh-sach-du-lieu/">Chính sách dữ liệu</a> <span class="dd-req">*</span>[/acceptance]
 
-[hidden source_id "website"]
-[hidden campaign_id "crm-demo-2026"]
+[hidden source_id "Form WordPress"]
+[hidden campaign_id ""]
 
 [submit class:dd-btn "Gửi yêu cầu"]
 

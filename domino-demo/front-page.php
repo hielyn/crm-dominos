@@ -33,7 +33,7 @@ get_header();
           Danh mục thực đơn
         </h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
-          <a href="<?php echo esc_url(dd_shop_url('pizza')); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <a href="<?php echo esc_url(dd_shop_url(dd_cat_slug('pizza'))); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
             <div class="aspect-square bg-light-surface-container-lowest overflow-hidden">
               <img src="<?php echo esc_url(dd_category_image('pizza')); ?>" alt="Pizza" class="w-full h-full object-cover">
             </div>
@@ -42,7 +42,7 @@ get_header();
             </div>
           </a>
 
-          <a href="<?php echo esc_url(dd_shop_url('combo')); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <a href="<?php echo esc_url(dd_shop_url(dd_cat_slug('combo'))); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
             <div class="aspect-square bg-light-surface-container-lowest overflow-hidden">
               <img src="<?php echo esc_url(dd_category_image('combo')); ?>" alt="Combo" class="w-full h-full object-cover">
             </div>
@@ -51,7 +51,7 @@ get_header();
             </div>
           </a>
 
-          <a href="<?php echo esc_url(dd_shop_url('mon-phu')); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <a href="<?php echo esc_url(dd_shop_url(dd_cat_slug('mon-phu'))); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
             <div class="aspect-square bg-light-surface-container-lowest overflow-hidden">
               <img src="<?php echo esc_url(dd_category_image('mon-phu')); ?>" alt="Món phụ" class="w-full h-full object-cover">
             </div>
@@ -60,7 +60,7 @@ get_header();
             </div>
           </a>
 
-          <a href="<?php echo esc_url(dd_shop_url('ga')); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <a href="<?php echo esc_url(dd_shop_url(dd_cat_slug('ga'))); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
             <div class="aspect-square bg-light-surface-container-lowest overflow-hidden">
               <img src="<?php echo esc_url(dd_category_image('ga')); ?>" alt="Gà" class="w-full h-full object-cover">
             </div>
@@ -69,7 +69,7 @@ get_header();
             </div>
           </a>
 
-          <a href="<?php echo esc_url(dd_shop_url('do-uong')); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <a href="<?php echo esc_url(dd_shop_url(dd_cat_slug('do-uong'))); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
             <div class="aspect-square bg-light-surface-container-lowest overflow-hidden">
               <img src="<?php echo esc_url(dd_category_image('do-uong')); ?>" alt="Đồ uống" class="w-full h-full object-cover">
             </div>
@@ -78,7 +78,7 @@ get_header();
             </div>
           </a>
 
-          <a href="<?php echo esc_url(dd_shop_url('trang-mieng')); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <a href="<?php echo esc_url(dd_shop_url(dd_cat_slug('trang-mieng'))); ?>" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
             <div class="aspect-square bg-light-surface-container-lowest overflow-hidden">
               <img src="<?php echo esc_url(dd_category_image('trang-mieng')); ?>" alt="Tráng miệng" class="w-full h-full object-cover">
             </div>
