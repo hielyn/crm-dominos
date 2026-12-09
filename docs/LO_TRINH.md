@@ -13,7 +13,7 @@ Chốt 09/12: dùng Odoo Education, cả nhóm chung một database, mỗi ngư�
 |---|---|
 | A1, A2 (tên team, giai đoạn, tag, nguồn, lý do thất bại) | `docs/CAU_HINH_A1_A2.md` |
 | A4, A9 | `data/odoo-edu/README.md`, `scripts/make_edu_dataset.py`, `scripts/a4_finalize.py`, `scripts/check_a4_a9.py` |
-| A6a, B7 | `integrations/b7_social/` |
+| A6a, B7 | `integrations/b7_phan_hoi/` (model Phản hồi khách hàng); `integrations/b7_social/` là bản cũ, không dùng |
 | A7 (rule On webhook), A8, B6 | `integrations/odoo-rules/`, `wordpress/dominos-odoo-connector/` |
 | B5 | `integrations/postman/`, `integrations/n8n/B5_chuc_mung_won.md` |
 | B10 | `integrations/n8n/B10_cskh_ao.md`, `integrations/n8n/B10_giam_sat.md`, `integrations/n8n/prompt_cskh_ao.md` |
@@ -43,7 +43,7 @@ Chốt 09/12: dùng Odoo Education, cả nhóm chung một database, mỗi ngư�
 | Ngày | Việc | Mục đề |
 |---|---|---|
 | 09/12 | Database `uit-crm-dominos-pizza` đã tạo bằng `?edu`. Còn lại: cài app tối thiểu: CRM, Sales, Invoicing, Contacts, Calendar, Employees, Helpdesk, Studio, Dashboards; cài Tiếng Việt; mời Lan, Ái Linh và thầy (thầy: Administration); cấp quyền Administration cho Ái Linh (làm A1, A2) và Lan (import); ghi URL vào file thành viên, gửi thầy ngay | mục 1-2 đề |
-| 10/12 | Studio: model mới cho B7 (ví dụ lịch sử tương tác mạng xã hội): ≥5 field tự tạo, ≥1 Many2one đến Liên hệ hoặc Lead, có form và list. **B7:** viết ≥1 script ngoài gọi JSON-2 ghi dữ liệu vào model đó (hoặc 1 rule Execute Code); mô tả trigger, điều kiện, hành động; mã nguồn vào phụ lục | A6a, B7 |
+| 10/12 | **ĐÃ LÀM model** "Phản hồi khách hàng" (`integrations/b7_phan_hoi/`). Studio: model mới cho B7: ≥5 field tự tạo, ≥1 Many2one đến Liên hệ hoặc Lead, có form và list. **B7:** viết ≥1 script ngoài gọi JSON-2 ghi dữ liệu vào model đó (hoặc 1 rule Execute Code); mô tả trigger, điều kiện, hành động; mã nguồn vào phụ lục | A6a, B7 |
 | 11/12 | Studio › Reports: mẫu in PDF **mới** (không sửa mẫu có sẵn) có logo, bảng dữ liệu, dòng tổng, in thử | A6b, B8a |
 | 11/12 | **5 automation rule** trên Lead/Opportunity, mỗi rule gắn 1 pain point B1: ≥4 loại trigger (≥1 theo thời gian, ≥1 Stage is set to), ≥4 loại hành động, ≥1 rule nhiều hành động, rule nào cũng có domain, không Execute Code, tên không kết thúc bằng MSSV. Làm rule theo thời gian **sớm nhất** vì có thể trễ vài giờ mới chạy (C cần chụp cho B9). Thêm rule **On webhook** (form WordPress) và rule **Send Webhook Notification** khi sang Won (gửi `name`, `partner_id`, `expected_revenue`, `create_uid` sang n8n) | A7, B9 |
 | 11/12 | **A8:** form CF7 gửi vào Odoo tạo lead (Source = "Website WordPress", tên, email, điện thoại, mô tả, sales team); đơn WooCommerce tạo đơn bán (Customer Reference `WC-<số đơn>`, khách khớp email, chưa có thì tạo, sản phẩm khớp SKU, đặt thử 1 đơn ≥2 sản phẩm); không tạo 2 liên hệ trùng email. Lập bảng map trường cho B6 | A8, B6 |
@@ -83,7 +83,8 @@ C1 hồ sơ: avatar, múi giờ, Email Signature có họ tên; 3 công ty (emai
 Thầy khuyến khích làm AI agent (dùng Claude, ChatGPT...), ví dụ một nhân viên ảo chuyên vài skill, một nhân viên ảo chuyên kiểm tra việc và chỉ số. Nhóm dùng ý này cho B10, làm trên Helpdesk, chạy bằng Gemini bản miễn phí.
 
 **Pain point (C đưa vào B1):** phản hồi và khiếu nại của khách (giao trễ, sai món, pizza nguội, thái độ nhân viên) xử lý chậm và không đồng đều. KPI đề xuất (số "trước" là ước tính, ghi rõ giả định): thời gian phản hồi đầu tiên từ ~24 giờ xuống ≤1 giờ; tỷ lệ ticket giải quyết trong 24 giờ từ ~50% lên ≥85%; số ticket quá hạn chưa ai nhắc từ ~10/tuần về 0.
-**Vì sao khác B7, B8, B9:** B7 là lịch sử tương tác mạng xã hội (Studio + script), B8 là mẫu in và dashboard, B9 là rule trên Lead. B10 làm trên Helpdesk ticket và dùng mô hình ngôn ngữ để đọc nội dung phản hồi.
+**Chốt 09/12: B10 làm trên Helpdesk**, không làm trên model B7 (tách khỏi B7, có sẵn số liệu KPI của Helpdesk, dùng lại hướng dẫn n8n đã viết).
+**Vì sao khác B7, B8, B9:** B7 là lịch sử phản hồi theo từng khách (model Studio "Phản hồi khách hàng" + script nhập file), B8 là mẫu in và dashboard, B9 là rule trên Lead. B10 làm trên Helpdesk ticket và dùng mô hình ngôn ngữ để đọc nội dung phản hồi.
 
 **Nhân viên ảo 1 - "CSKH ảo"** (chạy mỗi khi có ticket mới)
 - Skill A, phân loại: loại vấn đề (giao trễ, sai món, chất lượng, thái độ, góp ý), mức độ, cảm xúc của khách.

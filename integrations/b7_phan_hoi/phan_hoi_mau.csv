@@ -1,0 +1,9 @@
+ma_phan_hoi,ngay,ho_ten,email,sdt,loai,muc_hai_long,noi_dung
+PH-1001,2026-12-08,Đỗ Quốc Phúc,kh001@khachle.example.com,0900000001,Khiếu nại,1,"Đơn tối qua giao trễ gần 1 tiếng, pizza nguội hết"
+PH-1002,2026-12-08,Phạm Mai Trang,kh002@khachle.example.com,0900000002,Khen,5,"Pizza hải sản ngon, shipper thân thiện"
+PH-1003,2026-12-09,Võ Quốc Cường,kh003@khachle.example.com,0900000003,Góp ý,3,Nên có thêm combo nhỏ cho 2 người
+PH-1004,2026-12-09,Đỗ Văn Phúc,kh019@khachle.example.com,0900000019,Khiếu nại,2,Giao sai món: đặt pizza bò nhưng nhận pizza gà
+PH-1005,2026-12-09,Lê Thu Hà,thuha@phanhoi.example.com,0912000201,Khiếu nại,3,Nhân viên tổng đài trả lời hơi chậm nhưng vẫn giải quyết được
+PH-1006,2026-12-10,Ngô Thanh Tâm,thanhtam@phanhoi.example.com,0912000202,Khen,4,Đặt tiệc công ty 30 người được chuẩn bị chu đáo
+PH-1007,2026-12-10,Đặng Gia Tuấn,kh020@khachle.example.com,0900000020,Góp ý,4,App nên cho chọn giờ giao chính xác hơn
+PH-1008,2026-12-10,Bùi Hữu Sơn,kh023@khachle.example.com,0900000023,Khiếu nại,1,Thái độ nhân viên giao hàng không lịch sự
