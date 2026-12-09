@@ -30,7 +30,8 @@
 config/ cấu hình Odoo | addons/ module tùy chỉnh | data/ CSV mẫu | db_backup/ dump DB
 scripts/ backup, restore | docs/report báo cáo | docs/bpmn sơ đồ | docs/screenshots ảnh | docs/reference tài liệu tham khảo
 ## Dùng với Claude Code (skill + MCP Odoo)
-- Skill Odoo cho dự án nằm trong `.claude/skills/`: `odoo-sales-crm-expert`, `odoo-docker-deployment`, `odoo-backup-strategy`, `odoo-rpc-api`, `odoo-inventory-optimizer`. Claude Code tự nạp khi mở repo.
+- **Máy mới: làm theo [docs/SETUP_CLAUDE.md](docs/SETUP_CLAUDE.md)** (script `scripts/setup-claude.ps1` cài uv, cua-driver, claude-mem và nhập API key).
+- Plugin dùng chung khai báo trong `.claude/settings.json`; 8 skill Odoo trong `.claude/skills/`. Claude Code tự nạp khi mở repo.
 - `.mcp.json` có 2 server MCP. Mỗi người tự đặt key trên máy mình bằng biến môi trường (KHÔNG ghi vào repo), rồi khởi động lại Claude.
 - Lệnh nhập key an toàn (không hiện ký tự), thay `TEN_BIEN` bằng tên biến bên dưới. Chú ý dán key vào dấu nhắc, không dán vào trong lệnh:
   - `$s = Read-Host 'API key' -AsSecureString; [Environment]::SetEnvironmentVariable('TEN_BIEN', [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)), 'User')`
