@@ -6,18 +6,6 @@
       "headers": {
         "Authorization": "Bearer ${ODOO_ONLINE_API_KEY}"
       }
-    },
-    "odoo-dominos": {
-      "command": "uvx",
-      "args": ["mcp-server-odoo"],
-      "env": {
-        "ODOO_URL": "${ODOO_DOMINOS_URL:-http://localhost:8069}",
-        "ODOO_DB": "${ODOO_DOMINOS_DB:-dominos}",
-        "ODOO_USER": "${ODOO_DOMINOS_USER:-admin}",
-        "ODOO_PASSWORD": "${ODOO_DOMINOS_API_KEY:-}",
-        "ODOO_YOLO": "${ODOO_DOMINOS_YOLO:-read}",
-        "ODOO_LOCALE": "vi_VN"
-      }
     }
   }
 }

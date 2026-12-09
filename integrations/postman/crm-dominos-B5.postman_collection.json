@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "CRM Dominos - B5 JSON-2",
+    "description": "Đồ án CRM EC213 Nhóm 03. Gọi JSON-2 trên database của nhóm. API key để trong Environment (loại secret), không dán vào request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. crm.lead search_read - cơ hội đã Won",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "bearer {{api_key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domain\": [[\"won_status\", \"=\", \"won\"]],\n  \"fields\": [\"name\", \"partner_id\", \"expected_revenue\", \"user_id\"],\n  \"limit\": 20\n}"
+        },
+        "url": { "raw": "{{base_url}}/json/2/crm.lead/search_read", "host": ["{{base_url}}"], "path": ["json", "2", "crm.lead", "search_read"] }
+      }
+    },
+    {
+      "name": "2. crm.lead create - Lead tạo từ Postman",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ids = pm.response.json();",
+              "pm.test('Tạo được lead', () => pm.expect(ids).to.be.an('array').that.is.not.empty);",
+              "pm.collectionVariables.set('lead_id', ids[0]);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "bearer {{api_key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vals_list\": [\n    {\n      \"name\": \"Lead tạo từ Postman\",\n      \"type\": \"lead\",\n      \"contact_name\": \"Khách thử Postman\",\n      \"email_from\": \"postman@thu.example.com\"\n    }\n  ]\n}"
+        },
+        "url": { "raw": "{{base_url}}/json/2/crm.lead/create", "host": ["{{base_url}}"], "path": ["json", "2", "crm.lead", "create"] }
+      }
+    },
+    {
+      "name": "3. crm.lead write - đổi Expected Revenue",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "bearer {{api_key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ids\": [{{lead_id}}],\n  \"vals\": { \"expected_revenue\": 15000000 }\n}"
+        },
+        "url": { "raw": "{{base_url}}/json/2/crm.lead/write", "host": ["{{base_url}}"], "path": ["json", "2", "crm.lead", "write"] }
+      }
+    },
+    {
+      "name": "4. crm.lead read - kiểm tra lại lead vừa sửa",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "bearer {{api_key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ids\": [{{lead_id}}],\n  \"fields\": [\"name\", \"expected_revenue\", \"create_uid\"]\n}"
+        },
+        "url": { "raw": "{{base_url}}/json/2/crm.lead/read", "host": ["{{base_url}}"], "path": ["json", "2", "crm.lead", "read"] }
+      }
+    },
+    {
+      "name": "5. LỖI - sai tên field",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "bearer {{api_key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domain\": [[\"doanh_thu\", \">\", 0]],\n  \"fields\": [\"name\"]\n}"
+        },
+        "url": { "raw": "{{base_url}}/json/2/crm.lead/search_read", "host": ["{{base_url}}"], "path": ["json", "2", "crm.lead", "search_read"] }
+      }
+    },
+    {
+      "name": "6. LỖI - thiếu API key",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"domain\": [],\n  \"fields\": [\"name\"],\n  \"limit\": 1\n}" },
+        "url": { "raw": "{{base_url}}/json/2/crm.lead/search_read", "host": ["{{base_url}}"], "path": ["json", "2", "crm.lead", "search_read"] }
+      }
+    },
+    {
+      "name": "7. LỖI - sai tên method",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "bearer {{api_key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"domain\": []\n}" },
+        "url": { "raw": "{{base_url}}/json/2/crm.lead/search_reed", "host": ["{{base_url}}"], "path": ["json", "2", "crm.lead", "search_reed"] }
+      }
+    }
+  ],
+  "variable": [ { "key": "lead_id", "value": "" } ]
+}

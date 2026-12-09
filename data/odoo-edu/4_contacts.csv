@@ -1,0 +1,81 @@
+id,name,parent_id/id,function,email,phone,street,city
+dom_lh01,Đỗ Mai Ngân,dom_cty01,Trưởng phòng Hành chính,ngan.dm@studiothietkebansac.example.com,0800000008,,
+dom_lh02,Huỳnh Quốc Nam,dom_cty02,Chuyên viên Nhân sự,nam.hq@quangcaomausac.example.com,0800000013,,
+dom_lh03,Hoàng Đức Sơn,dom_cty03,Thư ký Giám đốc,son.hd@nganhangbenthanh.example.com,0800000004,,
+dom_lh04,Huỳnh Minh Nam,dom_cty04,Trưởng phòng Kinh doanh,nam.hm@tuvankhoinghiep.example.com,0800000016,,
+dom_lh05,Huỳnh Quốc Hải,dom_cty05,Trưởng phòng Hành chính,hai.hq@xaydungphugia.example.com,0800000006,,
+dom_lh06,Trần Hữu Bình,dom_cty06,Chuyên viên Nhân sự,binh.th@duochungthinh.example.com,0800000009,,
+dom_lh07,Lê Quốc Long,dom_cty07,Thư ký Giám đốc,long.lq@thucphamvanloc.example.com,0800000015,,
+dom_lh08,Nguyễn Thị Chi,dom_cty08,Trưởng phòng Kinh doanh,chi.nt@anhnguglobalstar.example.com,0800000011,,
+dom_lh09,Võ Thu My,dom_cty09,Trưởng phòng Hành chính,my.vt@lequydon.example.com,0800000005,,
+dom_lh10,Phạm Thu My,dom_cty10,Chuyên viên Nhân sự,my.pt@memsaomai.example.com,0800000002,,
+dom_lh11,Lê Đức Tuấn,dom_cty11,Thư ký Giám đốc,tuan.ld@thuongmaihaidang.example.com,0800000003,,
+dom_lh12,Phạm Đức Tuấn,dom_cty12,Trưởng phòng Kinh doanh,tuan.pd@anhduong.example.com,0800000001,,
+dom_lh13,Huỳnh Khánh Trang,dom_cty13,Trưởng phòng Hành chính,trang.hk@dientuviendong.example.com,0800000012,,
+dom_lh14,Hoàng Văn Dũng,dom_cty14,Chuyên viên Nhân sự,dung.hv@dulichbienxanh.example.com,0800000010,,
+dom_lh15,Trần Thu Linh,dom_cty15,Thư ký Giám đốc,linh.tt@logisticsnamviet.example.com,0800000007,,
+dom_lh16,Phạm Quốc Bình,dom_cty16,Trưởng phòng Kinh doanh,binh.pq@phongkhamdakhoaan.example.com,0800000014,,
+dom_lh17,Ngô Thanh Hà,dom_cty17,Trưởng phòng Hành chính,ha.nt@truyenthongdonga.example.com,0800000017,,
+dom_lh18,Bùi Minh Khoa,dom_cty18,Chuyên viên Nhân sự,khoa.bm@kientrucnhaxinh.example.com,0800000018,,
+dom_lh19,Lý Ngọc Diệp,dom_cty19,Thư ký Giám đốc,diep.ln@quoctehoabinh.example.com,0800000019,,
+dom_lh20,Đặng Quốc Việt,dom_cty20,Trưởng phòng Kinh doanh,viet.dq@batdongsansonghong.example.com,0800000020,,
+dom_kh001,Đỗ Quốc Phúc,,,kh001@khachle.example.com,0900000001,214 Điện Biên Phủ,TP. Hồ Chí Minh
+dom_kh002,Phạm Mai Trang,,,kh002@khachle.example.com,0900000002,223 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh003,Võ Quốc Cường,,,kh003@khachle.example.com,0900000003,218 Lê Văn Việt,TP. Hồ Chí Minh
+dom_kh004,Đỗ Quốc Hưng,,,kh004@khachle.example.com,0900000004,285 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh005,Đặng Khánh Thảo,,,kh005@khachle.example.com,0900000005,288 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh006,Đỗ Mai Thảo,,,kh006@khachle.example.com,0900000006,61 Nguyễn Huệ,TP. Hồ Chí Minh
+dom_kh007,Phạm Mai My,,,kh007@khachle.example.com,0900000007,29 Nguyễn Huệ,TP. Hồ Chí Minh
+dom_kh008,Đỗ Quốc Tuấn,,,kh008@khachle.example.com,0900000008,10 Lê Văn Việt,TP. Hồ Chí Minh
+dom_kh009,Hoàng Ngọc My,,,kh009@khachle.example.com,0900000009,264 Nguyễn Huệ,TP. Hồ Chí Minh
+dom_kh010,Phạm Phương Giang,,,kh010@khachle.example.com,0900000010,166 Cách Mạng Tháng 8,TP. Hồ Chí Minh
+dom_kh011,Đặng Mai Lan,,,kh011@khachle.example.com,0900000011,288 Lê Lợi,TP. Hồ Chí Minh
+dom_kh012,Đặng Hữu Khoa,,,kh012@khachle.example.com,0900000012,172 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh013,Đặng Gia Hưng,,,kh013@khachle.example.com,0900000013,23 Điện Biên Phủ,TP. Hồ Chí Minh
+dom_kh014,Bùi Khánh Dung,,,kh014@khachle.example.com,0900000014,15 Cách Mạng Tháng 8,TP. Hồ Chí Minh
+dom_kh015,Huỳnh Minh Nam,,,kh015@khachle.example.com,0900000015,92 Điện Biên Phủ,TP. Hồ Chí Minh
+dom_kh016,Phạm Mai Giang,,,kh016@khachle.example.com,0900000016,159 Cách Mạng Tháng 8,TP. Hồ Chí Minh
+dom_kh017,Nguyễn Thị My,,,kh017@khachle.example.com,0900000017,142 Nguyễn Thị Thập,TP. Hồ Chí Minh
+dom_kh018,Đặng Mai Giang,,,kh018@khachle.example.com,0900000018,79 Nguyễn Thị Thập,TP. Hồ Chí Minh
+dom_kh019,Đỗ Văn Phúc,,,kh019@khachle.example.com,0900000019,272 Lê Lợi,TP. Hồ Chí Minh
+dom_kh020,Đặng Gia Tuấn,,,kh020@khachle.example.com,0900000020,8 Võ Văn Ngân,TP. Hồ Chí Minh
+dom_kh021,Đỗ Văn Hưng,,,kh021@khachle.example.com,0900000021,263 Quang Trung,TP. Hồ Chí Minh
+dom_kh022,Trần Thị Giang,,,kh022@khachle.example.com,0900000022,78 Võ Văn Ngân,TP. Hồ Chí Minh
+dom_kh023,Bùi Hữu Sơn,,,kh023@khachle.example.com,0900000023,107 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh024,Nguyễn Đức Phúc,,,kh024@khachle.example.com,0900000024,193 Cách Mạng Tháng 8,TP. Hồ Chí Minh
+dom_kh025,Đỗ Phương Linh,,,kh025@khachle.example.com,0900000025,55 Phạm Văn Đồng,TP. Hồ Chí Minh
+dom_kh026,Đặng Phương Chi,,,kh026@khachle.example.com,0900000026,282 Võ Văn Ngân,TP. Hồ Chí Minh
+dom_kh027,Đỗ Khánh Hà,,,kh027@khachle.example.com,0900000027,296 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh028,Trần Gia Khoa,,,kh028@khachle.example.com,0900000028,1 Phạm Văn Đồng,TP. Hồ Chí Minh
+dom_kh029,Trần Thị Chi,,,kh029@khachle.example.com,0900000029,65 Lê Lợi,TP. Hồ Chí Minh
+dom_kh030,Trần Thu Lan,,,kh030@khachle.example.com,0900000030,16 Lê Lợi,TP. Hồ Chí Minh
+dom_kh031,Hoàng Mai Chi,,,kh031@khachle.example.com,0900000031,71 Điện Biên Phủ,TP. Hồ Chí Minh
+dom_kh032,Trần Ngọc Hà,,,kh032@khachle.example.com,0900000032,157 Điện Biên Phủ,TP. Hồ Chí Minh
+dom_kh033,Đặng Khánh Lan,,,kh033@khachle.example.com,0900000033,104 Nguyễn Huệ,TP. Hồ Chí Minh
+dom_kh034,Nguyễn Mai Ngân,,,kh034@khachle.example.com,0900000034,276 Lê Lợi,TP. Hồ Chí Minh
+dom_kh035,Hoàng Minh Bình,,,kh035@khachle.example.com,0900000035,170 Lê Văn Việt,TP. Hồ Chí Minh
+dom_kh036,Hoàng Thị Thảo,,,kh036@khachle.example.com,0900000036,296 Quang Trung,TP. Hồ Chí Minh
+dom_kh037,Bùi Mai Chi,,,kh037@khachle.example.com,0900000037,19 Nguyễn Thị Thập,TP. Hồ Chí Minh
+dom_kh038,Đặng Văn Khoa,,,kh038@khachle.example.com,0900000038,101 Cách Mạng Tháng 8,TP. Hồ Chí Minh
+dom_kh039,Bùi Thị Dung,,,kh039@khachle.example.com,0900000039,52 Lê Văn Việt,TP. Hồ Chí Minh
+dom_kh040,Bùi Mai Chi,,,kh040@khachle.example.com,0900000040,163 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh041,Hoàng Minh Hưng,,,kh041@khachle.example.com,0900000041,8 Lê Văn Việt,TP. Hồ Chí Minh
+dom_kh042,Võ Gia Dũng,,,kh042@khachle.example.com,0900000042,92 Võ Văn Ngân,TP. Hồ Chí Minh
+dom_kh043,Nguyễn Thị Dung,,,kh043@khachle.example.com,0900000043,271 Quang Trung,TP. Hồ Chí Minh
+dom_kh044,Đặng Văn Hưng,,,kh044@khachle.example.com,0900000044,224 Phạm Văn Đồng,TP. Hồ Chí Minh
+dom_kh045,Lê Thị Hương,,,kh045@khachle.example.com,0900000045,13 Điện Biên Phủ,TP. Hồ Chí Minh
+dom_kh046,Nguyễn Thu Hà,,,kh046@khachle.example.com,0900000046,249 Võ Văn Ngân,TP. Hồ Chí Minh
+dom_kh047,Đỗ Minh Long,,,kh047@khachle.example.com,0900000047,117 Phạm Văn Đồng,TP. Hồ Chí Minh
+dom_kh048,Lê Văn Hưng,,,kh048@khachle.example.com,0900000048,280 Nguyễn Huệ,TP. Hồ Chí Minh
+dom_kh049,Bùi Quốc Hải,,,kh049@khachle.example.com,0900000049,218 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh050,Đỗ Gia Long,,,kh050@khachle.example.com,0900000050,149 Nguyễn Thị Thập,TP. Hồ Chí Minh
+dom_kh051,Đặng Văn Khoa,,,kh051@khachle.example.com,0900000051,89 Hoàng Diệu,TP. Hồ Chí Minh
+dom_kh052,Hoàng Quốc Anh,,,kh052@khachle.example.com,0900000052,78 Võ Văn Ngân,TP. Hồ Chí Minh
+dom_kh053,Đỗ Hữu Bình,,,kh053@khachle.example.com,0900000053,262 Lê Lợi,TP. Hồ Chí Minh
+dom_kh054,Võ Mai Ngân,,,kh054@khachle.example.com,0900000054,114 Cách Mạng Tháng 8,TP. Hồ Chí Minh
+dom_kh055,Huỳnh Thị Lan,,,kh055@khachle.example.com,0900000055,42 Phạm Văn Đồng,TP. Hồ Chí Minh
+dom_kh056,Lê Gia Hải,,,kh056@khachle.example.com,0900000056,196 Cách Mạng Tháng 8,TP. Hồ Chí Minh
+dom_kh057,Phạm Thị Lan,,,kh057@khachle.example.com,0900000057,251 Nguyễn Huệ,TP. Hồ Chí Minh
+dom_kh058,Đặng Phương My,,,kh058@khachle.example.com,0900000058,17 Quang Trung,TP. Hồ Chí Minh
+dom_kh059,Võ Phương Trang,,,kh059@khachle.example.com,0900000059,256 Lê Văn Việt,TP. Hồ Chí Minh
+dom_kh060,Huỳnh Khánh Lan,,,kh060@khachle.example.com,0900000060,243 Nguyễn Thị Thập,TP. Hồ Chí Minh

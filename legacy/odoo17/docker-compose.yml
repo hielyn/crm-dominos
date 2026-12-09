@@ -1,0 +1,46 @@
+# LƯU TRỮ: Odoo 17 Community chạy Docker (bỏ từ 09/12/2026, nhóm chuyển sang Odoo Education trên cloud).
+# Giữ lại để tra cứu. Tên project "crm-dominos" để dùng lại đúng volume cũ (crm-dominos_db-data, crm-dominos_odoo-data).
+# Chạy (từ thư mục gốc repo):
+#   docker compose -f legacy/odoo17/docker-compose.yml --env-file .env up -d
+name: crm-dominos
+
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:17.0
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+
+  # Bắt email gửi từ Odoo để demo (SMTP: host mailpit, port 1025; giao diện http://localhost:8025)
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+
+volumes:
+  db-data:
+  odoo-data:
