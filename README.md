@@ -29,3 +29,11 @@
 ## Cấu trúc
 config/ cấu hình Odoo | addons/ module tùy chỉnh | data/ CSV mẫu | db_backup/ dump DB
 scripts/ backup, restore | docs/report báo cáo | docs/bpmn sơ đồ | docs/screenshots ảnh | docs/reference tài liệu tham khảo
+## Dùng với Claude Code (skill + MCP Odoo)
+- Skill Odoo cho dự án nằm trong `.claude/skills/`: `odoo-sales-crm-expert`, `odoo-docker-deployment`, `odoo-backup-strategy`, `odoo-rpc-api`, `odoo-inventory-optimizer`. Claude Code tự nạp khi mở repo.
+- MCP Odoo cấu hình trong `.mcp.json` (server `odoo-dominos`, gói `mcp-server-odoo`, cần cài `uv`). Mặc định trỏ `http://localhost:8069`, database `dominos`, chế độ chỉ đọc (`ODOO_YOLO=read`, không cần module MCP trên Odoo 17 Community).
+- Mỗi người tự đặt tài khoản trên máy mình (KHÔNG ghi vào repo). Lấy API key trong Odoo: Tùy chọn (Preferences) > Bảo mật tài khoản (Account Security) > New API Key. Chạy trong PowerShell rồi khởi động lại Claude:
+  - `[Environment]::SetEnvironmentVariable('ODOO_DOMINOS_USER','email_dang_nhap_odoo','User')`
+  - `[Environment]::SetEnvironmentVariable('ODOO_DOMINOS_API_KEY', (Read-Host 'Odoo API key'), 'User')`
+  - Tùy chọn: `ODOO_DOMINOS_URL`, `ODOO_DOMINOS_DB`, `ODOO_DOMINOS_YOLO` (`read` hoặc `true` để cho ghi).
+- Odoo phải đang chạy (`docker compose up -d`) thì MCP mới kết nối được.
