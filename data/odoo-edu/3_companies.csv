@@ -1,0 +1,21 @@
+id,name,is_company,email,phone,street,city,country_id
+dom_cty01,Studio Thiết kế Bản Sắc,1,lienhe@studiothietkebansac.example.com,0280000008,157 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty02,Công ty TNHH Quảng cáo Màu Sắc,1,lienhe@quangcaomausac.example.com,0280000013,201 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty03,Ngân hàng Chi nhánh Bến Thành,1,lienhe@nganhangbenthanh.example.com,0280000004,224 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty04,Công ty TNHH Tư vấn Khởi Nghiệp,1,lienhe@tuvankhoinghiep.example.com,0280000016,287 Nguyễn Huệ,Hà Nội,Vietnam
+dom_cty05,Công ty CP Xây dựng Phú Gia,1,lienhe@xaydungphugia.example.com,0280000006,151 Nguyễn Huệ,Đà Nẵng,Vietnam
+dom_cty06,Công ty CP Dược Hưng Thịnh,1,lienhe@duochungthinh.example.com,0280000009,179 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty07,Công ty CP Thực phẩm Vạn Lộc,1,lienhe@thucphamvanloc.example.com,0280000015,22 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty08,Trung tâm Anh ngữ Global Star,1,lienhe@anhnguglobalstar.example.com,0280000011,133 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty09,Trường THPT Lê Quý Đôn,1,lienhe@lequydon.example.com,0280000005,108 Nguyễn Huệ,Hà Nội,Vietnam
+dom_cty10,Công ty CP Phần mềm Sao Mai,1,lienhe@memsaomai.example.com,0280000002,108 Nguyễn Huệ,Đà Nẵng,Vietnam
+dom_cty11,Công ty TNHH Thương mại Hải Đăng,1,lienhe@thuongmaihaidang.example.com,0280000003,127 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty12,Công ty TNHH Ánh Dương,1,lienhe@anhduong.example.com,0280000001,136 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty13,Công ty CP Điện tử Viễn Đông,1,lienhe@dientuviendong.example.com,0280000012,90 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty14,Công ty TNHH Du lịch Biển Xanh,1,lienhe@dulichbienxanh.example.com,0280000010,144 Nguyễn Huệ,Hà Nội,Vietnam
+dom_cty15,Công ty TNHH Logistics Nam Việt,1,lienhe@logisticsnamviet.example.com,0280000007,103 Nguyễn Huệ,Đà Nẵng,Vietnam
+dom_cty16,Phòng khám Đa khoa An Tâm,1,lienhe@phongkhamdakhoaan.example.com,0280000014,229 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty17,Công ty CP Truyền thông Đông Á,1,lienhe@truyenthongdonga.example.com,0280000017,32 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty18,Công ty TNHH Kiến trúc Nhà Xinh,1,lienhe@kientrucnhaxinh.example.com,0280000018,150 Nguyễn Huệ,TP. Hồ Chí Minh,Vietnam
+dom_cty19,Trường Quốc tế Hòa Bình,1,lienhe@quoctehoabinh.example.com,0280000019,299 Nguyễn Huệ,Hà Nội,Vietnam
+dom_cty20,Công ty CP Bất động sản Sông Hồng,1,lienhe@batdongsansonghong.example.com,0280000020,212 Nguyễn Huệ,Đà Nẵng,Vietnam

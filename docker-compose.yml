@@ -1,41 +1,9 @@
+# Website demo cho A8/B6: WordPress + WooCommerce + Contact Form 7, chạy trên máy A.
+# Odoo nằm trên cloud (https://uit-crm-dominos-pizza.odoo.com); WordPress gọi ra ngoài tới Odoo, Odoo không cần gọi vào máy A.
+# Biến môi trường lấy từ .env (KHÔNG commit .env). Xem .env.example.
+name: crm-dominos
+
 services:
-  db:
-    image: postgres:15
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: postgres
-      POSTGRES_USER: odoo
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-    volumes:
-      - db-data:/var/lib/postgresql/data
-
-  odoo:
-    image: odoo:17.0
-    restart: unless-stopped
-    depends_on:
-      - db
-    ports:
-      - "8069:8069" 
-    environment:
-      HOST: db
-      USER: odoo
-      PASSWORD: ${DB_PASSWORD}
-    volumes:
-      - odoo-data:/var/lib/odoo
-      - ./config:/etc/odoo
-      - ./addons:/mnt/extra-addons
-
-  # Bắt email gửi từ Odoo để demo (SMTP: host mailpit, port 1025; giao diện http://localhost:8025)
-  mailpit:
-    image: axllent/mailpit
-    restart: unless-stopped
-    ports:
-      - "8025:8025"
-    environment:
-      MP_SMTP_AUTH_ACCEPT_ANY: "1"
-      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
-
-  # Website WordPress + WooCommerce: http://localhost:8081 (đổi cổng bằng WP_PORT trong .env); gọi Odoo tại http://odoo:8069
   wp-db:
     image: mariadb:11
     restart: unless-stopped
@@ -59,12 +27,16 @@ services:
       WORDPRESS_DB_USER: wp
       WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD}
       WORDPRESS_DB_NAME: wordpress
+      # Plugin dominos-odoo-connector đọc các biến này (xem wordpress/dominos-odoo-connector/README.md)
+      DOMINOS_ODOO_URL: ${DOMINOS_ODOO_URL:-https://uit-crm-dominos-pizza.odoo.com}
+      DOMINOS_ODOO_API_KEY: ${DOMINOS_ODOO_API_KEY:-}
+      DOMINOS_ODOO_LEAD_WEBHOOK_URL: ${DOMINOS_ODOO_LEAD_WEBHOOK_URL:-}
+      DOMINOS_ODOO_ORDER_TEAM: ${DOMINOS_ODOO_ORDER_TEAM:-Online (Website/App)}
     volumes:
       - wp-data:/var/www/html
       - ./domino-demo:/var/www/html/wp-content/themes/domino-demo
+      - ./wordpress/dominos-odoo-connector:/var/www/html/wp-content/plugins/dominos-odoo-connector
 
 volumes:
-  db-data:
-  odoo-data:
   wp-db-data:
   wp-data:
