@@ -1,0 +1,15 @@
+{
+  "model": "x_tuong_tac_mang_xa_hoi",
+  "fields": {
+    "name": "x_name",
+    "ma_tin": "x_studio_ma_tin",
+    "kenh": "x_studio_kenh",
+    "noi_dung": "x_studio_noi_dung",
+    "thoi_gian": "x_studio_thoi_gian",
+    "y_dinh": "x_studio_y_dinh",
+    "khach_hang": "x_studio_khach_hang",
+    "co_hoi": "x_studio_co_hoi"
+  },
+  "lead_team": "Online (Website/App)",
+  "lead_tag": "Khách quen"
+}

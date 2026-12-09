@@ -1,48 +1,60 @@
-# CRM Domino's Pizza - EC213 (Odoo 17 trên Docker)
+# CRM Domino's Pizza - EC213, Nhóm 03
 
-## Chạy lần đầu
-1. `cp .env.example .env` rồi sửa mật khẩu
-2. Sửa `admin_passwd` trong `config/odoo.conf`
-3. `docker compose up -d`
-4. Mở http://localhost:8069, tạo database tên `dominos` (trùng `DB_NAME`), chọn Tiếng Việt, tắt Demo data
-5. Cài app: CRM, Sales, Inventory, Email Marketing
+Đồ án môn CRM (GV Văn Đức Sơn Hà). Từ 09/12/2026 nhóm làm trên **Odoo Education 20.0+e (cloud)** theo đề mới của thầy. Hạn nộp: **13/12/2026**.
 
-## Quyết định nền tảng (06/11/2026)
-- Odoo **Community 17.0** tự cài (Docker), KHÔNG dùng Enterprise/bản dùng thử
-- Ticket khiếu nại: module cộng đồng OCA `helpdesk_mgmt` (nhánh 17.0), đặt tại `addons/oca-helpdesk/`
-- SLA, cảnh báo, leo thang: tự cấu hình/viết (trường hạn xử lý, Automated Action, Schedule Activity)
-- Cài lại trên máy mới: `cd addons`, `git clone --depth 1 --branch 17.0 https://github.com/OCA/helpdesk.git oca-helpdesk`, xóa `oca-helpdesk/.git`, `docker compose restart odoo`, bật chế độ nhà phát triển > Apps > Cập nhật danh sách ứng dụng > cài Helpdesk Management
+| | |
+|---|---|
+| Database | https://uit-crm-dominos-pizza.odoo.com (tạo bằng `?edu`) |
+| Lộ trình, phân công | [docs/LO_TRINH.md](docs/LO_TRINH.md) |
+| Đề xuất cấu hình A1, A2 | [docs/CAU_HINH_A1_A2.md](docs/CAU_HINH_A1_A2.md) |
+| Nhật ký | [docs/LOG.md](docs/LOG.md) |
 
-## Môi trường đã kiểm thử
-- Odoo 17.0-20260908 Community, database `dominos`, ngôn ngữ Tiếng Việt, không demo data
-- Đã cài: CRM, Bán hàng, Tồn kho, Email Marketing, Helpdesk Management (OCA) (kèm Xuất hóa đơn, Liên hệ, Lịch, Thảo luận)
-- Windows, Docker 29.9.2, Docker Compose v5.6.1, Odoo 17.0 (image `odoo:17.0`), PostgreSQL 15
-- Trên Windows dùng PowerShell: `copy .env.example .env`. Script `.sh` chạy bằng Git Bash hoặc WSL.
-
-## Quy tắc làm việc nhóm
-- Nhánh: `main` (ổn định, chỉ merge qua Pull Request), mỗi người 1 nhánh `ten/chuc-nang` (vd `lan/pipeline`)
-- Commit: `[phan] noi dung` (vd `[4.7] cau hinh pipeline`)
-- Cấu hình Odoo nằm trong DB: sau mỗi mốc chạy `./scripts/backup.sh`; 1 người giữ bản backup chính, chia sẻ qua Drive (file lớn, không commit)
-- Ảnh chụp đặt tên theo mục báo cáo: `docs/screenshots/4.7_pipeline.png`
-- Nhật ký làm việc: `docs/LOG.md`
+| MSSV | Họ tên | Vai trò |
+|---|---|---|
+| 24520944 | Trần Hoàng Ngọc Lan | B - dữ liệu và phân tích |
+| 24520954 | Hà Yến Linh | A - hệ thống và tích hợp |
+| 24520967 | Phạm Phương Ái Linh | C - cấu hình, báo cáo, file nộp |
 
 ## Cấu trúc
-config/ cấu hình Odoo | addons/ module tùy chỉnh | data/ CSV mẫu | db_backup/ dump DB
-scripts/ backup, restore | docs/report báo cáo | docs/bpmn sơ đồ | docs/screenshots ảnh | docs/reference tài liệu tham khảo
-## Dùng với Claude Code (skill + MCP Odoo)
-- **Máy mới: làm theo [docs/SETUP_CLAUDE.md](docs/SETUP_CLAUDE.md)** (script `scripts/setup-claude.ps1` cài uv, cua-driver, claude-mem và nhập API key).
-- Plugin dùng chung khai báo trong `.claude/settings.json`; 8 skill Odoo trong `.claude/skills/`. Claude Code tự nạp khi mở repo.
-- `.mcp.json` có 2 server MCP. Mỗi người tự đặt key trên máy mình bằng biến môi trường (KHÔNG ghi vào repo), rồi khởi động lại Claude.
-- Lệnh nhập key an toàn (không hiện ký tự), thay `TEN_BIEN` bằng tên biến bên dưới. Chú ý dán key vào dấu nhắc, không dán vào trong lệnh:
-  - `$s = Read-Host 'API key' -AsSecureString; [Environment]::SetEnvironmentVariable('TEN_BIEN', [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)), 'User')`
+| Thư mục | Nội dung | Mục đề |
+|---|---|---|
+| `data/` | dữ liệu gốc của case (khách, đơn, sản phẩm, lead B2B, ticket) | |
+| `data/odoo-edu/` | file CSV import vào database (sinh bằng `scripts/make_edu_dataset.py`) | A4 |
+| `scripts/` | `make_edu_dataset.py` sinh CSV, `a4_finalize.py` hoàn tất A4 qua API, `check_a4_a9.py` tự kiểm (chỉ đọc), `setup-claude.ps1` | A4, A9 |
+| `integrations/odoo_json2.py` | client JSON-2 dùng chung cho các script | |
+| `integrations/b7_social/` | script đồng bộ tương tác mạng xã hội vào model Studio | A6a, B7 |
+| `integrations/postman/` | collection và environment mẫu cho Postman | B5 |
+| `integrations/n8n/` | hướng dẫn workflow chúc mừng Won (B5) và 2 nhân viên ảo AI (B10, Gemini miễn phí) | A7e-f, B5, B10 |
+| `integrations/odoo-rules/` | mã Python cho rule On webhook nhận form WordPress | A7e, A8 |
+| `wordpress/dominos-odoo-connector/` | plugin WordPress gửi form đặt tiệc và đơn WooCommerce vào Odoo | A8, B6 |
+| `domino-demo/` | theme WordPress (thực đơn, giỏ hàng, thanh toán, trang đặt tiệc) | A8 |
+| `docs/` | lộ trình, cấu hình, hướng dẫn Claude Code, BPMN, báo cáo, ảnh | B1-B12 |
+| `legacy/odoo17/` | **lưu trữ**: Odoo 17 Docker, module `dominos_*`, OCA helpdesk, tài liệu cũ. Không dùng cho bài nộp | |
 
-### `odoo-online`: Odoo Online của nhóm (MCP gốc của Odoo)
-- Endpoint `https://uit-crm-dominos-pizza.odoo.com/mcp` (bản saas 20.1, Enterprise), xác thực bằng header `Authorization: Bearer <API key>`.
-- Lấy key: avatar > Tùy chọn của tôi > Bảo mật > Create API Key. Key chỉ hiện một lần.
-- Biến môi trường: `ODOO_ONLINE_API_KEY` (bắt buộc), `ODOO_ONLINE_URL` (tùy chọn).
-- Lưu ý: server này có cả tool ghi (`ai_tool_create_records`, `ai_tool_update_records`), thao tác thẳng trên dữ liệu thật. Bản Online là Enterprise, khác nền tảng đã chốt (Community 17.0), chỉ dùng tham khảo/thử nghiệm.
+## Quy tắc quan trọng (tóm tắt, chi tiết ở lộ trình)
+- Mỗi người đăng nhập bằng **email trường** của mình. Không dùng chung user, không đổi mật khẩu người khác. Thầy có quyền Administration, không được hạ quyền hay xóa.
+- **Phần cá nhân C1-C8 tự tay làm trên giao diện**: không import, không chạy script, không dùng MCP/AI tạo hộ. Tên bản ghi kết thúc ` - <MSSV>`, email khách `@<MSSV>.example.com`.
+- API chỉ dùng **JSON-2** (`/json/2/<model>/<method>`, header `Authorization: bearer <key>`). Không dùng XML-RPC/JSON-RPC.
+- Không commit API key, bot token, mật khẩu. Key để trong `.env` (đã nằm trong `.gitignore`), Credentials của n8n, Environment loại secret của Postman. Che key, token, chat ID, URL webhook trong mọi ảnh và video.
 
-### `odoo-dominos`: Odoo Community 17.0 chạy Docker trên máy
-- Gói `mcp-server-odoo` (cần cài `uv`), chế độ chỉ đọc qua XML-RPC (`ODOO_YOLO=read`, không cần module MCP).
-- Biến môi trường: `ODOO_DOMINOS_USER`, `ODOO_DOMINOS_API_KEY` (key tạo trên Odoo local); tùy chọn `ODOO_DOMINOS_URL` (mặc định `http://localhost:8069`), `ODOO_DOMINOS_DB` (mặc định `dominos`), `ODOO_DOMINOS_YOLO` (`read` hoặc `true`).
-- Odoo phải đang chạy (`docker compose up -d`) thì MCP mới kết nối được.
+## Website WordPress (máy A)
+1. `copy .env.example .env`, điền mật khẩu WordPress, `DOMINOS_ODOO_API_KEY`, `DOMINOS_ODOO_LEAD_WEBHOOK_URL`.
+2. `docker compose up -d` rồi mở http://localhost:8081.
+3. Kích hoạt theme **Domino Demo** (`domino-demo/README-CAI-DAT.md`) và plugin **Dominos Odoo Connector** (`wordpress/dominos-odoo-connector/README.md`).
+
+Odoo 17 cũ (nếu còn cần tra cứu): `docker compose -f legacy/odoo17/docker-compose.yml --env-file .env up -d`.
+
+## Script Python
+Cần Python 3.10+, không cần cài thư viện ngoài. Đặt `ODOO_URL` và `ODOO_API_KEY` trong biến môi trường (hoặc `.env`) rồi chạy, ví dụ:
+```powershell
+python scripts/make_edu_dataset.py
+python scripts/a4_finalize.py --dry-run
+python scripts/check_a4_a9.py
+```
+Thứ tự import và việc tay còn lại: [data/odoo-edu/README.md](data/odoo-edu/README.md).
+
+## Làm việc nhóm
+- Nhánh: `main` ổn định, chỉ merge qua Pull Request; mỗi người một nhánh `ten/chuc-nang`.
+- Commit: `[muc] noi dung`, ví dụ `[A8] plugin WordPress gui don Woo`.
+- Ảnh minh chứng đặt tên theo mục: `docs/screenshots/B5_postman_search_read.png`.
+- Dùng Claude Code: xem [docs/SETUP_CLAUDE.md](docs/SETUP_CLAUDE.md).
