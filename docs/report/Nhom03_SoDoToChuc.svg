@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1200" height="430" fill="#ffffff"/>
+  <rect x="420" y="30" width="360" height="80" rx="8" fill="#0b4f8a"/>
+  <text x="600" y="66" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">Domino's Pizza Việt Nam</text>
+  <text x="600" y="93" text-anchor="middle" font-size="15" fill="#dbe8f5">Ban điều hành</text>
+  <g stroke="#555" stroke-width="2" fill="none">
+    <line x1="600" y1="110" x2="600" y2="150"/>
+    <line x1="150" y1="150" x2="1050" y2="150"/>
+    <line x1="150" y1="150" x2="150" y2="190"/>
+    <line x1="450" y1="150" x2="450" y2="190"/>
+    <line x1="750" y1="150" x2="750" y2="190"/>
+    <line x1="1050" y1="150" x2="1050" y2="190"/>
+  </g>
+  <g font-size="15" text-anchor="middle">
+    <rect x="30" y="190" width="240" height="200" rx="8" fill="#eef4fb" stroke="#0b4f8a" stroke-width="2"/>
+    <text x="150" y="222" font-size="19" font-weight="bold" fill="#0b4f8a">Kinh doanh</text>
+    <text x="150" y="252">Hà Yến Linh</text>
+    <text x="150" y="274" fill="#555">User: Linh Hà Yến</text>
+    <text x="150" y="306">Trưởng nhóm</text>
+    <text x="150" y="326">Đơn tiệc B2B</text>
+    <text x="150" y="356" fill="#555">Liên hệ, báo giá, chốt đơn,</text>
+    <text x="150" y="376" fill="#555">xuất hóa đơn</text>
+
+    <rect x="330" y="190" width="240" height="200" rx="8" fill="#eef4fb" stroke="#0b4f8a" stroke-width="2"/>
+    <text x="450" y="222" font-size="19" font-weight="bold" fill="#0b4f8a">Marketing</text>
+    <text x="450" y="252">Trần Hoàng Ngọc Lan</text>
+    <text x="450" y="274" fill="#555">User: Trần Hoàng Ngọc Lan</text>
+    <text x="450" y="306">Trưởng nhóm</text>
+    <text x="450" y="326">Online (Website/App)</text>
+    <text x="450" y="356" fill="#555">Tiếp nhận lead, nuôi dưỡng,</text>
+    <text x="450" y="376" fill="#555">ưu đãi, khách thân thiết</text>
+
+    <rect x="630" y="190" width="240" height="200" rx="8" fill="#eef4fb" stroke="#0b4f8a" stroke-width="2"/>
+    <text x="750" y="222" font-size="19" font-weight="bold" fill="#0b4f8a">Chăm sóc khách hàng</text>
+    <text x="750" y="252">Phạm Phương Ái Linh</text>
+    <text x="750" y="274" fill="#555">User: Phạm Phương Ái Linh</text>
+    <text x="750" y="306">Thành viên 2 sales team</text>
+    <text x="750" y="326">Helpdesk</text>
+    <text x="750" y="356" fill="#555">Khảo sát hài lòng, xử lý</text>
+    <text x="750" y="376" fill="#555">phản hồi và khiếu nại</text>
+
+    <rect x="930" y="190" width="240" height="200" rx="8" fill="#eef4fb" stroke="#0b4f8a" stroke-width="2"/>
+    <text x="1050" y="222" font-size="19" font-weight="bold" fill="#0b4f8a">Cửa hàng</text>
+    <text x="1050" y="252">Nhân viên Cửa hàng Q7</text>
+    <text x="1050" y="274" fill="#555">(nhân viên, không có user)</text>
+    <text x="1050" y="306">Cửa hàng Quận 7</text>
+    <text x="1050" y="326">TP. HCM</text>
+    <text x="1050" y="356" fill="#555">Chuẩn bị đơn tiệc,</text>
+    <text x="1050" y="376" fill="#555">giao cho khách</text>
+  </g>
+</svg>
