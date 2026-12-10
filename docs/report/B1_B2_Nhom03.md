@@ -138,26 +138,28 @@ Quy trình có 3 gateway rẽ nhánh và 1 gateway chờ sự kiện:
 
 | Mã | Tên task | Người thực hiện (lane) | Đầu vào | Đầu ra | App/màn hình Odoo |
 |---|---|---|---|---|---|
-| T01 | Đăng ưu đãi đặt tiệc | Marketing | Chiến dịch tiệc cuối năm được duyệt | Trang ưu đãi đặt tiệc có form liên hệ gửi về `dattiec@` | Website › trang ưu đãi (hoặc form WordPress ở A8) |
-| T02 | Tiếp nhận lead | Marketing (hệ thống tự động) | Email hoặc form đặt tiệc của khách gửi tới `dattiec@` | Lead mới thuộc team Đơn tiệc B2B, giai đoạn Mới; rule R1 tạo hoạt động Gọi điện | CRM › Lead (lead tạo từ email alias) |
+| T01 | Đăng ưu đãi đặt tiệc | Marketing | Chiến dịch tiệc cuối năm được duyệt | Dòng ưu đãi tiệc cuối năm trên trang Đặt tiệc, trang có form Contact Form 7 nối với Odoo | WordPress (theme `domino-demo`) › Trang › Đặt tiệc |
+| T02 | Tiếp nhận lead | Marketing (hệ thống tự động) | Form Đặt tiệc khách gửi trên WordPress | Rule On webhook tìm hoặc tạo khách theo email, tạo lead nguồn Website WordPress, team Đơn tiệc B2B, giai đoạn Mới; rule R1 tạo hoạt động Gọi điện | CRM › Lead (lead tạo từ form WordPress, A8) |
 | T03 | Liên hệ khách | Kinh doanh | Lead mới | Hoạt động Gọi điện đã hoàn thành, kết quả ghi bằng Log note; xác định khách có nhu cầu thật hay không | CRM › Lead › Hoạt động (Gọi điện), Log note |
 | T04 | Đánh dấu lead thất bại | Kinh doanh | Lead không có nhu cầu thật (nhánh Không) | Lead Mất, lý do "Không có nhu cầu" | CRM › Lead › Mất |
 | T05 | Chuyển lead thành cơ hội | Kinh doanh | Lead có nhu cầu thật (nhánh Có) | Cơ hội gắn với khách hàng, giai đoạn Đã liên hệ | CRM › Lead › Chuyển thành cơ hội |
 | T06 | Lập và gửi báo giá | Kinh doanh | Cơ hội đã liên hệ | Báo giá gửi khách qua email; cơ hội sang giai đoạn Đã báo giá | CRM › Cơ hội › Báo giá mới › Gửi qua email |
 | T07 | Gọi nhắc báo giá | Kinh doanh | Quá 2 ngày khách chưa trả lời báo giá | Hoạt động Gọi điện (rule R2 tạo, hạn 2 ngày) đã hoàn thành; quay lại chờ khách phản hồi | CRM › Cơ hội › Hoạt động (Gọi điện) › Đánh dấu xong |
 | T08 | Xác nhận đơn bán | Kinh doanh | Khách đồng ý báo giá (nhánh Đồng ý) | Đơn bán đã xác nhận; cơ hội được bấm Đánh dấu thắng (giai đoạn Thắng), rule R5 gửi email cảm ơn | Bán hàng › Báo giá › Xác nhận; CRM › Cơ hội › Đánh dấu thắng |
-| T09 | Chuẩn bị và giao đơn | Cửa hàng | Đơn bán đã xác nhận | Phiếu giao hàng đã xác nhận (Hoàn tất) | Tồn kho › Phiếu giao hàng › Kiểm tra hàng sẵn có › Xác nhận |
+| T09 | Chuẩn bị và giao đơn | Cửa hàng | Đơn bán đã xác nhận | Phiếu giao hàng đã xác nhận (Hoàn tất) | Tồn kho › Phiếu giao hàng › nhập số lượng giao › Xác nhận |
 | T10 | Xuất hóa đơn | Kinh doanh | Đơn đã giao | Hóa đơn đã vào sổ (Posted), gửi khách, đã ghi nhận thanh toán | Bán hàng › Đơn bán › Tạo hóa đơn › Xác nhận › Gửi › Ghi nhận thanh toán |
-| T11 | Khảo sát mức hài lòng | Chăm sóc khách hàng | Hóa đơn đã thanh toán | Tin khảo sát đã gửi và câu trả lời của khách đã ghi nhận trong chatter của đơn bán | Bán hàng › Đơn bán › Gửi tin |
+| T11 | Khảo sát mức hài lòng | Chăm sóc khách hàng | Hóa đơn đã thanh toán | Tin khảo sát đã gửi; câu trả lời của khách ghi trong chatter đơn bán và trong bản ghi Phản hồi khách hàng (loại, mức hài lòng, cơ hội) | Bán hàng › Đơn bán › Gửi tin; CRM › Phản hồi khách hàng |
 | T12 | Tạo ticket khiếu nại | Chăm sóc khách hàng | Khách trả lời không hài lòng (nhánh Không) | Ticket khiếu nại mới trong team Helpdesk CSKH | Helpdesk › Ticket mới |
-| T13 | Ghi lý do thất bại | Kinh doanh | Khách từ chối báo giá (nhánh Từ chối) | Cơ hội Mất, có lý do (ví dụ Giá cao) và Closing Note | CRM › Cơ hội › Mất |
-| T14 | Gửi ưu đãi nuôi dưỡng | Marketing | Hết thời hạn chờ 30 ngày (timer P30D) | Cơ hội được khôi phục, gắn thẻ "Nuôi dưỡng lại", email ưu đãi đã gửi | CRM › Cơ hội đã mất › Khôi phục, Thẻ, Gửi tin |
+| T13 | Ghi lý do thất bại | Kinh doanh | Khách từ chối báo giá (nhánh Từ chối) | Cơ hội Mất, có lý do (ví dụ Giá cao) và Closing Note; báo giá khách từ chối được hủy | CRM › Cơ hội › Mất; Bán hàng › Báo giá › Hủy |
+| T14 | Gửi ưu đãi nuôi dưỡng | Marketing | Hết thời hạn chờ 30 ngày (timer P30D) | Cơ hội được khôi phục, gắn thẻ "Nuôi dưỡng lại", email ưu đãi đã gửi, có hoạt động gọi hỏi phản hồi | CRM › Cơ hội đã mất › Khôi phục, Thẻ, Gửi tin, Hoạt động |
 
 **Ghi chú thực hiện trên Odoo:**
-- Đánh dấu Mất sẽ lưu trữ cơ hội và xóa các hoạt động đang có. Vì vậy hoạt động hẹn 30 ngày được tạo **sau** khi đánh Mất ở T13.
+- Đánh dấu Mất lưu trữ cơ hội nhưng không xóa hoạt động đang có. Sau T13, hoàn tất hoạt động R2 còn treo (khách đã phản hồi) rồi tạo hoạt động "Nuôi dưỡng lại sau 30 ngày" trên cơ hội đã mất.
 - Vì hạn nộp, T14 được chạy mô phỏng trước khi hết 30 ngày.
 - Cơ hội khôi phục ở T14 là cơ hội mở, nên phải đủ điều kiện A9: ngày chốt dự kiến từ 14/12/2026, có hoạt động còn hạn, doanh thu dự kiến lớn hơn 0, có nhân viên kinh doanh và sales team.
 - Ở T08, xác nhận đơn bán không tự chuyển cơ hội sang Thắng; phải bấm Đánh dấu thắng trên cơ hội.
+- Ở T09, sản phẩm SP031, SP016 là loại lưu kho nhưng tồn bằng 0 (pizza làm theo đơn), nên nhập số lượng giao rồi Xác nhận. Người làm cần quyền Tồn kho: Người dùng.
+- Ở T06, mỗi dòng báo giá phải chọn sản phẩm trong danh sách gợi ý; nếu chỉ gõ tên, dòng không gắn sản phẩm và đơn giá bằng 0.
 
 ### 2.4. Thực hiện quy trình trên Odoo
 
@@ -165,32 +167,39 @@ Chạy 3 luồng để phủ mọi nhánh của các gateway. Mỗi task chụp 
 
 | Luồng | Lead | Đường đi |
 |---|---|---|
-| A | Tiệc tất niên 60 suất - B2 | T01 → T02 → T03 → Có → T05 → T06 → (quá 2 ngày) T07 → khách phản hồi → Đồng ý → T08 → T09 → T10 → T11 → Không hài lòng → T12 |
-| B | Hỏi thử giá pizza - B2 | T02 → T03 → Không → T04 (lý do "Không có nhu cầu") |
-| C | Tiệc sinh nhật 30 suất - B2 | T02 → T03 → Có → T05 → T06 → khách phản hồi → Từ chối → T13 → (chờ 30 ngày) → T14 |
+| A | Đặt tiệc 60 suất - Công ty CP Xây dựng Phú Gia | T01 → T02 → T03 → Có → T05 → T06 → (quá 2 ngày) T07 → khách phản hồi → Đồng ý → T08 → T09 → T10 → T11 → Không hài lòng → T12 |
+| B | Đặt tiệc 2 suất - Trần Văn Minh | T02 → T03 → Không → T04 (lý do "Không có nhu cầu") |
+| C | Đặt tiệc 30 suất - Công ty TNHH Thương mại Hải Đăng | T02 → T03 → Có → T05 → T06 → khách phản hồi → Từ chối → T13 → (chờ 30 ngày) → T14 |
 
-Nhánh Có của gateway "Khách hài lòng?": lấy một đơn bán đã giao và đã có hóa đơn khác trong dataset, gửi tin khảo sát (T11) và ghi nhận khách trả lời hài lòng; không tạo ticket.
+Ba lead được tạo bằng cách gửi form Đặt tiệc trên WordPress (http://localhost:8082/dat-tiec/). Tên lead do rule On webhook đặt theo mẫu "Đặt tiệc <số suất> suất - <công ty hoặc người liên hệ>". Luồng A và C dùng email của công ty có sẵn trong dataset (`lienhe@...example.com`), nên rule gắn lead vào khách cũ, không tạo liên hệ trùng. Luồng B dùng một khách mới `minh.tran@hoigia.example.com`.
 
-Ở bước T05, chọn **Liên kết với khách hàng có sẵn** và dùng một công ty trong dataset (email `*.example.com`), để khách của quy trình đúng quy ước email của đề.
+Nhánh Có của gateway "Khách hài lòng?": dùng đơn S00028 của dataset (đơn của Ái Linh), gửi tin khảo sát (T11), ghi nhận khách trả lời 5/5 và tạo bản ghi Phản hồi khách hàng loại Khen; không tạo ticket. Đơn này không chạy T09, T10 để giữ nguyên dữ liệu A4.
+
+Luồng A: T03 có một hoạt động Gọi lúc 16:04 ghi nhầm nội dung của lead khác; chatter có ghi chú đính chính và hoạt động Gọi ghi đúng ngay sau đó. Báo giá S00039 được gửi lại sau khi sửa dòng thiếu sản phẩm (chatter có ghi chú).
 
 [Chèn ảnh theo thứ tự: Hình 3. T01 Đăng ưu đãi đặt tiệc ... Hình 16. T14 Gửi ưu đãi nuôi dưỡng.]
 
 ### 2.5. Bản ghi đã dùng
 
-**Bảng 6. Bản ghi dùng để chạy quy trình** (điền tên thật sau khi chạy)
+**Bảng 6. Bản ghi dùng để chạy quy trình** (chạy ngày 10/12/2026, user Phạm Phương Ái Linh)
 
 | Loại bản ghi | Tên bản ghi trên Odoo | Task/nhánh liên quan |
 |---|---|---|
-| Trang ưu đãi | [tên trang website] | T01 |
-| Khách hàng | [công ty dataset dùng ở luồng A và C] | T05 |
-| Lead (nhánh Không) | Hỏi thử giá pizza - B2 | T02, T03, T04, nhánh Không |
-| Cơ hội (nhánh chốt được) | Tiệc tất niên 60 suất - B2 | T02–T08, nhánh Có và Đồng ý |
-| Cơ hội (nhánh thất bại) | Tiệc sinh nhật 30 suất - B2 | T02–T06, T13, T14, nhánh Từ chối |
-| Báo giá/đơn bán | [S000xx của luồng A] | T06–T11 |
-| Phiếu giao hàng | [WH/OUT/xxxxx] | T09 |
-| Hóa đơn | [INV/2026/xxxxx] | T10 |
-| Ticket khiếu nại | [tên ticket] | T12, nhánh Không hài lòng |
-| Đơn bán nhánh hài lòng | [S000xx đơn khác] | T11, nhánh Có hài lòng |
+| Trang ưu đãi | Trang Đặt tiệc trên WordPress (`/dat-tiec/`), dòng "Ưu đãi tiệc cuối năm: giảm 10% cho đơn từ 30 suất" | T01 |
+| Rule nhận form | Form WordPress: tạo lead đặt tiệc (On webhook, A8) | T02 |
+| Khách hàng luồng A | Công ty CP Xây dựng Phú Gia (`lienhe@xaydungphugia.example.com`) | T05–T12 |
+| Khách hàng luồng C | Công ty TNHH Thương mại Hải Đăng (`lienhe@thuongmaihaidang.example.com`) | T05, T06, T13, T14 |
+| Lead (nhánh Không) | Đặt tiệc 2 suất - Trần Văn Minh | T02, T03, T04, nhánh Không |
+| Cơ hội (nhánh chốt được) | Đặt tiệc 60 suất - Công ty CP Xây dựng Phú Gia | T02–T08, nhánh Có và Đồng ý |
+| Cơ hội (nhánh thất bại) | Đặt tiệc 30 suất - Công ty TNHH Thương mại Hải Đăng | T02–T06, T13, T14, nhánh Từ chối |
+| Báo giá/đơn bán luồng A | S00039 (8.316.000 ₫) | T06–T11 |
+| Báo giá luồng C | S00040 (4.039.200 ₫, đã hủy sau khi khách từ chối) | T06, T13 |
+| Phiếu giao hàng | WH/OUT/00016 | T09 |
+| Hóa đơn | INV/2026/00001 (đã thanh toán) | T10 |
+| Phản hồi khách hàng (không hài lòng) | Khiếu nại tiệc tất niên 60 suất - B2 (mức 2) | T11, nhánh Không hài lòng |
+| Ticket khiếu nại | Khiếu nại tiệc tất niên 60 suất - B2 (#00001), team CSKH | T12 |
+| Đơn bán nhánh hài lòng | S00028 (Công ty TNHH Du lịch Biển Xanh) | T11, nhánh Có hài lòng |
+| Phản hồi khách hàng (hài lòng) | Khen tiệc họp mặt cuối năm 46 suất - B2 (mức 5) | T11, nhánh Có hài lòng |
 
 ---
 

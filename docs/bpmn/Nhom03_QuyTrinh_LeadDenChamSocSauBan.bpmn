@@ -58,18 +58,18 @@
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:sendTask id="Task_T01" name="T01 Đăng ưu đãi đặt tiệc">
-      <bpmn:documentation>Odoo Website: đăng trang ưu đãi đặt tiệc kèm form liên hệ gửi về alias dattiec@ của team Đơn tiệc B2B (hoặc form WordPress ở A8).</bpmn:documentation>
+      <bpmn:documentation>WordPress (theme domino-demo): đăng dòng ưu đãi tiệc cuối năm trên trang Đặt tiệc, trang có form Contact Form 7 nối với Odoo (A8).</bpmn:documentation>
       <bpmn:incoming>Flow_1</bpmn:incoming>
       <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:intermediateCatchEvent id="Event_Form" name="Form đặt tiệc đã được gửi">
-      <bpmn:documentation>Odoo: khách gửi email hoặc form tới alias dattiec@.</bpmn:documentation>
+      <bpmn:documentation>Khách gửi form Đặt tiệc trên WordPress; plugin dominos-odoo-connector gửi dữ liệu tới rule On webhook của Odoo.</bpmn:documentation>
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_3</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MED_Event_Form" />
     </bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="Task_T02" name="T02 Tiếp nhận lead">
-      <bpmn:documentation>Odoo: hệ thống tự tạo Lead thuộc team Đơn tiệc B2B, giai đoạn Mới; rule R1 tạo hoạt động Gọi điện.</bpmn:documentation>
+      <bpmn:documentation>Odoo: rule On webhook tìm hoặc tạo khách theo email, tạo Lead nguồn Website WordPress, team Đơn tiệc B2B, giai đoạn Mới; rule R1 tạo hoạt động Gọi điện.</bpmn:documentation>
       <bpmn:incoming>Flow_3</bpmn:incoming>
       <bpmn:outgoing>Flow_4</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -137,7 +137,7 @@
       <bpmn:outgoing>Flow_18</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:intermediateCatchEvent id="Event_T_Cho" name="Thời hạn nuôi dưỡng đã hết">
-      <bpmn:documentation>Đánh dấu Mất sẽ xóa các hoạt động đang có, nên sau khi đánh Mất mới tạo hoạt động hẹn 30 ngày trên cơ hội đã mất. Vì hạn nộp, T14 được chạy mô phỏng trước khi hết 30 ngày.</bpmn:documentation>
+      <bpmn:documentation>Sau khi đánh Mất ở T13, tạo hoạt động Việc cần làm "Nuôi dưỡng lại sau 30 ngày" trên cơ hội đã mất. Vì hạn nộp, T14 được chạy mô phỏng trước khi hết 30 ngày.</bpmn:documentation>
       <bpmn:incoming>Flow_18</bpmn:incoming>
       <bpmn:outgoing>Flow_19</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TED_Event_T_Cho">
@@ -158,7 +158,7 @@
       <bpmn:outgoing>Flow_21</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Task_T09" name="T09 Chuẩn bị và giao đơn">
-      <bpmn:documentation>Odoo Tồn kho: phiếu giao hàng của đơn bán, Kiểm tra hàng sẵn có, rồi Xác nhận (Validate).</bpmn:documentation>
+      <bpmn:documentation>Odoo Tồn kho: mở phiếu giao hàng của đơn bán, nhập số lượng giao, rồi Xác nhận (Validate). Người làm cần quyền Tồn kho: Người dùng.</bpmn:documentation>
       <bpmn:incoming>Flow_21</bpmn:incoming>
       <bpmn:outgoing>Flow_22</bpmn:outgoing>
     </bpmn:userTask>
@@ -168,7 +168,7 @@
       <bpmn:outgoing>Flow_23</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Task_T11" name="T11 Khảo sát mức hài lòng">
-      <bpmn:documentation>Odoo: Gửi tin trên đơn bán kèm câu hỏi khảo sát; câu trả lời của khách về chatter của đơn bán được ghi nhận để đánh giá mức hài lòng.</bpmn:documentation>
+      <bpmn:documentation>Odoo: Gửi tin trên đơn bán kèm câu hỏi khảo sát; câu trả lời của khách được ghi trong chatter đơn bán và trong bản ghi CRM › Phản hồi khách hàng (loại phản hồi, mức hài lòng 1–5, gắn cơ hội).</bpmn:documentation>
       <bpmn:incoming>Flow_23</bpmn:incoming>
       <bpmn:outgoing>Flow_24</bpmn:outgoing>
     </bpmn:userTask>
