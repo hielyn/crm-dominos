@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/json/2/crm.lead/search_reed"
+method: POST
+headers:
+  Authorization: bearer {{api_key}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "domain": []
+    }
+order: 7000

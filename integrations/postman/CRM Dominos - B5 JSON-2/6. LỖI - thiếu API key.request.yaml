@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base_url}}/json/2/crm.lead/search_read"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "domain": [],
+      "fields": ["name"],
+      "limit": 1
+    }
+order: 6000

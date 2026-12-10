@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base_url}}/json/2/crm.lead/write"
+method: POST
+headers:
+  Authorization: bearer {{api_key}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "ids": [{{lead_id}}],
+      "vals": { "expected_revenue": 15000000 }
+    }
+order: 3000

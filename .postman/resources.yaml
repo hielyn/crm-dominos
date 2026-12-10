@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: 735ab413-89ff-407b-8d6f-a4d6fff4fe1d
+
+localResources:
+  collections:
+    - ../integrations/postman/CRM Dominos - B5 JSON-2
+  environments:
+    - ../integrations/postman/CRM Dominos - Odoo Education.environment.yaml

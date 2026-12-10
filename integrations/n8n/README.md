@@ -12,7 +12,7 @@ API key Odoo: tạo ở avatar › My Preferences › Account Security. Key có 
 ## Các workflow
 | File hướng dẫn | Workflow | Mục đề |
 |---|---|---|
-| [B5_chuc_mung_won.md](B5_chuc_mung_won.md) | Odoo Won → Telegram → log note | A7e, A7f, B5 bước 4 |
+| [B5_chuc_mung_won.md](B5_chuc_mung_won.md), file import [B5_chuc_mung_won.workflow.json](B5_chuc_mung_won.workflow.json) | Odoo Won → đọc tên qua JSON-2 → Telegram → log note | A7e, A7f, B5 bước 4 |
 | [B10_cskh_ao.md](B10_cskh_ao.md) | Ticket mới → Gemini phân loại, soạn trả lời → Odoo + Telegram | B10 |
 | [B10_giam_sat.md](B10_giam_sat.md) | 8:00 hằng ngày: kiểm tra ticket trễ, tính chỉ số → Telegram | B10 |
 
