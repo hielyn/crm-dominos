@@ -21,9 +21,10 @@ partner = Partner.search([("email", "=ilike", email)], limit=1)
 if not partner:
     vals = {"name": contact, "email": email, "phone": phone}
     if company:
-        company_partner = Partner.search([("name", "=ilike", company), ("is_company", "=", True)], limit=1)
+        # Odoo 20 không còn ô "Là công ty" (is_company luôn False): công ty = liên hệ cấp cao nhất cùng tên
+        company_partner = Partner.search([("name", "=ilike", company), ("parent_id", "=", False)], limit=1)
         if not company_partner:
-            company_partner = Partner.create({"name": company, "is_company": True})
+            company_partner = Partner.create({"name": company})
         vals["parent_id"] = company_partner.id
     partner = Partner.create(vals)
 
@@ -55,6 +56,8 @@ else:
         "email_from": email,
         "phone": phone,
         "team_id": record.id,
+        # Webhook chạy dưới Public user: giao lead cho trưởng nhóm (không có thì thành viên đầu tiên)
+        "user_id": (record.user_id or record.member_ids[:1]).id,
         "source_id": source.id,
         "referred": ref if payload.get("submission_id") else False,
         "description": "<br/>".join(lines),
