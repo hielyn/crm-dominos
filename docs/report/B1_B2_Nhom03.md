@@ -25,7 +25,7 @@ Năm pain point P1–P5 trùng mã với PP1–PP5 trong `docs/A7_B9_AUTOMATION_
 |---|---|
 | Tên doanh nghiệp | Domino's Pizza Việt Nam. Ngoài thực tế, đơn vị vận hành là Công ty TNHH Dịch vụ Thực phẩm và Giải khát Việt Nam (VFBS), thành viên Tập đoàn Imex Pan Pacific (IPPG), nhận nhượng quyền từ Domino's Pizza Inc. (Mỹ). Trên database, công ty có địa chỉ 123 Nguyễn Văn Linh, Quận 7, TP. HCM, dùng tiền tệ VND. |
 | Ngành | Nhà hàng phục vụ nhanh (QSR): pizza giao tận nơi, mua mang về và ăn tại chỗ. |
-| Quy mô (nhân sự, doanh thu, số khách hàng) | **Toàn chuỗi:** hơn 50 cửa hàng tại 9 tỉnh, thành phố, phục vụ gần 10 triệu lượt khách mỗi năm (T. A., 2024).<br>**Phạm vi đồ án:** 2 kênh bán là Đơn tiệc B2B và Online (Website/App); 4 bộ phận; 3 người dùng Odoo; khoảng 100 liên hệ khách hàng; 65 lead và cơ hội; 35 sản phẩm đang bán.<br>**Mục tiêu doanh thu xuất hóa đơn mỗi tháng (giả định):** 50.000.000 đ cho Đơn tiệc B2B, 30.000.000 đ cho Online. |
+| Quy mô (nhân sự, doanh thu, số khách hàng) | **Toàn chuỗi:** hơn 50 cửa hàng tại 9 tỉnh, thành phố, phục vụ gần 10 triệu lượt khách mỗi năm (T. A., 2024).<br>**Phạm vi đồ án:** 2 kênh bán là Đơn tiệc B2B và Online (Website/App); 4 bộ phận; 3 thành viên nhóm dùng Odoo; khoảng 100 liên hệ khách hàng; [CẬP NHẬT khi dữ liệu xong: ngày 10/12 có 66 lead và cơ hội, 51 đang mở]; 35 sản phẩm đang bán.<br>**Mục tiêu doanh thu xuất hóa đơn mỗi tháng (giả định):** 50.000.000 đ cho Đơn tiệc B2B, 30.000.000 đ cho Online. |
 | Sản phẩm/dịch vụ chính | Pizza (nhiều cỡ, đế và topping), gà, món phụ, đồ uống, tráng miệng và combo: 6 nhóm sản phẩm trên Odoo. Dịch vụ đặt tiệc số lượng lớn cho công ty, trường học và sinh nhật, kèm báo giá và hóa đơn VAT. |
 | Kênh bán hàng | Website/app của hãng, hotline, cửa hàng (POS), app giao đồ ăn (GrabFood, ShopeeFood), email/form đặt tiệc cho khách B2B. Trong khảo sát, ở lần mua gần nhất: 60% đặt qua app giao đồ ăn, 30% mua tại cửa hàng, 10% gọi hotline (n = 30). |
 
@@ -35,7 +35,7 @@ Domino's Pizza vào Việt Nam năm 2010 với cửa hàng đầu tiên tại TP
 
 ### 1.2. Sơ đồ tổ chức
 
-Hình 1 (`docs/report/Nhom03_SoDoToChuc.png`) gồm Domino's Pizza Việt Nam và 4 bộ phận bên dưới. Mỗi bộ phận ghi người phụ trách, khớp với phòng ban trong app Employees và user trên database.
+Hình 1 (`docs/report/Nhom03_SoDoToChuc.png`) gồm công ty Domino's Pizza Việt Nam và 4 bộ phận trực thuộc. Mỗi bộ phận ghi người phụ trách, khớp với phòng ban trong app Employees và user trên database.
 
 **Hình 1.** Sơ đồ tổ chức của doanh nghiệp
 
@@ -43,9 +43,9 @@ Hình 1 (`docs/report/Nhom03_SoDoToChuc.png`) gồm Domino's Pizza Việt Nam v�
 
 | Bộ phận | Vai trò trong CRM | Phòng ban trên Odoo | User Odoo phụ trách |
 |---|---|---|---|
-| Kinh doanh | Liên hệ lead đặt tiệc, tạo cơ hội, gửi báo giá, xác nhận đơn bán, xuất hóa đơn, ghi lý do khi mất cơ hội. Trưởng nhóm sales team Đơn tiệc B2B. | Kinh doanh | Linh Hà Yến (Administrator) |
-| Marketing | Tiếp nhận lead từ email alias và form website, nuôi dưỡng lại cơ hội thất bại bằng ưu đãi, quản lý chương trình khách hàng thân thiết. Trưởng nhóm sales team Online (Website/App). | Marketing | Trần Hoàng Ngọc Lan (Bán hàng: Người dùng: Tất cả tài liệu) |
-| Chăm sóc khách hàng | Gửi khảo sát hài lòng sau bán, tiếp nhận và xử lý phản hồi, khiếu nại trên Helpdesk. | Chăm sóc khách hàng | Phạm Phương Ái Linh (Bán hàng: Người dùng: Chỉ tài liệu của chính mình) |
+| Kinh doanh | Liên hệ lead đặt tiệc, chuyển lead thành cơ hội, gửi và nhắc báo giá, xác nhận đơn bán, xuất hóa đơn, ghi lý do khi mất cơ hội. Trưởng nhóm sales team Đơn tiệc B2B. | Kinh doanh | Hà Yến Linh (Administrator) |
+| Marketing | Đăng ưu đãi đặt tiệc, tiếp nhận lead từ email alias và form website, nuôi dưỡng lại cơ hội thất bại bằng ưu đãi, quản lý chương trình khách hàng thân thiết. Trưởng nhóm sales team Online (Website/App). | Marketing | Trần Hoàng Ngọc Lan (Bán hàng: Người dùng: Tất cả tài liệu) |
+| Chăm sóc khách hàng | Gửi khảo sát hài lòng sau bán, nhận kết quả khảo sát, tạo và xử lý ticket khiếu nại trên Helpdesk. | Chăm sóc khách hàng | Phạm Phương Ái Linh (Bán hàng: Người dùng: Chỉ tài liệu của chính mình) |
 | Cửa hàng | Chuẩn bị đơn tiệc và giao cho khách, xác nhận phiếu xuất kho. | Cửa hàng | Nhân viên Cửa hàng Q7. Đây là hồ sơ nhân viên, không có user riêng; phiếu kho do user bộ phận Kinh doanh thao tác thay. |
 
 ### 1.3. Vấn đề và mục tiêu
@@ -76,11 +76,11 @@ Hình 1 (`docs/report/Nhom03_SoDoToChuc.png`) gồm Domino's Pizza Việt Nam v�
 
 | Pain point | Giải quyết ở |
 |---|---|
-| P1 | Email alias `dattiec@` tự tạo lead (A3), rule R1 tạo activity gọi ngay trong ngày (B9), task T01–T02 (B2) |
-| P2 | Rule R2 nhắc gọi sau khi gửi báo giá, rule R4 nhắc chốt 7 ngày trước ngày tiệc (B9) |
+| P1 | Email alias `dattiec@` tự tạo lead (A3), rule R1 tạo activity gọi ngay trong ngày (B9), task T02–T03 (B2) |
+| P2 | Rule R2 nhắc gọi sau khi gửi báo giá (task T07, B2), rule R4 nhắc chốt 7 ngày trước ngày tiệc (B9) |
 | P3 | Rule R3 nâng Priority cho đơn gắn thẻ Đơn lớn (B9), dashboard B8 |
-| P4 | Rule R5 gửi email cảm ơn và hẹn gọi hỏi thăm (B9), task T09, T11 (B2), lịch sử phản hồi theo khách (B7) |
-| P5 | AI agent trên Helpdesk (B10) |
+| P4 | Rule R5 gửi email cảm ơn và hẹn gọi hỏi thăm (B9), task T12, T15 (B2), lịch sử phản hồi theo khách (B7) |
+| P5 | Task T13 tạo ticket khiếu nại (B2), AI agent trên Helpdesk (B10) |
 
 ### 1.4. Các app Odoo sử dụng
 
@@ -111,22 +111,24 @@ Hình 1 (`docs/report/Nhom03_SoDoToChuc.png`) gồm Domino's Pizza Việt Nam v�
 **Lý do chọn:**
 - Đơn tiệc có giá trị cao.
 - Quy trình đi qua đủ ba khâu mà đề yêu cầu:
-  - **Marketing:** tiếp nhận lead, nuôi dưỡng cơ hội thất bại.
-  - **Bán hàng:** liên hệ, báo giá, chốt, giao, xuất hóa đơn.
-  - **Chăm sóc sau bán:** khảo sát hài lòng.
-- Quy trình giải quyết trực tiếp các pain point P1–P4 ở mục 1.3.
+  - **Marketing:** đăng ưu đãi đặt tiệc, tiếp nhận lead, nuôi dưỡng cơ hội thất bại.
+  - **Bán hàng:** liên hệ, báo giá, nhắc báo giá, chốt, giao, xuất hóa đơn.
+  - **Chăm sóc sau bán:** khảo sát hài lòng, tạo ticket khiếu nại khi khách không hài lòng.
+- Quy trình giải quyết trực tiếp các pain point P1–P5 ở mục 1.3.
 - Trong khảo sát, 67,4% khách mong muốn được báo giá nhanh khi đặt số lượng lớn.
 
-Quy trình có 2 gateway:
-- **"Khách có nhu cầu thật?"**: Có thì tạo cơ hội; Không thì loại lead.
+Quy trình có 3 gateway rẽ nhánh và 1 gateway chờ sự kiện:
+- **"Khách có nhu cầu thật?"**: Có thì chuyển lead thành cơ hội; Không thì đánh dấu lead thất bại.
+- **"Chờ khách phản hồi"** (gateway dựa trên sự kiện): khách trả lời báo giá, hoặc quá 3 ngày chưa trả lời thì gọi nhắc rồi chờ tiếp.
 - **"Khách đồng ý báo giá?"**: Đồng ý thì xác nhận đơn và giao; Từ chối thì ghi lý do và nuôi dưỡng lại sau 30 ngày.
+- **"Khách hài lòng?"**: Có thì kết thúc; Không thì tạo ticket khiếu nại trên Helpdesk (xử lý tiếp ở B10).
 
 ### 2.2. Sơ đồ BPMN
 
 - File: `docs/bpmn/Nhom03_QuyTrinh_LeadDenChamSocSauBan.bpmn`, vẽ bằng Camunda Modeler.
 - Ảnh: `docs/bpmn/Nhom03_QuyTrinh_LeadDenChamSocSauBan.png`.
 - Pool Khách hàng và pool Domino's Pizza Việt Nam. Pool Domino's có 4 lane: Marketing, Kinh doanh, Cửa hàng, Chăm sóc khách hàng.
-- 8 message flow.
+- 15 task (T01–T15), 11 message flow.
 
 **Hình 2.** Sơ đồ quy trình Đơn tiệc B2B từ lead đến chăm sóc sau bán
 
@@ -136,31 +138,43 @@ Quy trình có 2 gateway:
 
 | Mã | Tên task | Người thực hiện (lane) | Đầu vào | Đầu ra | App/màn hình Odoo |
 |---|---|---|---|---|---|
-| T01 | Tiếp nhận lead | Marketing (hệ thống tự động) | Email hoặc form đặt tiệc của khách gửi tới `dattiec@` | Lead mới thuộc team Đơn tiệc B2B, giai đoạn Mới | CRM › Lead (lead tạo từ email alias) |
-| T02 | Liên hệ khách | Kinh doanh | Lead mới | Hoạt động Gọi điện đã hoàn thành, kết quả ghi vào chatter; xác định khách có nhu cầu thật hay không | CRM › Lead › Hoạt động (Call), Log note |
-| T03 | Tạo cơ hội | Kinh doanh | Lead có nhu cầu thật (nhánh Có) | Cơ hội gắn với khách hàng, giai đoạn Đã liên hệ | CRM › Lead › Chuyển thành cơ hội |
-| T04 | Gửi báo giá | Kinh doanh | Cơ hội đã liên hệ | Báo giá gửi khách qua email; cơ hội sang giai đoạn Đã báo giá | CRM › Cơ hội › Báo giá mới › Gửi qua email |
-| T05 | Xác nhận đơn bán | Kinh doanh | Khách đồng ý báo giá (nhánh Đồng ý) | Đơn bán đã xác nhận; cơ hội sang giai đoạn Thắng | Bán hàng › Báo giá › Xác nhận |
-| T06 | Chuẩn bị đơn | Cửa hàng | Đơn bán đã xác nhận | Phiếu xuất kho sẵn sàng | Tồn kho › Phiếu giao hàng |
-| T07 | Giao đơn | Cửa hàng | Phiếu xuất kho sẵn sàng | Phiếu giao hàng đã xác nhận (Hoàn tất) | Tồn kho › Phiếu giao hàng › Xác nhận |
-| T08 | Xuất hóa đơn | Kinh doanh | Đơn đã giao | Hóa đơn đã vào sổ (Posted), gửi khách, đã ghi nhận thanh toán | Bán hàng › Đơn bán › Tạo hóa đơn › Xác nhận › Gửi › Ghi nhận thanh toán |
-| T09 | Gửi khảo sát hài lòng | Chăm sóc khách hàng | Hóa đơn đã thanh toán | Tin nhắn khảo sát gửi khách trong chatter của đơn bán | Bán hàng › Đơn bán › Gửi tin |
-| T10 | Ghi lý do thất bại | Kinh doanh | Khách từ chối báo giá (nhánh Từ chối) | Cơ hội Mất, có lý do (ví dụ Giá cao) và ghi chú đóng | CRM › Cơ hội › Mất |
-| T11 | Gửi ưu đãi nuôi dưỡng | Marketing | Hết thời hạn chờ 30 ngày (timer P30D, mô phỏng bằng hoạt động hẹn 30 ngày) | Cơ hội được khôi phục, gắn thẻ Upsell, email ưu đãi đã gửi | CRM › Cơ hội đã mất › Khôi phục, Thẻ, Gửi tin |
+| T01 | Đăng ưu đãi đặt tiệc | Marketing | Chiến dịch tiệc cuối năm được duyệt | Trang ưu đãi đặt tiệc có form liên hệ gửi về `dattiec@` | Website › trang ưu đãi (hoặc form WordPress ở A8) |
+| T02 | Tiếp nhận lead | Marketing (hệ thống tự động) | Email hoặc form đặt tiệc của khách gửi tới `dattiec@` | Lead mới thuộc team Đơn tiệc B2B, giai đoạn Mới; rule R1 tạo hoạt động Gọi điện | CRM › Lead (lead tạo từ email alias) |
+| T03 | Liên hệ khách | Kinh doanh | Lead mới | Hoạt động Gọi điện đã hoàn thành, kết quả ghi bằng Log note; xác định khách có nhu cầu thật hay không | CRM › Lead › Hoạt động (Gọi điện), Log note |
+| T04 | Đánh dấu lead thất bại | Kinh doanh | Lead không có nhu cầu thật (nhánh Không) | Lead Mất, lý do "Không có nhu cầu" | CRM › Lead › Mất |
+| T05 | Chuyển lead thành cơ hội | Kinh doanh | Lead có nhu cầu thật (nhánh Có) | Cơ hội gắn với khách hàng, giai đoạn Đã liên hệ | CRM › Lead › Chuyển thành cơ hội |
+| T06 | Lập và gửi báo giá | Kinh doanh | Cơ hội đã liên hệ | Báo giá gửi khách qua email; cơ hội sang giai đoạn Đã báo giá | CRM › Cơ hội › Báo giá mới › Gửi qua email |
+| T07 | Gọi nhắc báo giá | Kinh doanh | Quá 3 ngày khách chưa trả lời báo giá | Hoạt động Gọi điện (rule R2 tạo) đã hoàn thành; quay lại chờ khách phản hồi | CRM › Cơ hội › Hoạt động (Gọi điện) › Đánh dấu xong |
+| T08 | Xác nhận đơn bán | Kinh doanh | Khách đồng ý báo giá (nhánh Đồng ý) | Đơn bán đã xác nhận; cơ hội được bấm Đánh dấu thắng (giai đoạn Thắng) | Bán hàng › Báo giá › Xác nhận; CRM › Cơ hội › Đánh dấu thắng |
+| T09 | Chuẩn bị đơn | Cửa hàng | Đơn bán đã xác nhận | Phiếu giao hàng sẵn sàng (đã kiểm tra hàng) | Tồn kho › Phiếu giao hàng › Kiểm tra hàng sẵn có |
+| T10 | Giao đơn | Cửa hàng | Phiếu giao hàng sẵn sàng | Phiếu giao hàng đã xác nhận (Hoàn tất) | Tồn kho › Phiếu giao hàng › Xác nhận |
+| T11 | Xuất hóa đơn | Kinh doanh | Đơn đã giao | Hóa đơn đã vào sổ (Posted), gửi khách, đã ghi nhận thanh toán | Bán hàng › Đơn bán › Tạo hóa đơn › Xác nhận › Gửi › Ghi nhận thanh toán |
+| T12 | Gửi khảo sát hài lòng | Chăm sóc khách hàng | Hóa đơn đã thanh toán | Tin nhắn khảo sát gửi khách trong chatter của đơn bán | Bán hàng › Đơn bán › Gửi tin |
+| T13 | Tạo ticket khiếu nại | Chăm sóc khách hàng | Khách trả lời khảo sát không hài lòng (nhánh Không) | Ticket khiếu nại mới trong team Chăm sóc khách hàng | Helpdesk › Ticket mới |
+| T14 | Ghi lý do thất bại | Kinh doanh | Khách từ chối báo giá (nhánh Từ chối) | Cơ hội Mất, có lý do (ví dụ Giá cao) và Closing Note | CRM › Cơ hội › Mất |
+| T15 | Gửi ưu đãi nuôi dưỡng | Marketing | Hết thời hạn chờ 30 ngày (timer P30D) | Cơ hội được khôi phục, gắn thẻ "Nuôi dưỡng lại", email ưu đãi đã gửi | CRM › Cơ hội đã mất › Khôi phục, Thẻ, Gửi tin |
+
+**Ghi chú thực hiện trên Odoo:**
+- Đánh dấu Mất sẽ lưu trữ cơ hội và xóa các hoạt động đang có. Vì vậy hoạt động hẹn 30 ngày được tạo **sau** khi đánh Mất ở T14.
+- Vì hạn nộp, T15 được chạy mô phỏng trước khi hết 30 ngày.
+- Cơ hội khôi phục ở T15 là cơ hội mở, nên phải đủ điều kiện A9: ngày chốt dự kiến từ 14/12/2026, có hoạt động còn hạn, doanh thu dự kiến lớn hơn 0, có nhân viên kinh doanh và sales team.
+- Ở T08, xác nhận đơn bán không tự chuyển cơ hội sang Thắng; phải bấm Đánh dấu thắng trên cơ hội.
 
 ### 2.4. Thực hiện quy trình trên Odoo
 
-Chạy 3 luồng để phủ cả hai nhánh của hai gateway. Mỗi task chụp ít nhất 1 ảnh, chú thích bắt đầu bằng mã task. Ảnh phải thấy URL database và tên user.
+Chạy 3 luồng để phủ mọi nhánh của các gateway. Mỗi task chụp ít nhất 1 ảnh, chú thích bắt đầu bằng mã task. Ảnh phải thấy URL database và tên user.
 
 | Luồng | Lead | Đường đi |
 |---|---|---|
-| A | Tiệc tất niên 60 suất - B2 | T01 → T02 → Có → T03 → T04 → Đồng ý → T05 → T06 → T07 → T08 → T09 |
-| B | Hỏi thử giá pizza - B2 | T01 → T02 → Không → Lead đã bị loại (đánh dấu Mất, lý do Không phản hồi) |
-| C | Tiệc sinh nhật 30 suất - B2 | T01 → T02 → Có → T03 → T04 → Từ chối → T10 → (chờ 30 ngày) → T11 |
+| A | Tiệc tất niên 60 suất - B2 | T01 → T02 → T03 → Có → T05 → T06 → (quá 3 ngày) T07 → khách phản hồi → Đồng ý → T08 → T09 → T10 → T11 → T12 → Không hài lòng → T13 |
+| B | Hỏi thử giá pizza - B2 | T02 → T03 → Không → T04 (lý do "Không có nhu cầu") |
+| C | Tiệc sinh nhật 30 suất - B2 | T02 → T03 → Có → T05 → T06 → khách phản hồi → Từ chối → T14 → (chờ 30 ngày) → T15 |
 
-Ở bước T03, chọn **Liên kết với khách hàng có sẵn** và dùng một công ty trong dataset (email `*.example.com`), để khách của quy trình đúng quy ước email của đề.
+Nhánh Có của gateway "Khách hài lòng?": lấy một đơn bán đã giao và đã có hóa đơn khác trong dataset, gửi tin khảo sát (T12) và ghi nhận khách trả lời hài lòng; không tạo ticket.
 
-[Chèn ảnh theo thứ tự: Hình 3. T01 Tiếp nhận lead ... Hình 13. T11 Gửi ưu đãi nuôi dưỡng; thêm ảnh nhánh Không của luồng B.]
+Ở bước T05, chọn **Liên kết với khách hàng có sẵn** và dùng một công ty trong dataset (email `*.example.com`), để khách của quy trình đúng quy ước email của đề.
+
+[Chèn ảnh theo thứ tự: Hình 3. T01 Đăng ưu đãi đặt tiệc ... Hình 17. T15 Gửi ưu đãi nuôi dưỡng.]
 
 ### 2.5. Bản ghi đã dùng
 
@@ -168,12 +182,16 @@ Chạy 3 luồng để phủ cả hai nhánh của hai gateway. Mỗi task chụ
 
 | Loại bản ghi | Tên bản ghi trên Odoo | Task/nhánh liên quan |
 |---|---|---|
-| Khách hàng | [công ty dataset dùng ở luồng A và C] | T03 |
-| Lead (nhánh Không) | Hỏi thử giá pizza - B2 | T01, T02, nhánh Không |
-| Cơ hội (nhánh chốt được) | Tiệc tất niên 60 suất - B2 | T01–T05, nhánh Có và Đồng ý |
-| Cơ hội (nhánh thất bại) | Tiệc sinh nhật 30 suất - B2 | T01–T04, T10, T11, nhánh Từ chối |
-| Báo giá/đơn bán | [S000xx của luồng A] | T04–T09 |
-| Hóa đơn | [INV/2026/xxxxx] | T08 |
+| Trang ưu đãi | [tên trang website] | T01 |
+| Khách hàng | [công ty dataset dùng ở luồng A và C] | T05 |
+| Lead (nhánh Không) | Hỏi thử giá pizza - B2 | T02, T03, T04, nhánh Không |
+| Cơ hội (nhánh chốt được) | Tiệc tất niên 60 suất - B2 | T02–T08, nhánh Có và Đồng ý |
+| Cơ hội (nhánh thất bại) | Tiệc sinh nhật 30 suất - B2 | T02–T06, T14, T15, nhánh Từ chối |
+| Báo giá/đơn bán | [S000xx của luồng A] | T06–T12 |
+| Phiếu giao hàng | [WH/OUT/xxxxx] | T09, T10 |
+| Hóa đơn | [INV/2026/xxxxx] | T11 |
+| Ticket khiếu nại | [tên ticket] | T13, nhánh Không hài lòng |
+| Đơn bán nhánh hài lòng | [S000xx đơn khác] | T12, nhánh Có hài lòng |
 
 ---
 
