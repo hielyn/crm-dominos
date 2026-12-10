@@ -1,0 +1,63 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Times New Roman", "fontSize": "13px", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "lineColor": "#000000", "textColor": "#000000", "clusterBkg": "#ffffff", "clusterBorder": "#000000", "edgeLabelBackground": "#ffffff"}}}%%
+flowchart LR
+    %% Ban Mermaid cua file Nhom03_QuyTrinh_LeadDenChamSocSauBan.bpmn (de mo/sua tren draw.io).
+    %% Ban chinh thuc de nop van la file .bpmn ve bang Camunda Modeler.
+    subgraph KH["Khách hàng"]
+        direction LR
+        KH0[" "]
+    end
+    subgraph DP["Domino's Pizza Việt Nam"]
+        direction LR
+        subgraph MK["Marketing"]
+            direction LR
+            S(("Form đặt tiệc<br/>đã được gửi"))
+            T01["T01 Tiếp nhận lead"]
+            T11["T11 Gửi ưu đãi<br/>nuôi dưỡng"]
+            EN((("Cơ hội đã được<br/>nuôi dưỡng lại")))
+        end
+        subgraph KD["Kinh doanh"]
+            direction LR
+            T02["T02 Liên hệ khách"]
+            G1{"Khách có<br/>nhu cầu thật?"}
+            EL((("Lead đã<br/>bị loại")))
+            T03["T03 Tạo cơ hội"]
+            T04["T04 Gửi báo giá"]
+            PH(("Báo giá đã<br/>được phản hồi"))
+            G2{"Khách đồng ý<br/>báo giá?"}
+            T10["T10 Ghi lý do<br/>thất bại"]
+            TM(("Thời hạn nuôi dưỡng<br/>đã hết (30 ngày)"))
+            T05["T05 Xác nhận<br/>đơn bán"]
+            T08["T08 Xuất hóa đơn"]
+        end
+        subgraph CH["Cửa hàng"]
+            direction LR
+            T06["T06 Chuẩn bị đơn"]
+            T07["T07 Giao đơn"]
+        end
+        subgraph CS["Chăm sóc khách hàng"]
+            direction LR
+            T09["T09 Gửi khảo sát<br/>hài lòng"]
+            EX((("Đơn tiệc đã<br/>được hoàn tất")))
+        end
+    end
+
+    %% Luong tuan tu (sequence flow)
+    S --> T01 --> T02 --> G1
+    G1 -- Không --> EL
+    G1 -- Có --> T03 --> T04 --> PH --> G2
+    G2 -- Từ chối --> T10 --> TM --> T11 --> EN
+    G2 -- Đồng ý --> T05 --> T06 --> T07 --> T08 --> T09 --> EX
+
+    %% Luong thong diep (message flow)
+    KH0 -. Gửi form đặt tiệc .-> S
+    T02 -. Liên hệ tư vấn .-> KH0
+    T04 -. Gửi báo giá .-> KH0
+    KH0 -. Phản hồi báo giá .-> PH
+    T11 -. Gửi ưu đãi .-> KH0
+    T07 -. Giao đơn tiệc .-> KH0
+    T08 -. Gửi hóa đơn .-> KH0
+    T09 -. Khảo sát hài lòng .-> KH0
+
+    classDef default fill:#ffffff,stroke:#000000,stroke-width:1.5px,color:#000000,font-family:Times New Roman,font-size:13px
+    classDef hidden fill:#ffffff,stroke:#ffffff,color:#ffffff
+    class KH0 hidden
