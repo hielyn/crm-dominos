@@ -94,7 +94,7 @@ Hình 1 (`docs/report/Nhom03_SoDoToChuc.png`) gồm công ty Domino's Pizza Vi�
 | Inventory (Tồn kho) | Phiếu xuất kho để cửa hàng chuẩn bị và giao đơn tiệc. | P4 |
 | Helpdesk | Ticket phản hồi, khiếu nại có người phụ trách, giai đoạn và hạn xử lý; nền cho AI agent ở B10. | P5 |
 | Contacts (Liên hệ) | Hồ sơ khách hàng và công ty tập trung, tránh dữ liệu rải rác giữa các kênh. | P4, P5 |
-| Website, eCommerce | Kênh Online: form liên hệ, đặt hàng trực tuyến. | P1 |
+| WordPress + WooCommerce (ngoài Odoo, nối qua A8) | Kênh Online không dùng app Website/eCommerce của Odoo. Trang WordPress (theme `domino-demo`) có form Contact Form 7 Đặt tiệc, gửi tới rule On webhook để tạo lead nguồn "Website WordPress", team Đơn tiệc B2B. Đơn WooCommerce được plugin `dominos-odoo-connector` gọi JSON-2 tạo đơn bán (Customer Reference `WC-<số đơn>`, khách khớp email, sản phẩm khớp SKU). Bảng map trường ở B6. | P1 |
 | Discuss, Calendar | Gửi tin và email trong chatter, lịch gọi và họp với khách. | P1, P2 |
 | Studio | Model "Phản hồi khách hàng" (B7), trường bổ sung như Mục tiêu xuất hóa đơn, mẫu in (B8). | P4, P5 |
 | Dashboards | Dashboard KPI theo thời gian và sales team (B8). | P1–P5 |
