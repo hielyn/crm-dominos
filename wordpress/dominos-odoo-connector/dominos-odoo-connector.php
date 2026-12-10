@@ -64,7 +64,24 @@ function dd_odoo_call($model, $method, array $params) {
 /* =========================================================
  * 1. Form Đặt tiệc (CF7) -> rule On webhook trên Odoo
  * ======================================================= */
-add_action('wpcf7_mail_sent', function ($contact_form) {
+// Nhận cả 2 bộ tên trường: bản trong cf7/dat-tiec-form.txt (party_email...) và form "Form đặt tiệc"
+// đang dùng trên site (email, contact-name...). Trường đầu tiên có giá trị được dùng.
+const DD_CF7_FIELDS = array(
+	'contact_name'    => array('contact_name', 'contact-name'),
+	'company_name'    => array('company_name', 'company'),
+	'phone'           => array('party_phone', 'phone'),
+	'email'           => array('party_email', 'email'),
+	'event_date'      => array('event_date', 'event-date'),
+	'event_time'      => array('event_time', 'event-time'),
+	'guest_count'     => array('guest_count', 'guests'),
+	'event_location'  => array('event_location', 'venue'),
+	'expected_budget' => array('expected_budget', 'budget'),
+	'notes'           => array('party_notes', 'note'),
+	'source'          => array('source_id'),
+	'campaign'        => array('campaign_id'),
+);
+
+function dd_odoo_send_party_form($contact_form) {
 	$webhook = dd_odoo_env('DOMINOS_ODOO_LEAD_WEBHOOK_URL');
 	if (!$webhook || !class_exists('WPCF7_Submission')) {
 		return;
@@ -73,29 +90,27 @@ add_action('wpcf7_mail_sent', function ($contact_form) {
 	if (!$submission) {
 		return;
 	}
-	$d = $submission->get_posted_data();
-	if (empty($d['party_email'])) {
+	$d   = $submission->get_posted_data();
+	$get = function ($key) use ($d) {
+		foreach (DD_CF7_FIELDS[$key] as $name) {
+			if (isset($d[$name]) && $d[$name] !== '' && $d[$name] !== array()) {
+				$v = $d[$name];
+				return is_array($v) ? implode(', ', $v) : sanitize_textarea_field((string) $v);
+			}
+		}
+		return '';
+	};
+	$email = sanitize_email($get('email'));
+	if (!$email || $get('contact_name') === '') {
 		return; // không phải form Đặt tiệc
 	}
-	$get     = function ($k) use ($d) {
-		$v = isset($d[$k]) ? $d[$k] : '';
-		return is_array($v) ? implode(', ', $v) : sanitize_text_field((string) $v);
-	};
-	$payload = array(
-		'contact_name'    => $get('contact_name'),
-		'company_name'    => $get('company_name'),
-		'phone'           => $get('party_phone'),
-		'email'           => sanitize_email($get('party_email')),
-		'event_date'      => $get('event_date'),
-		'event_time'      => $get('event_time'),
-		'guest_count'     => $get('guest_count'),
-		'event_location'  => $get('event_location'),
-		'expected_budget' => $get('expected_budget'),
-		'notes'           => isset($d['party_notes']) ? sanitize_textarea_field((string) $d['party_notes']) : '',
-		'source'          => $get('source_id'),
-		'campaign'        => $get('campaign_id'),
-		'submission_id'   => $contact_form->id() . '-' . $submission->get_meta('timestamp') . '-' . substr(md5($get('party_email')), 0, 6),
-	);
+	$payload = array();
+	foreach (array_keys(DD_CF7_FIELDS) as $key) {
+		$payload[$key] = $get($key);
+	}
+	$payload['email']         = $email;
+	$payload['source']        = $payload['source'] ? $payload['source'] : 'Website WordPress';
+	$payload['submission_id'] = $contact_form->id() . '-' . $submission->get_meta('timestamp') . '-' . substr(md5($email), 0, 6);
 	$resp = wp_remote_post($webhook, array(
 		'timeout' => 15,
 		'headers' => array('Content-Type' => 'application/json; charset=utf-8'),
@@ -107,7 +122,10 @@ add_action('wpcf7_mail_sent', function ($contact_form) {
 	} else {
 		dd_odoo_log('Đã gửi form Đặt tiệc sang Odoo: ' . $payload['email']);
 	}
-});
+}
+// Gửi sang Odoo cả khi CF7 không gửi được thư thông báo (SMTP lỗi), để không mất lead.
+add_action('wpcf7_mail_sent', 'dd_odoo_send_party_form');
+add_action('wpcf7_mail_failed', 'dd_odoo_send_party_form');
 
 /* =========================================================
  * 2. Đơn WooCommerce -> đơn bán Odoo (JSON-2)
