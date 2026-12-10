@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base_url}}/json/2/crm.lead/read"
+method: POST
+headers:
+  Authorization: bearer {{api_key}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "ids": [{{lead_id}}],
+      "fields": ["name", "expected_revenue", "create_uid"]
+    }
+order: 4000

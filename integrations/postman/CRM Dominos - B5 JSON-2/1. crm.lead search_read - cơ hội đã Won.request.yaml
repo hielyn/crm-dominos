@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/json/2/crm.lead/search_read"
+method: POST
+headers:
+  Authorization: bearer {{api_key}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "domain": [["won_status", "=", "won"]],
+      "fields": ["name", "partner_id", "expected_revenue", "user_id"],
+      "limit": 20
+    }
+order: 1000

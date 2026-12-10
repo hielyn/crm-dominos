@@ -1,0 +1,4 @@
+$kind: collection
+description: Đồ án CRM EC213 Nhóm 03. Gọi JSON-2 trên database của nhóm. API key để trong Environment (loại secret), không dán vào request.
+variables:
+  lead_id: ""

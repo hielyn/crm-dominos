@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/json/2/crm.lead/create"
+method: POST
+headers:
+  Authorization: bearer {{api_key}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "vals_list": [
+        {
+          "name": "Lead tạo từ Postman",
+          "type": "lead",
+          "contact_name": "Khách thử Postman",
+          "email_from": "postman@thu.example.com"
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const ids = pm.response.json();
+      pm.test('Tạo được lead', () => pm.expect(ids).to.be.an('array').that.is.not.empty);
+      pm.collectionVariables.set('lead_id', ids[0]);
+    language: text/javascript
+order: 2000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base_url}}/json/2/crm.lead/search_read"
+method: POST
+headers:
+  Authorization: bearer {{api_key}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "domain": [["doanh_thu", ">", 0]],
+      "fields": ["name"]
+    }
+order: 5000

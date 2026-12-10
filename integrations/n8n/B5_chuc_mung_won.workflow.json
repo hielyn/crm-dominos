@@ -1,0 +1,74 @@
+{
+  "name": "B5 Chuc mung Won",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dominos-won",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "56b29010-9c57-4ae4-a330-eebe1ee6de26",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "ef7a94cc-01df-40d0-a3e7-6eb7054e5f09"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos-pizza.odoo.com/json/2/crm.lead/read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ids: [ $json.body._id ], fields: ['name', 'partner_id', 'expected_revenue', 'create_uid'] }) }}",
+        "options": {}
+      },
+      "id": "b75a8728-e94d-4140-8c6c-0cf6fbbf51e3",
+      "name": "Doc co hoi",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_NHOM_VAO_DAY",
+        "text": "=Chúc mừng {{ $json.create_uid ? $json.create_uid[1] : 'đội bán hàng' }} đã chốt thành công cơ hội {{ $json.name }}, khách hàng {{ $json.partner_id ? $json.partner_id[1] : '(chưa gán khách hàng)' }}, doanh thu {{ Number($json.expected_revenue).toLocaleString('vi-VN') }} VND!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "80215db7-1d33-4d55-b38d-9b2a2e4d4a28",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos-pizza.odoo.com/json/2/crm.lead/message_post",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ids: [ $('Webhook').first().json.body._id ], body: 'Đã gửi chúc mừng Telegram: ' + $json.result.text, message_type: 'comment', subtype_xmlid: 'mail.mt_note' }) }}",
+        "options": {}
+      },
+      "id": "3eccf5b6-06a2-4ed9-ba4f-7edbd5b58d4f",
+      "name": "Ghi log note Odoo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 0]
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Doc co hoi", "type": "main", "index": 0 }]] },
+    "Doc co hoi": { "main": [[{ "node": "Telegram", "type": "main", "index": 0 }]] },
+    "Telegram": { "main": [[{ "node": "Ghi log note Odoo", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
