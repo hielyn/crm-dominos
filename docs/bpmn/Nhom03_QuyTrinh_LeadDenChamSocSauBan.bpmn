@@ -181,7 +181,7 @@
       <bpmn:incoming>Flow_25</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="Task_T12" name="T12 Tạo ticket khiếu nại">
-      <bpmn:documentation>Odoo Helpdesk: tạo ticket mới cho khách trong team Chăm sóc khách hàng; xử lý tiếp ở B10.</bpmn:documentation>
+      <bpmn:documentation>Odoo Helpdesk: tạo ticket mới cho khách trong team Helpdesk CSKH; xử lý tiếp ở B10.</bpmn:documentation>
       <bpmn:incoming>Flow_26</bpmn:incoming>
       <bpmn:outgoing>Flow_27</bpmn:outgoing>
     </bpmn:userTask>

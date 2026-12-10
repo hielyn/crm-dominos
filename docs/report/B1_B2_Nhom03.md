@@ -149,7 +149,7 @@ Quy trình có 3 gateway rẽ nhánh và 1 gateway chờ sự kiện:
 | T09 | Chuẩn bị và giao đơn | Cửa hàng | Đơn bán đã xác nhận | Phiếu giao hàng đã xác nhận (Hoàn tất) | Tồn kho › Phiếu giao hàng › Kiểm tra hàng sẵn có › Xác nhận |
 | T10 | Xuất hóa đơn | Kinh doanh | Đơn đã giao | Hóa đơn đã vào sổ (Posted), gửi khách, đã ghi nhận thanh toán | Bán hàng › Đơn bán › Tạo hóa đơn › Xác nhận › Gửi › Ghi nhận thanh toán |
 | T11 | Khảo sát mức hài lòng | Chăm sóc khách hàng | Hóa đơn đã thanh toán | Tin khảo sát đã gửi và câu trả lời của khách đã ghi nhận trong chatter của đơn bán | Bán hàng › Đơn bán › Gửi tin |
-| T12 | Tạo ticket khiếu nại | Chăm sóc khách hàng | Khách trả lời không hài lòng (nhánh Không) | Ticket khiếu nại mới trong team Chăm sóc khách hàng | Helpdesk › Ticket mới |
+| T12 | Tạo ticket khiếu nại | Chăm sóc khách hàng | Khách trả lời không hài lòng (nhánh Không) | Ticket khiếu nại mới trong team Helpdesk CSKH | Helpdesk › Ticket mới |
 | T13 | Ghi lý do thất bại | Kinh doanh | Khách từ chối báo giá (nhánh Từ chối) | Cơ hội Mất, có lý do (ví dụ Giá cao) và Closing Note | CRM › Cơ hội › Mất |
 | T14 | Gửi ưu đãi nuôi dưỡng | Marketing | Hết thời hạn chờ 30 ngày (timer P30D) | Cơ hội được khôi phục, gắn thẻ "Nuôi dưỡng lại", email ưu đãi đã gửi | CRM › Cơ hội đã mất › Khôi phục, Thẻ, Gửi tin |
 
