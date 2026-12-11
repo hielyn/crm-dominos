@@ -177,7 +177,73 @@ Nhánh Có của gateway "Khách hài lòng?": dùng đơn S00028 của dataset 
 
 Luồng A: T03 có một hoạt động Gọi lúc 16:04 ghi nhầm nội dung của lead khác; chatter có ghi chú đính chính và hoạt động Gọi ghi đúng ngay sau đó. Báo giá S00039 được gửi lại sau khi sửa dòng thiếu sản phẩm (chatter có ghi chú).
 
-[Chèn ảnh theo thứ tự: Hình 3. T01 Đăng ưu đãi đặt tiệc ... Hình 16. T14 Gửi ưu đãi nuôi dưỡng.]
+Ảnh lưu trong `docs/screenshots/B2_Nhom03/` (bản JPG, đã đặt tên theo mã task) và trên thư mục Drive "Hình" của nhóm. Số hình đánh theo chương (Hình 2.x) để không trùng số với các phần của thành viên khác; khi ghép báo cáo có thể đánh lại liên tục. URL trong ảnh là tên miền cũ `uit-crm-dominos-pizza.odoo.com` vì ảnh chụp ngày 10/12, trước khi đổi tên miền (cùng một database).
+
+![Hình 2.1](../screenshots/B2_Nhom03/H2-01_T01_uu_dai_trang_dat_tiec.jpg)
+**Hình 2.1.** T01 Đăng ưu đãi đặt tiệc: dòng "Ưu đãi tiệc cuối năm: giảm 10% cho đơn từ 30 suất" trên trang Đặt tiệc WordPress
+
+![Hình 2.2](../screenshots/B2_Nhom03/H2-02_T02_lead_tu_form_WordPress.jpg)
+**Hình 2.2.** T02 Tiếp nhận yêu cầu đặt tiệc: 3 lead tạo từ form WordPress, nguồn Website WordPress, team Đơn tiệc B2B
+
+![Hình 2.3](../screenshots/B2_Nhom03/H2-03_T03_goi_xac_nhan_Phu_Gia.jpg)
+**Hình 2.3.** T03 Liên hệ khách (luồng A): hoạt động Gọi xác nhận yêu cầu đặt tiệc của Phú Gia, kèm ghi chú đính chính
+
+![Hình 2.4](../screenshots/B2_Nhom03/H2-04_T03_goi_xac_nhan_Tran_Van_Minh.jpg)
+**Hình 2.4.** T03 Liên hệ khách (luồng B): đã gọi, khách chỉ hỏi giá, không có nhu cầu đặt tiệc
+
+![Hình 2.5](../screenshots/B2_Nhom03/H2-05_T04_danh_mat_Tran_Van_Minh.jpg)
+**Hình 2.5.** T04 Đánh dấu lead mất (nhánh Không): lý do Không có nhu cầu
+
+![Hình 2.6](../screenshots/B2_Nhom03/H2-06_T05_chuyen_co_hoi_Phu_Gia.jpg)
+**Hình 2.6.** T05 Chuyển lead thành cơ hội: Phú Gia, liên kết khách hàng có sẵn
+
+![Hình 2.7](../screenshots/B2_Nhom03/H2-07_T06_bao_gia_S00039.jpg)
+**Hình 2.7.** T06 Gửi báo giá: báo giá S00039, tổng 8.316.000 ₫
+
+![Hình 2.8](../screenshots/B2_Nhom03/H2-08_T06_da_bao_gia_R2_tao_hoat_dong.jpg)
+**Hình 2.8.** T06 Cơ hội chuyển sang Đã báo giá, rule R2 tạo hoạt động Gọi hỏi phản hồi báo giá
+
+![Hình 2.9](../screenshots/B2_Nhom03/H2-09_T07_goi_nhac_bao_gia.jpg)
+**Hình 2.9.** T07 Gọi nhắc báo giá: hoạt động R2 hoàn tất, khách đồng ý báo giá, cơ hội sang Thương lượng
+
+![Hình 2.10](../screenshots/B2_Nhom03/H2-10_T08_xac_nhan_don_S00039.jpg)
+**Hình 2.10.** T08 Xác nhận đơn bán: S00039 thành Đơn bán hàng
+
+![Hình 2.11](../screenshots/B2_Nhom03/H2-11_T08_co_hoi_thang_R5.jpg)
+**Hình 2.11.** T08 Cơ hội Thắng: rule R5 gửi email cảm ơn và tạo hoạt động Gọi hỏi thăm sau tiệc
+
+![Hình 2.12](../screenshots/B2_Nhom03/H2-12_T09_giao_hang_WH_OUT_00016.jpg)
+**Hình 2.12.** T09 Giao hàng: phiếu WH/OUT/00016 Hoàn tất, 15/15
+
+![Hình 2.13](../screenshots/B2_Nhom03/H2-13_T10_hoa_don_INV_2026_00001.jpg)
+**Hình 2.13.** T10 Xuất hóa đơn và thu tiền: INV/2026/00001 Đã thanh toán (đã che email chân trang PDF)
+
+![Hình 2.14](../screenshots/B2_Nhom03/H2-14_T11_khao_sat_S00039.jpg)
+**Hình 2.14.** T11 Khảo sát mức hài lòng: tin khảo sát gửi khách, khách trả lời 2/5
+
+![Hình 2.15](../screenshots/B2_Nhom03/H2-15_T11_phan_hoi_khong_hai_long.jpg)
+**Hình 2.15.** T11 Bản ghi Phản hồi khách hàng: Khiếu nại, mức 2, gắn cơ hội Phú Gia (nhánh Không hài lòng)
+
+![Hình 2.16](../screenshots/B2_Nhom03/H2-16_T12_ticket_khieu_nai_00001.jpg)
+**Hình 2.16.** T12 Tạo ticket khiếu nại: #00001, team CSKH, thẻ Chất lượng món
+
+![Hình 2.17](../screenshots/B2_Nhom03/H2-17_nhanh_Co_hai_long_S00028.jpg)
+**Hình 2.17.** T11 nhánh Có hài lòng: đơn S00028, khách trả lời 5/5
+
+![Hình 2.18](../screenshots/B2_Nhom03/H2-18_nhanh_Co_hai_long_phan_hoi_Khen.jpg)
+**Hình 2.18.** T11 nhánh Có hài lòng: bản ghi Phản hồi khách hàng loại Khen, mức 5
+
+![Hình 2.19](../screenshots/B2_Nhom03/H2-19_C_T03_T05_T06_Hai_Dang.jpg)
+**Hình 2.19.** Luồng C, T03, T05, T06: Hải Đăng đã gọi, chuyển cơ hội, Đã báo giá, R2 tạo hoạt động
+
+![Hình 2.20](../screenshots/B2_Nhom03/H2-20_C_T06_bao_gia_S00040.jpg)
+**Hình 2.20.** Luồng C, T06 Gửi báo giá: S00040, tổng 4.039.200 ₫
+
+![Hình 2.21](../screenshots/B2_Nhom03/H2-21_C_T13_danh_mat_Hai_Dang.jpg)
+**Hình 2.21.** T13 Đánh dấu cơ hội mất (nhánh Từ chối): lý do Giá cao, ghi chú đóng
+
+![Hình 2.22](../screenshots/B2_Nhom03/H2-22_C_T14_uu_dai_nuoi_duong_lai.jpg)
+**Hình 2.22.** T14 Gửi ưu đãi nuôi dưỡng: khôi phục cơ hội, thẻ Nuôi dưỡng lại, email ưu đãi 15%, hoạt động Gọi hỏi phản hồi ưu đãi
 
 ### 2.5. Bản ghi đã dùng
 

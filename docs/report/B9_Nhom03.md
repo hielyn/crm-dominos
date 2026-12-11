@@ -52,4 +52,37 @@ Ghi chú:
 - R3 chỉ chạy lúc thẻ được thêm. Sửa doanh thu khi thẻ đã có sẵn không làm rule chạy lại, nên ở lần thử thỏa phải bỏ thẻ rồi thêm lại.
 - R5 gửi email tới địa chỉ `*.example.com` của dataset, nên thư không tới hộp thư thật; minh chứng là bản ghi email trong chatter.
 
-[Chèn ảnh theo thứ tự bảng [B9-2]: mỗi dòng 1 ảnh chatter hoặc form, chú thích bắt đầu bằng mã rule, ví dụ "Hình [x]. R1 thỏa: lead Hải Đăng có hoạt động Gọi xác nhận".]
+Ảnh lưu trong `docs/screenshots/B9_Nhom03/` và trên thư mục Drive "Hình" của nhóm. Hình 9.4 dùng lại ảnh của T06 (B2) vì cùng một lần chạy rule R2.
+
+![Hình 9.1](../screenshots/B9_Nhom03/H9-01_R1_thoa_hoat_dong_goi_Hai_Dang.jpg)
+**Hình 9.1.** R1 thỏa: lead Hải Đăng tạo từ form có hoạt động Gọi "Gọi xác nhận yêu cầu đặt tiệc"
+
+![Hình 9.2](../screenshots/B9_Nhom03/H9-02_R1_thoa_nguoi_theo_doi_Hai_Dang.jpg)
+**Hình 9.2.** R1 thỏa: Hà Yến Linh trong danh sách người theo dõi của lead Hải Đăng
+
+![Hình 9.3](../screenshots/B9_Nhom03/H9-03_R1_khong_thoa_Dat_pizza_van_phong_B9.jpg)
+**Hình 9.3.** R1 không thỏa: lead "Đặt pizza văn phòng - B9" thuộc team Online, không có hoạt động, 1 người theo dõi
+
+![Hình 9.4](../screenshots/B9_Nhom03/H9-04_R2_thoa_Phu_Gia.jpg)
+**Hình 9.4.** R2 thỏa: cơ hội Phú Gia (doanh thu 7.560.000) sang Đã báo giá, có hoạt động "Gọi hỏi phản hồi báo giá"
+
+![Hình 9.5](../screenshots/B9_Nhom03/H9-05_R2_khong_thoa_Tiec_thu_rule_B9.jpg)
+**Hình 9.5.** R2 không thỏa: "Tiệc thử rule - B9" doanh thu 0 sang Đã báo giá, không có hoạt động
+
+![Hình 9.6](../screenshots/B9_Nhom03/H9-06_R3_khong_thoa_doanh_thu_3tr.jpg)
+**Hình 9.6.** R3 không thỏa: doanh thu 3.000.000, thêm thẻ Đơn lớn, mức ưu tiên giữ 0 sao
+
+![Hình 9.7](../screenshots/B9_Nhom03/H9-07_R3_thoa_doanh_thu_15tr.jpg)
+**Hình 9.7.** R3 thỏa: doanh thu 15.000.000, thêm lại thẻ Đơn lớn, mức ưu tiên 3 sao
+
+![Hình 9.8](../screenshots/B9_Nhom03/H9-08_R4_thoa_Le_Quy_Don.jpg)
+**Hình 9.8.** R4 thỏa: cơ hội Lê Quý Đôn (ngày đóng 17/12) có hoạt động "Chốt cơ hội trước ngày tiệc"
+
+[CHƯA CÓ ẢNH: Ái Linh tự chụp cơ hội Đặng Khánh Thảo (thấy URL và tên user), lưu tên `H9-09_R4_khong_thoa_Dang_Khanh_Thao.jpg`]
+**Hình 9.9.** R4 không thỏa: cơ hội "Đặt tiệc họp nhóm bạn - Đặng Khánh Thảo" đã Thắng, không có hoạt động "Chốt cơ hội trước ngày tiệc"
+
+![Hình 9.10](../screenshots/B9_Nhom03/H9-10_R5_thoa_Phu_Gia.jpg)
+**Hình 9.10.** R5 thỏa: cơ hội Phú Gia Thắng, chatter có email cảm ơn và hoạt động "Gọi hỏi thăm sau tiệc"
+
+![Hình 9.11](../screenshots/B9_Nhom03/H9-11_R5_khong_thoa_Tiec_thu_rule_B9.jpg)
+**Hình 9.11.** R5 không thỏa: "Tiệc thử rule - B9" không có khách, Thắng nhưng không có email, không có hoạt động
