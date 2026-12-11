@@ -6,7 +6,7 @@ Soạn ngày 10/12/2026 để dán vào `Mau_Bao_Cao_Do_An_CRM.docx`. Bảng và
 - Khảo sát khách hàng của nhóm: Google Form, file `[CRM] (Responses).xlsx`, **51 phản hồi**. Tài liệu cũ ghi 52, nhưng file thực tế chỉ có 51.
   - 46 người đã từng dùng Domino's trả lời các câu về giao hàng, khiếu nại và tính năng mong muốn.
   - 30 người đã mua trong 12 tháng trả lời các câu về lần mua gần nhất.
-- Database `uit-crm-dominos-pizza.odoo.com`, đọc ngày 10/12/2026.
+- Database `uit-crm-dominos.odoo.com` (trước 11/12 có tên `uit-crm-dominos-pizza.odoo.com`), đọc ngày 10/12/2026.
 - Báo cáo BA trước đó của nhóm (`[CRM] TỔNG.docx`): phân tích doanh nghiệp, điểm nghẽn, phỏng vấn giả định.
 
 Số ghi "(giả định)" là ước tính của nhóm, chưa có số liệu nội bộ của Domino's.
