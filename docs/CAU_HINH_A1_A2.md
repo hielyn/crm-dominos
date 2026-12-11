@@ -1,5 +1,5 @@
 # Đề xuất cấu hình A1, A2 (C làm trên database, A duyệt)
-Database: `https://uit-crm-dominos-pizza.odoo.com`. Dữ liệu import trong `data/odoo-edu/` dùng **đúng các tên bên dưới**; đổi tên nào thì sửa luôn trong `scripts/make_edu_dataset.py` rồi sinh lại file.
+Database: `https://uit-crm-dominos.odoo.com`. Dữ liệu import trong `data/odoo-edu/` dùng **đúng các tên bên dưới**; đổi tên nào thì sửa luôn trong `scripts/make_edu_dataset.py` rồi sinh lại file.
 
 ## A1 · Công ty và người dùng
 | Mục | Giá trị đề xuất |

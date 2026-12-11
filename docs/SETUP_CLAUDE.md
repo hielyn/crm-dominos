@@ -8,7 +8,7 @@ Tài liệu này giúp mỗi thành viên cài cùng bộ plugin, skill và MCP 
 |---|---|---|
 | 9 plugin (superpowers, caveman, claude-mem, sales, customer-support, marketing, operations, data, engineering) | `.claude/settings.json` | Khi mở repo lần đầu và chọn tin cậy thư mục, Claude Code hỏi cài các marketplace và plugin này. Chọn đồng ý. |
 | 8 skill Odoo | `.claude/skills/` | Tự nạp khi mở repo, không cần cài: `odoo-sales-crm-expert`, `odoo-purchase-workflow`, `odoo-inventory-optimizer`, `odoo-accounting-setup`, `odoo-edi-connector`, `odoo-rpc-api`, `odoo-docker-deployment`, `odoo-backup-strategy`. |
-| 1 server MCP Odoo | `.mcp.json` | `odoo-online`: MCP gốc của Odoo trên database của nhóm `uit-crm-dominos-pizza.odoo.com` (Odoo Education 20.0+e). Key lấy từ biến môi trường, không lưu trong repo. MCP `odoo-dominos` (Odoo 17 local, XML-RPC) đã bỏ từ 09/12. |
+| 1 server MCP Odoo | `.mcp.json` | `odoo-online`: MCP gốc của Odoo trên database của nhóm `uit-crm-dominos.odoo.com` (Odoo Education 20.0+e). Key lấy từ biến môi trường, không lưu trong repo. MCP `odoo-dominos` (Odoo 17 local, XML-RPC) đã bỏ từ 09/12. |
 
 Nguồn của plugin:
 
@@ -47,7 +47,7 @@ Nguồn của plugin:
 Mỗi người dùng key của tài khoản mình. KHÔNG commit key, KHÔNG dán key vào chat hay tài liệu.
 
 **Odoo Online (`odoo-online`)**
-- Lấy key: https://uit-crm-dominos-pizza.odoo.com > avatar > Tùy chọn của tôi > Bảo mật > Create API Key. Key chỉ hiện một lần.
+- Lấy key: https://uit-crm-dominos.odoo.com > avatar > Tùy chọn của tôi > Bảo mật > Create API Key. Key chỉ hiện một lần.
 - Biến: `ODOO_ONLINE_API_KEY` (bắt buộc), `ODOO_ONLINE_URL` (tùy chọn, mặc định URL trên).
 - Đây là database chấm điểm của nhóm (Odoo Education, tạo bằng `?edu`). Server có cả tool ghi (`ai_tool_create_records`, `ai_tool_update_records`), thao tác thẳng trên dữ liệu thật.
 - **KHÔNG dùng MCP hay script để làm phần cá nhân C1-C8**: thầy chỉ tính thao tác tự tay trên giao diện; nhờ người hoặc công cụ làm hộ là 0 điểm. Với phần nhóm, chỉ dùng MCP để đọc và kiểm tra (ví dụ rà A9), việc ghi để người phụ trách tự làm.

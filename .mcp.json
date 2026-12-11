@@ -2,7 +2,7 @@
   "mcpServers": {
     "odoo-online": {
       "type": "http",
-      "url": "${ODOO_ONLINE_URL:-https://uit-crm-dominos-pizza.odoo.com}/mcp",
+      "url": "${ODOO_ONLINE_URL:-https://uit-crm-dominos.odoo.com}/mcp",
       "headers": {
         "Authorization": "Bearer ${ODOO_ONLINE_API_KEY}"
       }

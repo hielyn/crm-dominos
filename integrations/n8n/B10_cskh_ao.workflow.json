@@ -1,0 +1,299 @@
+{
+  "name": "B10 CSKH ao",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dominos-cskh-ao",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "2ca89a56-7980-4b49-a549-90da2adf461a",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "84c5c2eb-4e7c-477c-b82d-54085a181bda"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/helpdesk.ticket/read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ids: [ $json.body._id ], fields: ['name', 'description', 'partner_id'] }) }}",
+        "options": {}
+      },
+      "id": "3fd80983-9958-4d97-b9ba-e3758c305e04",
+      "name": "Doc ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Ticket: {{ $json.name }}\nKhách hàng: {{ $json.partner_id ? $json.partner_id[1] : 'chưa rõ' }}\nNội dung phản hồi: {{ ($json.description || '').replace(/<[^>]+>/g, ' ').trim() }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Bạn là \"CSKH ảo\" của Domino's Pizza Việt Nam, hỗ trợ nhân viên chăm sóc khách hàng xử lý phản hồi và khiếu nại. Bạn chỉ đề xuất; nhân viên thật sẽ duyệt trước khi gửi cho khách.\n\nVới mỗi phản hồi, làm 3 việc:\n\n1. Phân loại (skill A)\n- loai: đúng một trong \"Giao trễ\", \"Sai món\", \"Chất lượng món\", \"Thái độ nhân viên\", \"Góp ý\".\n- muc_do: đúng một trong \"thấp\", \"trung bình\", \"cao\", \"khẩn cấp\".\n  - khẩn cấp: an toàn thực phẩm, dị vật, ngộ độc, khách đe dọa đăng mạng xã hội hoặc báo chí.\n  - cao: giao trễ trên 30 phút, sai hoặc thiếu món, khách phàn nàn lần thứ 2 trở lên, lời lẽ rất bức xúc.\n  - trung bình: phàn nàn nhẹ, đã có cách khắc phục rõ ràng.\n  - thấp: góp ý, khen, hỏi thông tin.\n- cam_xuc: \"tích cực\", \"trung tính\" hoặc \"tiêu cực\".\n- tom_tat: một câu, tối đa 25 từ.\n\n2. Soạn trả lời nháp (skill B)\n- tra_loi_nhap: tiếng Việt, xưng \"Domino's\", gọi khách là \"anh/chị\", 3-5 câu, lịch sự, không đổ lỗi cho khách.\n- Xin lỗi cụ thể theo vấn đề; nêu cách khắc phục theo chính sách bên dưới; không hứa điều ngoài chính sách.\n\n3. Đề xuất bước tiếp (skill C)\n- de_xuat: một câu cho nhân viên, ví dụ gọi lại trong bao lâu, tặng voucher bao nhiêu, có cần báo quản lý ca không.\n\nChính sách đền bù (giả định của đồ án):\n- Giao trễ 30-45 phút: voucher 30.000đ. Trên 45 phút hoặc bánh nguội: voucher 50.000đ.\n- Sai hoặc thiếu món: giao bù món đúng trong 45 phút, hoặc hoàn tiền món đó.\n- Chất lượng món: đổi món mới; mức khẩn cấp thì báo quản lý ca ngay, gọi lại khách trong 1 giờ.\n- Thái độ nhân viên: xin lỗi, báo quản lý cửa hàng, voucher 30.000đ.\n- Góp ý: cảm ơn, không cần đền bù.\n\nQuy tắc:\n- Không bịa mã đơn, số tiền đã trả, tên nhân viên hay thông tin không có trong phản hồi.\n- Nếu phản hồi không đủ thông tin, trả lời nháp xin khách cung cấp mã đơn và thời gian đặt.\n- Chỉ trả về đúng JSON theo định dạng được yêu cầu, không thêm chữ khác."
+        }
+      },
+      "id": "1dd31270-7683-4f02-ac26-1f5a52031fdd",
+      "name": "CSKH ao (AI Agent)",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "9510308c-9421-484d-b345-d3d0afc0bb82",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        400,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"loai\": \"Giao trễ\",\n  \"muc_do\": \"cao\",\n  \"cam_xuc\": \"tiêu cực\",\n  \"tom_tat\": \"Khách nhận pizza trễ 50 phút, bánh nguội\",\n  \"tra_loi_nhap\": \"Dạ Domino's thành thật xin lỗi anh/chị ...\",\n  \"de_xuat\": \"Gọi lại trong 1 giờ, tặng voucher 50.000đ cho đơn sau\"\n}"
+      },
+      "id": "4b72f3ee-64e6-4bb7-a472-8cef99e1ec9b",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        600,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// id tag lấy từ database ngày 11/12 (helpdesk.tag): khớp 5 tag đã tạo\nconst TAG_IDS = { 'Giao trễ': 1, 'Sai món': 2, 'Chất lượng món': 3, 'Thái độ nhân viên': 4, 'Góp ý': 5 };\nconst PRIORITY = { 'thấp': '0', 'trung bình': '1', 'cao': '2', 'khẩn cấp': '3' };\nconst ai = $json.output;\nconst ticket = $('Doc ticket').item.json;\nconst tag = TAG_IDS[ai.loai];\nconst esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst html = `<p><b>CSKH ảo đề xuất</b> (AI Groq, cần nhân viên duyệt trước khi gửi khách)</p>\n<ul><li>Loại: ${esc(ai.loai)} | Mức độ: ${esc(ai.muc_do)} | Cảm xúc: ${esc(ai.cam_xuc)}</li>\n<li>Tóm tắt: ${esc(ai.tom_tat)}</li><li>Bước tiếp: ${esc(ai.de_xuat)}</li></ul>\n<p><b>Trả lời nháp:</b><br/>${esc(ai.tra_loi_nhap).replace(/\\n/g, '<br/>')}</p>`;\nreturn { json: {\n  write: { ids: [ticket.id], vals: Object.assign({ priority: PRIORITY[ai.muc_do] || '1' }, tag ? { tag_ids: [[4, tag]] } : {}) },\n  note: { ids: [ticket.id], body: html, body_is_html: true, message_type: 'comment', subtype_xmlid: 'mail.mt_note' },\n  urgent: ['cao', 'khẩn cấp'].includes(ai.muc_do),\n  telegram: `[CSKH ảo] Ticket \"${ticket.name}\" mức ${ai.muc_do}: ${ai.tom_tat}. Đề xuất: ${ai.de_xuat}`,\n} };"
+      },
+      "id": "d70e0a00-bc3b-4969-b100-5217c5f022a3",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/helpdesk.ticket/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Code').item.json.write) }}",
+        "options": {}
+      },
+      "id": "a82cfe19-93b0-41e8-b877-55203b5dee02",
+      "name": "Dat priority va tag",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/helpdesk.ticket/message_post",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Code').item.json.note) }}",
+        "options": {}
+      },
+      "id": "b3775b59-2a54-412f-abad-8e970d42e349",
+      "name": "Ghi log note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "de46ab82-e97f-4482-819a-49aa382576c7",
+              "leftValue": "={{ $('Code').item.json.urgent }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "483cae62-4e10-4717-a98c-76c42acb1ffb",
+      "name": "Muc do cao?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_NHOM_VAO_DAY",
+        "text": "={{ $('Code').item.json.telegram }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f977eb0c-23e6-4fe8-a7f5-21724ce0eb99",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1700,
+        -100
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Doc ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc ticket": {
+      "main": [
+        [
+          {
+            "node": "CSKH ao (AI Agent)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CSKH ao (AI Agent)": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "CSKH ao (AI Agent)",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Dat priority va tag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dat priority va tag": {
+      "main": [
+        [
+          {
+            "node": "Ghi log note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ghi log note": {
+      "main": [
+        [
+          {
+            "node": "Muc do cao?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Muc do cao?": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "CSKH ao (AI Agent)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
