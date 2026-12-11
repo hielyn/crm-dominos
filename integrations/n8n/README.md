@@ -6,15 +6,15 @@ Dùng **n8n Cloud bản dùng thử** (miễn phí 14 ngày, có URL công khai 
 |---|---|---|
 | Odoo JSON-2 | **Header Auth** | Name `Authorization`, Value `bearer <API key Odoo>` |
 | Telegram Dominos | **Telegram API** | bot token lấy từ @BotFather |
-| Gemini miễn phí | **Google Gemini (PaLM) API** | API key lấy ở aistudio.google.com › Get API key (free tier, không cần thẻ) |
+| Groq | **Groq API** | API key lấy ở console.groq.com › API Keys (miễn phí, không cần thẻ; đăng nhập bằng Gmail cá nhân) |
 API key Odoo: tạo ở avatar › My Preferences › Account Security. Key có quyền của user tạo ra nó, nên log note ghi tên người đó.
 
 ## Các workflow
 | File hướng dẫn | Workflow | Mục đề |
 |---|---|---|
 | [B5_chuc_mung_won.md](B5_chuc_mung_won.md), file import [B5_chuc_mung_won.workflow.json](B5_chuc_mung_won.workflow.json) | Odoo Won → đọc tên qua JSON-2 → Telegram → log note | A7e, A7f, B5 bước 4 |
-| [B10_cskh_ao.md](B10_cskh_ao.md), file import [B10_cskh_ao.workflow.json](B10_cskh_ao.workflow.json) | Ticket mới → Gemini phân loại, soạn trả lời → Odoo + Telegram | B10 |
-| [B10_giam_sat.md](B10_giam_sat.md) | 8:00 hằng ngày: kiểm tra ticket trễ, tính chỉ số → Telegram | B10 |
+| [B10_cskh_ao.md](B10_cskh_ao.md), file import [B10_cskh_ao.workflow.json](B10_cskh_ao.workflow.json) | Ticket mới → AI (Groq) phân loại, soạn trả lời → Odoo + Telegram | B10 |
+| [B10_giam_sat.md](B10_giam_sat.md), file import [B10_giam_sat.workflow.json](B10_giam_sat.workflow.json) | 8:00 hằng ngày: kiểm tra ticket trễ, tính chỉ số → Telegram | B10 |
 
 ## Quy tắc chung
 - Mọi lời gọi Odoo: node **HTTP Request**, Method `POST`, URL `https://uit-crm-dominos.odoo.com/json/2/<model>/<method>`, Authentication › Generic › Header Auth › `Odoo JSON-2`, Body Content Type `JSON`, Specify Body `Using JSON`.

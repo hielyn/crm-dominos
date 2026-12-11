@@ -58,12 +58,14 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
-        "options": {}
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.3
+        }
       },
       "id": "9510308c-9421-484d-b345-d3d0afc0bb82",
-      "name": "Google Gemini Chat Model",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
         400,
@@ -86,7 +88,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "// id tag lấy từ database ngày 11/12 (helpdesk.tag): khớp 5 tag đã tạo\nconst TAG_IDS = { 'Giao trễ': 1, 'Sai món': 2, 'Chất lượng món': 3, 'Thái độ nhân viên': 4, 'Góp ý': 5 };\nconst PRIORITY = { 'thấp': '0', 'trung bình': '1', 'cao': '2', 'khẩn cấp': '3' };\nconst ai = $json.output;\nconst ticket = $('Doc ticket').item.json;\nconst tag = TAG_IDS[ai.loai];\nconst esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst html = `<p><b>CSKH ảo đề xuất</b> (Gemini, cần nhân viên duyệt trước khi gửi khách)</p>\n<ul><li>Loại: ${esc(ai.loai)} | Mức độ: ${esc(ai.muc_do)} | Cảm xúc: ${esc(ai.cam_xuc)}</li>\n<li>Tóm tắt: ${esc(ai.tom_tat)}</li><li>Bước tiếp: ${esc(ai.de_xuat)}</li></ul>\n<p><b>Trả lời nháp:</b><br/>${esc(ai.tra_loi_nhap).replace(/\\n/g, '<br/>')}</p>`;\nreturn { json: {\n  write: { ids: [ticket.id], vals: Object.assign({ priority: PRIORITY[ai.muc_do] || '1' }, tag ? { tag_ids: [[4, tag]] } : {}) },\n  note: { ids: [ticket.id], body: html, body_is_html: true, message_type: 'comment', subtype_xmlid: 'mail.mt_note' },\n  urgent: ['cao', 'khẩn cấp'].includes(ai.muc_do),\n  telegram: `[CSKH ảo] Ticket \"${ticket.name}\" mức ${ai.muc_do}: ${ai.tom_tat}. Đề xuất: ${ai.de_xuat}`,\n} };"
+        "jsCode": "// id tag lấy từ database ngày 11/12 (helpdesk.tag): khớp 5 tag đã tạo\nconst TAG_IDS = { 'Giao trễ': 1, 'Sai món': 2, 'Chất lượng món': 3, 'Thái độ nhân viên': 4, 'Góp ý': 5 };\nconst PRIORITY = { 'thấp': '0', 'trung bình': '1', 'cao': '2', 'khẩn cấp': '3' };\nconst ai = $json.output;\nconst ticket = $('Doc ticket').item.json;\nconst tag = TAG_IDS[ai.loai];\nconst esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst html = `<p><b>CSKH ảo đề xuất</b> (AI Groq, cần nhân viên duyệt trước khi gửi khách)</p>\n<ul><li>Loại: ${esc(ai.loai)} | Mức độ: ${esc(ai.muc_do)} | Cảm xúc: ${esc(ai.cam_xuc)}</li>\n<li>Tóm tắt: ${esc(ai.tom_tat)}</li><li>Bước tiếp: ${esc(ai.de_xuat)}</li></ul>\n<p><b>Trả lời nháp:</b><br/>${esc(ai.tra_loi_nhap).replace(/\\n/g, '<br/>')}</p>`;\nreturn { json: {\n  write: { ids: [ticket.id], vals: Object.assign({ priority: PRIORITY[ai.muc_do] || '1' }, tag ? { tag_ids: [[4, tag]] } : {}) },\n  note: { ids: [ticket.id], body: html, body_is_html: true, message_type: 'comment', subtype_xmlid: 'mail.mt_note' },\n  urgent: ['cao', 'khẩn cấp'].includes(ai.muc_do),\n  telegram: `[CSKH ảo] Ticket \"${ticket.name}\" mức ${ai.muc_do}: ${ai.tom_tat}. Đề xuất: ${ai.de_xuat}`,\n} };"
       },
       "id": "d70e0a00-bc3b-4969-b100-5217c5f022a3",
       "name": "Code",
@@ -222,17 +224,6 @@
         ]
       ]
     },
-    "Google Gemini Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "CSKH ao (AI Agent)",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Structured Output Parser": {
       "ai_outputParser": [
         [
@@ -287,6 +278,17 @@
           }
         ],
         []
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "CSKH ao (AI Agent)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
       ]
     }
   },
