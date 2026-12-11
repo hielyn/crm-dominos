@@ -4,7 +4,7 @@
 ## Cấu hình (.env, không commit)
 | Biến | Giá trị |
 |---|---|
-| `DOMINOS_ODOO_URL` | `https://uit-crm-dominos-pizza.odoo.com` |
+| `DOMINOS_ODOO_URL` | `https://uit-crm-dominos.odoo.com` |
 | `DOMINOS_ODOO_API_KEY` | API key của user Odoo dùng cho tích hợp (cần quyền Sales, Contacts) |
 | `DOMINOS_ODOO_LEAD_WEBHOOK_URL` | URL rule On webhook, xem [integrations/odoo-rules](../../integrations/odoo-rules/README.md) |
 | `DOMINOS_ODOO_ORDER_TEAM` | `Online (Website/App)` |

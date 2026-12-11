@@ -1,6 +1,8 @@
 # B10 · Nhân viên ảo 2 "Giám sát chất lượng" (bản nhẹ)
-Chạy 8:00 mỗi ngày. Đọc ticket team CSKH, tìm việc bị bỏ quên, tính 4 chỉ số, gửi tổng hợp lên Telegram và nhắc người phụ trách. Gemini chỉ dùng để viết 2-3 câu nhận xét; thiếu thời gian thì bỏ node đó, workflow vẫn chạy.
+Chạy 8:00 mỗi ngày. Đọc ticket team **Chăm sóc khách hàng** (Customer Care, id 1), tìm việc bị bỏ quên, tính 4 chỉ số, gửi tổng hợp lên Telegram và nhắc người phụ trách. Mô hình AI (Groq) chỉ dùng để viết 2-3 câu nhận xét; thiếu thời gian thì bỏ node đó, workflow vẫn chạy.
 
+
+File import: [B10_giam_sat.workflow.json](B10_giam_sat.workflow.json) (9 node, không chứa key). Sau khi import: gán credential `Odoo JSON-2` cho 3 node HTTP Request, `Telegram Dominos` và chat ID cho node Telegram, `Groq` cho node `Groq Chat Model`; bấm **Publish** sau khi Save.
 ## Kiểm tra (việc X) và chỉ số (Y)
 | Loại | Nội dung |
 |---|---|
@@ -16,10 +18,10 @@ Chạy 8:00 mỗi ngày. Đọc ticket team CSKH, tìm việc bị bỏ quên, t
 | # | Node | Cấu hình |
 |---|---|---|
 | 1 | **Schedule Trigger** | mỗi ngày 8:00 (múi giờ workflow: Asia/Ho_Chi_Minh). Khi demo bấm Execute workflow |
-| 2 | **HTTP Request** "Lấy ticket" | `.../json/2/helpdesk.ticket/search_read`, body: `{"domain": [["team_id.name", "=", "CSKH"]], "fields": ["name", "create_date", "close_date", "user_id", "priority", "partner_id"], "limit": 500}` |
-| 3 | **HTTP Request** "Lấy tin gửi khách" | Settings › **Execute Once**; `.../json/2/mail.message/search_read`, body (Expression) bên dưới |
+| 2 | **HTTP Request** "Lấy ticket" | `.../json/2/helpdesk.ticket/search_read`, body: `{"domain": [["team_id", "=", 1]], "fields": ["name", "create_date", "close_date", "user_id", "priority", "partner_id"], "limit": 500}` |
+| 3 | **HTTP Request** "Lấy tin gửi khách" | Settings › **Execute Once** và **Always Output Data** (chưa có tin nào thì workflow vẫn chạy tiếp); `.../json/2/mail.message/search_read`, body (Expression) bên dưới |
 | 4 | **Code** "Tính chỉ số" (Run Once for All Items) | JS bên dưới |
-| 5 | **Basic LLM Chain** + Google Gemini Chat Model (tùy chọn) | Prompt: `Viết 2-3 câu nhận xét ngắn bằng tiếng Việt cho trưởng nhóm CSKH từ số liệu sau, nêu 1 việc cần làm ngay: {{ $json.summary }}` |
+| 5 | **Basic LLM Chain** `Nhan xet (AI)` + Groq Chat Model (tùy chọn) | Prompt: `Viết 2-3 câu nhận xét ngắn bằng tiếng Việt cho trưởng nhóm CSKH từ số liệu sau, nêu 1 việc cần làm ngay: {{ $json.summary }}` |
 | 6 | **Telegram** | Text: `{{ $('Tính chỉ số').item.json.summary }}` + xuống dòng + `{{ $json.text }}` (bỏ phần sau nếu không dùng node 5) |
 | 7 | **Split Out** field `late` → **HTTP Request** | nhắc từng ticket trễ: `.../json/2/helpdesk.ticket/activity_schedule`, body `{{ JSON.stringify({ ids: [$json.id], act_type_xmlid: 'mail.mail_activity_data_todo', summary: 'Giám sát: phản hồi khách ngay', user_id: $json.user_id || undefined }) }}` |
 
@@ -39,6 +41,7 @@ const now = Date.now();
 const tickets = $('Lấy ticket').all().map(i => i.json);
 const firstReply = {};
 for (const m of $('Lấy tin gửi khách').all().map(i => i.json)) {
+  if (!m.res_id) continue; // Always Output Data trả 1 item rỗng khi chưa có tin nào
   const d = t(m.date);
   if (!firstReply[m.res_id] || d < firstReply[m.res_id]) firstReply[m.res_id] = d;
 }
@@ -64,7 +67,7 @@ const summary = [
 ].join('\n');
 return [{ json: { summary, late: late.map(x => ({ id: x.id, user_id: x.user_id ? x.user_id[0] : null })) } }];
 ```
-Tên field `close_date`, `priority`, `team_id`, cách lọc `subtype_id.internal`: kiểm tra ở `/doc` trước khi chạy (lộ trình mục 9). Nếu ticket đóng mà `close_date` trống, đổi điều kiện "đang mở" sang theo giai đoạn (`stage_id`).
+Đã kiểm tra trên database 11/12: ticket Solved có `close_date`; lọc `message_type = comment` + `subtype_id.internal = false` lấy đúng tin "Send message" gửi khách, bỏ qua log note.
 
 ## Minh chứng
 Để 1 ticket thử quá 4 giờ không trả lời (hoặc tạm đổi 4 giờ thành 1 phút khi demo, nhớ đổi lại), chạy workflow, chụp tin Telegram và activity nhắc việc trên ticket.

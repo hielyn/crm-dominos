@@ -67,7 +67,7 @@ if (-not $SkipClaudeMem) {
 # 4. API key Odoo Online cho MCP odoo-online
 if (-not $SkipOdooKey) {
     Write-Step 'API key Odoo Online'
-    Write-Host 'Lay key: https://uit-crm-dominos-pizza.odoo.com > avatar > Tuy chon cua toi > Bao mat > Create API Key'
+    Write-Host 'Lay key: https://uit-crm-dominos.odoo.com > avatar > Tuy chon cua toi > Bao mat > Create API Key'
     $s = Read-Host 'Dan API key (ky tu se an, Enter de bo qua)' -AsSecureString
     $k = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s))
     if ([string]::IsNullOrWhiteSpace($k)) {

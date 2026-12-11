@@ -1,7 +1,7 @@
 # LỘ TRÌNH ODOO EDUCATION (cloud 20.0+e) - từng thành viên - hạn nộp 13/12/2026
 Chốt 09/12: dùng Odoo Education, cả nhóm chung một database, mỗi người một user (email trường). Căn cứ: 2 file đề của thầy (phần nhóm, phần cá nhân). Việc còn chờ xác nhận ở mục 9.
 
-**Nhóm 03** · Database: `https://uit-crm-dominos-pizza.odoo.com` (đã tạo bằng `?edu`)
+**Nhóm 03** · Database: `https://uit-crm-dominos.odoo.com` (đã tạo bằng `?edu`)
 | MSSV | Họ tên | Vai trò |
 |---|---|---|
 | 24520944 | Trần Hoàng Ngọc Lan | B - dữ liệu và phân tích |
@@ -42,7 +42,7 @@ Chốt 09/12: dùng Odoo Education, cả nhóm chung một database, mỗi ngư�
 ## 4. A - Hà Yến Linh, 24520954 (hệ thống và tích hợp)
 | Ngày | Việc | Mục đề |
 |---|---|---|
-| 09/12 | Database `uit-crm-dominos-pizza` đã tạo bằng `?edu`. Còn lại: cài app tối thiểu: CRM, Sales, Invoicing, Contacts, Calendar, Employees, Helpdesk, Studio, Dashboards; cài Tiếng Việt; mời Lan, Ái Linh và thầy (thầy: Administration); cấp quyền Administration cho Ái Linh (làm A1, A2) và Lan (import); ghi URL vào file thành viên, gửi thầy ngay | mục 1-2 đề |
+| 09/12 | Database `uit-crm-dominos` đã tạo bằng `?edu`. Còn lại: cài app tối thiểu: CRM, Sales, Invoicing, Contacts, Calendar, Employees, Helpdesk, Studio, Dashboards; cài Tiếng Việt; mời Lan, Ái Linh và thầy (thầy: Administration); cấp quyền Administration cho Ái Linh (làm A1, A2) và Lan (import); ghi URL vào file thành viên, gửi thầy ngay | mục 1-2 đề |
 | 10/12 | **ĐÃ LÀM model** "Phản hồi khách hàng" (`integrations/b7_phan_hoi/`). Studio: model mới cho B7: ≥5 field tự tạo, ≥1 Many2one đến Liên hệ hoặc Lead, có form và list. **B7:** viết ≥1 script ngoài gọi JSON-2 ghi dữ liệu vào model đó (hoặc 1 rule Execute Code); mô tả trigger, điều kiện, hành động; mã nguồn vào phụ lục | A6a, B7 |
 | 11/12 | Studio › Reports: mẫu in PDF **mới** (không sửa mẫu có sẵn) có logo, bảng dữ liệu, dòng tổng, in thử | A6b, B8a |
 | 11/12 | **5 automation rule** trên Lead/Opportunity, mỗi rule gắn 1 pain point B1: ≥4 loại trigger (≥1 theo thời gian, ≥1 Stage is set to), ≥4 loại hành động, ≥1 rule nhiều hành động, rule nào cũng có domain, không Execute Code, tên không kết thúc bằng MSSV. Làm rule theo thời gian **sớm nhất** vì có thể trễ vài giờ mới chạy (C cần chụp cho B9). Thêm rule **On webhook** (form WordPress) và rule **Send Webhook Notification** khi sang Won (gửi `name`, `partner_id`, `expected_revenue`, `create_uid` sang n8n) | A7, B9 |
@@ -80,7 +80,7 @@ C1 hồ sơ: avatar, múi giờ, Email Signature có họ tên; 3 công ty (emai
 **Trước hạn (A9):** cơ hội thứ 4 ở C2 còn mở phải có activity kế tiếp, Expected Revenue > 0, Expected Closing từ 14/12/2026, Salesperson và sales team; không để activity nào quá hạn quá 7 ngày (Mark Done hoặc dời hạn).
 
 ## 8. B10 - AI agent cho chức năng phản hồi khách hàng
-Thầy khuyến khích làm AI agent (dùng Claude, ChatGPT...), ví dụ một nhân viên ảo chuyên vài skill, một nhân viên ảo chuyên kiểm tra việc và chỉ số. Nhóm dùng ý này cho B10, làm trên Helpdesk, chạy bằng Gemini bản miễn phí.
+Thầy khuyến khích làm AI agent (dùng Claude, ChatGPT...), ví dụ một nhân viên ảo chuyên vài skill, một nhân viên ảo chuyên kiểm tra việc và chỉ số. Nhóm dùng ý này cho B10, làm trên Helpdesk, chạy bằng Groq bản miễn phí.
 
 **Pain point (C đưa vào B1):** phản hồi và khiếu nại của khách (giao trễ, sai món, pizza nguội, thái độ nhân viên) xử lý chậm và không đồng đều. KPI đề xuất (số "trước" là ước tính, ghi rõ giả định): thời gian phản hồi đầu tiên từ ~24 giờ xuống ≤1 giờ; tỷ lệ ticket giải quyết trong 24 giờ từ ~50% lên ≥85%; số ticket quá hạn chưa ai nhắc từ ~10/tuần về 0.
 **Chốt 09/12: B10 làm trên Helpdesk**, không làm trên model B7 (tách khỏi B7, có sẵn số liệu KPI của Helpdesk, dùng lại hướng dẫn n8n đã viết).
@@ -98,16 +98,16 @@ Thầy khuyến khích làm AI agent (dùng Claude, ChatGPT...), ví dụ một 
 - Kết quả: tin tổng hợp gửi nhóm Telegram; tạo activity nhắc người phụ trách từng ticket vi phạm.
 
 **Cách dựng miễn phí, gọn nhất (A làm; dùng lại n8n Cloud bản thử và Telegram của B5; không cần Execute Code, không tốn tiền):**
-- **Mô hình AI: Gemini API bản miễn phí (free tier)**, lấy key tại `aistudio.google.com` › Get API key, không cần thẻ. Gói Gemini của trường là ứng dụng chat, không có API; key phải lấy ở AI Studio. Thử đăng nhập AI Studio bằng email trường; nếu trường chặn thì dùng Gmail cá nhân (chỉ để lấy key, không phải user Odoo nên không phạm quy định). Free tier có giới hạn số lượt mỗi phút và mỗi ngày, dư cho demo; Google có thể dùng dữ liệu free tier để cải tiến sản phẩm, nên chỉ gửi dữ liệu khách hư cấu.
-- **n8n:** node AI Agent + node **Google Gemini Chat Model** (credential Google Gemini/PaLM API, dán key vào Credentials). Chọn một model Flash có trong danh sách free tier.
+- **Mô hình AI: Groq API miễn phí** (đổi 11/12), model `llama-3.3-70b-versatile`, key lấy ở `console.groq.com` › API Keys bằng Gmail cá nhân (chỉ để lấy key, không phải user Odoo nên không phạm quy định), không cần thẻ. Đã bỏ Gemini: key tạo bằng email trường bị 403 "The Gemini API free tier is not available for this project". Bản miễn phí có giới hạn số lượt, dư cho demo; chỉ gửi dữ liệu khách hư cấu.
+- **n8n:** node AI Agent + node **Groq Chat Model** (credential Groq API, dán key vào Credentials).
 
-1. Helpdesk: tạo team "CSKH" có email alias. Automation rule trên Helpdesk Ticket, trigger On create, domain Team = CSKH, hành động Send Webhook Notification (gửi `id`, `name`, `description`, `partner_id`). Ticket cá nhân C6 để ở team khác cho khỏi lẫn.
-2. **Workflow 1 (CSKH ảo, bắt buộc):** Webhook → AI Agent (Gemini) với system prompt mô tả 3 skill, trả về JSON {loai, muc_do, cam_xuc, tra_loi_nhap, de_xuat} → HTTP Request JSON-2 `helpdesk.ticket/write` (priority, tag) → HTTP Request `helpdesk.ticket/message_post` (log note) → Telegram nếu mức độ cao.
-3. **Workflow 2 (Giám sát, bản nhẹ):** Schedule Trigger 8:00 → HTTP Request `helpdesk.ticket/search_read` → node Code đếm ticket trễ và tính 4 chỉ số → Gemini viết 2-3 câu nhận xét → Telegram. Thiếu thời gian thì bỏ bước Gemini, chỉ gửi số liệu; tạo activity nhắc việc là phần cộng thêm.
+1. Helpdesk: B10 dùng team "Chăm sóc khách hàng" (Customer Care, alias `customer-care`; đổi 11/12). Automation rule trên Helpdesk Ticket, trigger On create, domain Team = Chăm sóc khách hàng, hành động Send Webhook Notification (gửi `id`, `name`, `description`, `partner_id`). Ticket cá nhân C6 để ở team **CSKH** cho khỏi lẫn.
+2. **Workflow 1 (CSKH ảo, bắt buộc):** Webhook → AI Agent (Groq) với system prompt mô tả 3 skill, trả về JSON {loai, muc_do, cam_xuc, tra_loi_nhap, de_xuat} → HTTP Request JSON-2 `helpdesk.ticket/write` (priority, tag) → HTTP Request `helpdesk.ticket/message_post` (log note) → Telegram nếu mức độ cao.
+3. **Workflow 2 (Giám sát, bản nhẹ):** Schedule Trigger 8:00 → HTTP Request `helpdesk.ticket/search_read` → node Code đếm ticket trễ và tính 4 chỉ số → AI (Groq) viết 2-3 câu nhận xét → Telegram. Thiếu thời gian thì bỏ bước AI, chỉ gửi số liệu; tạo activity nhắc việc là phần cộng thêm.
 4. Trước khi làm, kiểm tra các mục ở mục 9, phần "Khi làm B10".
 
 **Minh chứng:** tạo 2 ticket thử (1 khiếu nại gay gắt, 1 góp ý nhẹ), chụp log note, tag, Priority và tin Telegram; chụp 1 lần chạy workflow 2. Demo trong video ở phần B10.
-**Bảo mật:** Gemini API key, Odoo API key, bot token để trong Credentials của n8n; che trong ảnh, video, báo cáo.
+**Bảo mật:** Groq API key, Odoo API key, bot token để trong Credentials của n8n; che trong ảnh, video, báo cáo.
 **Phân công:** A dựng 2 workflow (12/12); C viết B10, KPI trước và sau, trình bày B10 trong video; Lan lấy số liệu Helpdesk cho KPI.
 
 ## 9. Cần xác nhận
@@ -116,7 +116,7 @@ Thầy khuyến khích làm AI agent (dùng Claude, ChatGPT...), ví dụ một 
 - Mẫu `Mau_Bao_Cao_Do_An_CRM.docx` và `Nhom03_ThanhVien.xlsx` tải từ LMS.
 
 **Khi làm B10 (12/12)**
-- Đăng nhập AI Studio bằng email trường có được không; không được thì dùng Gmail cá nhân để lấy Gemini API key.
-- Mở `https://uit-crm-dominos-pizza.odoo.com/doc` (bật Developer mode), đối chiếu tên field và method của `helpdesk.ticket`: `priority` (giá trị cho phép), `tag_ids`, `team_id`, `user_id`, `stage_id`, `partner_id`, `description`; kiểm tra `message_post` và `activity_schedule` gọi được qua JSON-2.
+- ~~Đăng nhập AI Studio bằng email trường~~: đã thử 11/12, Gemini free tier bị chặn (403) → dùng Groq.
+- Mở `https://uit-crm-dominos.odoo.com/doc` (bật Developer mode), đối chiếu tên field và method của `helpdesk.ticket`: `priority` (giá trị cho phép), `tag_ids`, `team_id`, `user_id`, `stage_id`, `partner_id`, `description`; kiểm tra `message_post` và `activity_schedule` gọi được qua JSON-2.
 - Automation rule trên Helpdesk Ticket có hành động Send Webhook Notification không.
-- Database có app AI của Odoo không (Apps, tìm "AI"). Nếu có và miễn phí thì có thể làm agent ngay trong Odoo; không thì giữ cách n8n + Gemini.
+- Database có app AI của Odoo không (Apps, tìm "AI"). Nếu có và miễn phí thì có thể làm agent ngay trong Odoo; không thì giữ cách n8n + Groq.

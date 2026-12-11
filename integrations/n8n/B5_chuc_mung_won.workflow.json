@@ -18,7 +18,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://uit-crm-dominos-pizza.odoo.com/json/2/crm.lead/read",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/crm.lead/read",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -49,7 +49,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://uit-crm-dominos-pizza.odoo.com/json/2/crm.lead/message_post",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/crm.lead/message_post",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,

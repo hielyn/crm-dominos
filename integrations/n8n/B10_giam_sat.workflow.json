@@ -1,0 +1,249 @@
+{
+  "name": "B10 Giam sat",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "375f0764-db0d-41b8-8d1c-82776e139e70",
+      "name": "Moi ngay 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/helpdesk.ticket/search_read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domain: [[\"team_id\", \"=\", 1]], fields: [\"name\", \"create_date\", \"close_date\", \"user_id\", \"priority\", \"partner_id\"], limit: 500 }) }}",
+        "options": {}
+      },
+      "id": "5193cb41-f9bd-47b6-b47f-c6c9b15813ec",
+      "name": "Lấy ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/mail.message/search_read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domain: [[\"model\", \"=\", \"helpdesk.ticket\"], [\"message_type\", \"=\", \"comment\"], [\"subtype_id.internal\", \"=\", false], [\"res_id\", \"in\", $('Lấy ticket').all().map(i => i.json.id)]], fields: [\"res_id\", \"date\"] }) }}",
+        "options": {}
+      },
+      "id": "46c09527-b7eb-4851-b01e-789cc583317f",
+      "name": "Lấy tin gửi khách",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const H = 3600 * 1000;\nconst t = (s) => new Date(String(s).replace(' ', 'T') + 'Z').getTime(); // Odoo trả giờ UTC\nconst now = Date.now();\nconst tickets = $('Lấy ticket').all().map(i => i.json);\nconst firstReply = {};\nfor (const m of $('Lấy tin gửi khách').all().map(i => i.json)) {\n  if (!m.res_id) continue; // Always Output Data trả 1 item rỗng khi chưa có tin nào\n  const d = t(m.date);\n  if (!firstReply[m.res_id] || d < firstReply[m.res_id]) firstReply[m.res_id] = d;\n}\nconst open = tickets.filter(x => !x.close_date);\nconst late = open.filter(x => !firstReply[x.id] && now - t(x.create_date) > 4 * H);\nconst unassignedHigh = open.filter(x => Number(x.priority) >= 2 && !x.user_id);\nconst byPartner = {};\nfor (const x of tickets) if (x.partner_id && now - t(x.create_date) < 30 * 24 * H) {\n  byPartner[x.partner_id[1]] = (byPartner[x.partner_id[1]] || 0) + 1;\n}\nconst repeat = Object.entries(byPartner).filter(([, n]) => n >= 2).map(([name]) => name);\nconst replied = tickets.filter(x => firstReply[x.id]);\nconst avgFirst = replied.length ? replied.reduce((s, x) => s + (firstReply[x.id] - t(x.create_date)), 0) / replied.length / H : 0;\nconst closed24 = tickets.filter(x => x.close_date && t(x.close_date) - t(x.create_date) <= 24 * H).length;\nconst highShare = tickets.length ? tickets.filter(x => Number(x.priority) >= 2).length / tickets.length : 0;\nconst pct = (v) => (v * 100).toFixed(0) + '%';\nconst summary = [\n  `[Giám sát CSKH] ${new Date().toLocaleDateString('vi-VN')}: ${tickets.length} ticket, ${open.length} đang mở`,\n  `Phản hồi đầu tiên TB: ${avgFirst.toFixed(1)} giờ | Đóng trong 24h: ${pct(tickets.length ? closed24 / tickets.length : 0)} | Mức cao: ${pct(highShare)}`,\n  `Trễ >4h chưa trả lời: ${late.length}${late.length ? ' (' + late.map(x => x.name).join('; ') + ')' : ''}`,\n  `Ưu tiên cao chưa giao người: ${unassignedHigh.length}`,\n  `Khách phản ánh ≥2 lần/30 ngày: ${repeat.length ? repeat.join(', ') : 'không có'}`,\n].join('\\n');\nreturn [{ json: { summary, late: late.map(x => ({ id: x.id, user_id: x.user_id ? x.user_id[0] : null })) } }];"
+      },
+      "id": "dd96d05d-5b5f-4c47-801d-a59ef5f19d86",
+      "name": "Tính chỉ số",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Viết 2-3 câu nhận xét ngắn bằng tiếng Việt cho trưởng nhóm CSKH từ số liệu sau, nêu 1 việc cần làm ngay: {{ $json.summary }}"
+      },
+      "id": "81f96f82-1a36-48a4-858f-440974e6614d",
+      "name": "Nhan xet (AI)",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "ee3d3860-2491-4c1d-9a38-cb4893ac91c7",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_NHOM_VAO_DAY",
+        "text": "={{ $('Tính chỉ số').item.json.summary }}\n\n{{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e1fa8f63-e104-4d19-b1cd-6e8d2d0f7e90",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1160,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "late",
+        "options": {}
+      },
+      "id": "6e3c0f53-7535-4879-86bb-85bbd3301061",
+      "name": "Tach ticket tre",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        880,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://uit-crm-dominos.odoo.com/json/2/helpdesk.ticket/activity_schedule",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ids: [$json.id], act_type_xmlid: 'mail.mail_activity_data_todo', summary: 'Giám sát: phản hồi khách ngay', user_id: $json.user_id || undefined }) }}",
+        "options": {}
+      },
+      "id": "25521f70-8759-40e6-a88d-921cffeed914",
+      "name": "Nhac nguoi phu trach",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Moi ngay 8:00": {
+      "main": [
+        [
+          {
+            "node": "Lấy ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy ticket": {
+      "main": [
+        [
+          {
+            "node": "Lấy tin gửi khách",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy tin gửi khách": {
+      "main": [
+        [
+          {
+            "node": "Tính chỉ số",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tính chỉ số": {
+      "main": [
+        [
+          {
+            "node": "Nhan xet (AI)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tach ticket tre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tach ticket tre": {
+      "main": [
+        [
+          {
+            "node": "Nhac nguoi phu trach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Nhan xet (AI)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhan xet (AI)": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "pinData": {}
+}

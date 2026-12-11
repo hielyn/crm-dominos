@@ -1,6 +1,6 @@
 name: CRM Dominos - Odoo Education
 values:
   - key: base_url
-    value: 'https://uit-crm-dominos-pizza.odoo.com'
+    value: 'https://uit-crm-dominos.odoo.com'
   - key: api_key
     value: ''
