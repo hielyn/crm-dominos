@@ -1,37 +1,50 @@
 # B10 · Nhân viên ảo 1 "CSKH ảo" (Gemini miễn phí)
 Khi có ticket mới ở Helpdesk team **CSKH**: Gemini đọc phản hồi của khách, phân loại (skill A), soạn trả lời nháp (skill B), đề xuất bước tiếp (skill C). Kết quả ghi vào Odoo dưới dạng **log note** + Priority + tag; ca nặng báo Telegram. Agent không tự gửi cho khách: nhân viên đọc, sửa rồi tự bấm Send message.
 
-## Chuẩn bị trên Odoo
-1. Helpdesk › Configuration › Teams: tạo team **CSKH** (email alias `cskh@...`).
-2. Helpdesk › Configuration › Tags: tạo 5 tag **Giao trễ, Sai món, Chất lượng món, Thái độ nhân viên, Góp ý**; ghi lại id từng tag (Developer mode, mở tag, xem `id=` trên URL) để điền vào node Code.
-3. Automation rule:
+File import: [B10_cskh_ao.workflow.json](B10_cskh_ao.workflow.json) (10 node, không chứa key; system prompt lấy từ [prompt_cskh_ao.md](prompt_cskh_ao.md)).
+
+## Đã có trên database (kiểm tra 11/12)
+- Team **CSKH** id 2, alias `cskh@uit-crm-dominos.odoo.com`.
+- 5 tag: Giao trễ = 1, Sai món = 2, Chất lượng món = 3, Thái độ nhân viên = 4, Góp ý = 5 (đã điền sẵn vào node Code).
+- `priority` nhận `0` Low, `1` Medium, `2` High, `3` Urgent; `tag_ids` many2many; `description` là HTML.
+- Automation rule có hành động **Send Webhook Notification**.
+
+## Bước 1 · Import workflow vào n8n
+1. n8n › Create workflow › menu ⋯ › **Import from File** › chọn `B10_cskh_ao.workflow.json`.
+2. Gán credential (giống B5): 3 node HTTP Request (`Doc ticket`, `Dat priority va tag`, `Ghi log note`) chọn **Odoo JSON-2**; node `Telegram` chọn **Telegram Dominos** và thay `DAN_CHAT_ID_NHOM_VAO_DAY` bằng chat ID nhóm của B5; node `Google Gemini Chat Model` tạo credential **Gemini miễn phí** (dán API key lấy ở aistudio.google.com › Get API key).
+3. Mở node `Google Gemini Chat Model`, chọn lại một model **Flash** có trong danh sách (file để sẵn `gemini-2.5-flash`; danh sách không có thì chọn Flash mới nhất).
+4. Save, bật **Active**, mở node Webhook và copy **Production URL**.
+
+## Bước 2 · Automation rule trên Odoo
 | Mục | Giá trị |
 |---|---|
 | Name | CSKH ảo: gửi ticket mới sang n8n |
 | Model | Helpdesk Ticket |
 | Trigger | On create |
-| Apply on (domain) | Team = CSKH |
-| Action | Send Webhook Notification; URL = Production URL của workflow này; Fields: `name`, `description`, `partner_id`, `team_id` |
-Rule này trên Helpdesk, không tính vào 5 rule Lead của A7 và không ảnh hưởng A7. Ticket cá nhân C6 để ở team Customer Care nên không bị agent xử lý.
+| Apply on (domain) | Helpdesk Team = CSKH |
+| Action | Send Webhook Notification; URL = Production URL ở bước 1; Fields: `name`, `team_id` |
+Webhook Odoo gửi Many2one dạng id (bài học B5), nên workflow tự đọc lại ticket bằng node `Doc ticket` (`helpdesk.ticket/read`); rule chỉ cần gửi `_id` (luôn có) và vài field để dễ xem trong execution.
+Rule này trên Helpdesk, không tính vào 5 rule Lead của A7. Ticket cá nhân C6 để ở team Customer Care nên không bị agent xử lý; ticket B2 có sẵn (id 1) tạo trước rule nên cũng không bị xử lý.
 
-## Workflow n8n "B10 CSKH ao"
+## Workflow n8n "B10 CSKH ao" (để đối chiếu khi import lỗi)
 | # | Node | Cấu hình |
 |---|---|---|
 | 1 | **Webhook** | POST, path `dominos-cskh-ao` |
-| 2 | **AI Agent** | Source for Prompt: Define below; Prompt (User Message) bên dưới; System Message: nội dung file [prompt_cskh_ao.md](prompt_cskh_ao.md); bật **Require Specific Output Format** |
-| 2a | ↳ Chat Model: **Google Gemini Chat Model** | Credential `Gemini miễn phí`; chọn một model Flash có trong free tier |
-| 2b | ↳ Output Parser: **Structured Output Parser** | JSON Example bên dưới |
-| 3 | **Code** (Run Once for Each Item) | đoạn JS bên dưới: đổi kết quả thành dữ liệu Odoo |
-| 4 | **HTTP Request** | `.../json/2/helpdesk.ticket/write`, body `{{ JSON.stringify($json.write) }}` |
-| 5 | **HTTP Request** | `.../json/2/helpdesk.ticket/message_post`, body `{{ JSON.stringify($('Code').item.json.note) }}` |
-| 6 | **IF** | `{{ $('Code').item.json.urgent }}` is true |
-| 7 | **Telegram** (nhánh true) | Text: `{{ $('Code').item.json.telegram }}` |
+| 2 | **HTTP Request** `Doc ticket` | `.../json/2/helpdesk.ticket/read`, body `{{ JSON.stringify({ ids: [ $json.body._id ], fields: ['name', 'description', 'partner_id'] }) }}` |
+| 3 | **AI Agent** `CSKH ao (AI Agent)` | Source for Prompt: Define below; Prompt bên dưới; System Message: nội dung [prompt_cskh_ao.md](prompt_cskh_ao.md); bật **Require Specific Output Format** |
+| 3a | ↳ Chat Model: **Google Gemini Chat Model** | credential `Gemini miễn phí`, model Flash |
+| 3b | ↳ Output Parser: **Structured Output Parser** | JSON Example bên dưới |
+| 4 | **Code** (Run Once for Each Item) | JS bên dưới |
+| 5 | **HTTP Request** `Dat priority va tag` | `.../json/2/helpdesk.ticket/write`, body `{{ JSON.stringify($('Code').item.json.write) }}` |
+| 6 | **HTTP Request** `Ghi log note` | `.../json/2/helpdesk.ticket/message_post`, body `{{ JSON.stringify($('Code').item.json.note) }}` |
+| 7 | **IF** `Muc do cao?` | `{{ $('Code').item.json.urgent }}` is true |
+| 8 | **Telegram** (nhánh true) | Text: `{{ $('Code').item.json.telegram }}` |
 
 Prompt (User Message) của node AI Agent:
 ```
-Ticket: {{ $json.body.name }}
-Khách hàng: {{ $json.body.partner_id ? $json.body.partner_id[1] : 'chưa rõ' }}
-Nội dung phản hồi: {{ ($json.body.description || '').replace(/<[^>]+>/g, ' ').trim() }}
+Ticket: {{ $json.name }}
+Khách hàng: {{ $json.partner_id ? $json.partner_id[1] : 'chưa rõ' }}
+Nội dung phản hồi: {{ ($json.description || '').replace(/<[^>]+>/g, ' ').trim() }}
 ```
 JSON Example cho Structured Output Parser:
 ```json
@@ -44,30 +57,11 @@ JSON Example cho Structured Output Parser:
   "de_xuat": "Gọi lại trong 1 giờ, tặng voucher 50.000đ cho đơn sau"
 }
 ```
-Node Code (sửa `TAG_IDS` theo id thật trên Odoo):
-```javascript
-const TAG_IDS = { 'Giao trễ': 1, 'Sai món': 2, 'Chất lượng món': 3, 'Thái độ nhân viên': 4, 'Góp ý': 5 };
-const PRIORITY = { 'thấp': '0', 'trung bình': '1', 'cao': '2', 'khẩn cấp': '3' };
-const ai = $json.output;
-const ticket = $('Webhook').item.json.body;
-const id = ticket._id;
-const tag = TAG_IDS[ai.loai];
-const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const html = `<p><b>CSKH ảo đề xuất</b> (Gemini, cần nhân viên duyệt trước khi gửi khách)</p>
-<ul><li>Loại: ${esc(ai.loai)} | Mức độ: ${esc(ai.muc_do)} | Cảm xúc: ${esc(ai.cam_xuc)}</li>
-<li>Tóm tắt: ${esc(ai.tom_tat)}</li><li>Bước tiếp: ${esc(ai.de_xuat)}</li></ul>
-<p><b>Trả lời nháp:</b><br/>${esc(ai.tra_loi_nhap).replace(/\n/g, '<br/>')}</p>`;
-return {
-  write: { ids: [id], vals: Object.assign({ priority: PRIORITY[ai.muc_do] || '1' }, tag ? { tag_ids: [[4, tag]] } : {}) },
-  note: { ids: [id], body: html, message_type: 'comment', subtype_xmlid: 'mail.mt_note' },
-  urgent: ['cao', 'khẩn cấp'].includes(ai.muc_do),
-  telegram: `[CSKH ảo] Ticket "${ticket.name}" mức ${ai.muc_do}: ${ai.tom_tat}. Đề xuất: ${ai.de_xuat}`,
-};
-```
-Giá trị `priority` của ticket (`0`-`3`) và field `tag_ids`: kiểm tra lại ở `/doc` trước khi chạy (lộ trình mục 9).
+Node Code: xem trong file import. Điểm chính: `TAG_IDS` theo id ở trên; log note gửi kèm `body_is_html: true`, thiếu cờ này Odoo hiện nguyên thẻ `<p>` trong chatter.
 
 ## Kiểm tra và minh chứng
-Tạo 2 ticket ở team CSKH (dữ liệu hư cấu, gợi ý lấy từ `data/tickets.csv`):
+Tạo 2 ticket ở team CSKH (dữ liệu hư cấu, gợi ý lấy từ `data/tickets.csv`), điền Customer và Description:
 - "Pizza giao trễ 50 phút, bánh nguội - lần thứ 2 trong tháng" → mong đợi: Giao trễ, mức cao, Telegram báo.
 - "Nhân viên giao hàng rất lịch sự, góp ý thêm tương ớt" → mong đợi: Góp ý, mức thấp, không báo Telegram.
-Chụp: rule, workflow, execution, log note trên ticket, Priority và tag, tin Telegram.
+Chụp: rule, workflow, execution, log note trên ticket, Priority và tag, tin Telegram. Che URL webhook, chat ID, key.
+Chạy ổn rồi: n8n ⋯ › Download, ghi đè file `B10_cskh_ao.workflow.json` này (mở ra kiểm tra không có key trước khi commit).
