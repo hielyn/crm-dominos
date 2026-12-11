@@ -6,7 +6,7 @@
  * Requires PHP: 7.4
  *
  * Cấu hình bằng biến môi trường (docker-compose.yml đọc từ .env, không ghi key vào mã):
- *   DOMINOS_ODOO_URL               https://uit-crm-dominos-pizza.odoo.com
+ *   DOMINOS_ODOO_URL               https://uit-crm-dominos.odoo.com
  *   DOMINOS_ODOO_API_KEY           API key của user Odoo dùng cho tích hợp
  *   DOMINOS_ODOO_LEAD_WEBHOOK_URL  URL của rule On webhook (integrations/odoo-rules)
  *   DOMINOS_ODOO_ORDER_TEAM        tên sales team cho đơn web, mặc định "Online (Website/App)"

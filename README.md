@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Database | https://uit-crm-dominos-pizza.odoo.com (tạo bằng `?edu`) |
+| Database | https://uit-crm-dominos.odoo.com (tạo bằng `?edu`) |
 | Lộ trình, phân công | [docs/LO_TRINH.md](docs/LO_TRINH.md) |
 | Đề xuất cấu hình A1, A2 | [docs/CAU_HINH_A1_A2.md](docs/CAU_HINH_A1_A2.md) |
 | Nhật ký | [docs/LOG.md](docs/LOG.md) |

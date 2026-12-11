@@ -5,7 +5,7 @@ body là JSON chứa tham số đặt tên của method (ví dụ {"domain": [..
 Với method trên bản ghi (write, action_confirm, message_post...) truyền "ids": [...].
 
 Cấu hình qua biến môi trường hoặc file .env ở gốc repo (KHÔNG commit .env):
-  ODOO_URL      ví dụ https://uit-crm-dominos-pizza.odoo.com
+  ODOO_URL      ví dụ https://uit-crm-dominos.odoo.com
   ODOO_API_KEY  tạo ở avatar > My Preferences > Account Security > New API Key
   ODOO_DB       (tùy chọn) chỉ cần khi máy chủ có nhiều database
 """

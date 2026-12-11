@@ -1,7 +1,7 @@
 # LỘ TRÌNH ODOO EDUCATION (cloud 20.0+e) - từng thành viên - hạn nộp 13/12/2026
 Chốt 09/12: dùng Odoo Education, cả nhóm chung một database, mỗi người một user (email trường). Căn cứ: 2 file đề của thầy (phần nhóm, phần cá nhân). Việc còn chờ xác nhận ở mục 9.
 
-**Nhóm 03** · Database: `https://uit-crm-dominos-pizza.odoo.com` (đã tạo bằng `?edu`)
+**Nhóm 03** · Database: `https://uit-crm-dominos.odoo.com` (đã tạo bằng `?edu`)
 | MSSV | Họ tên | Vai trò |
 |---|---|---|
 | 24520944 | Trần Hoàng Ngọc Lan | B - dữ liệu và phân tích |
@@ -42,7 +42,7 @@ Chốt 09/12: dùng Odoo Education, cả nhóm chung một database, mỗi ngư�
 ## 4. A - Hà Yến Linh, 24520954 (hệ thống và tích hợp)
 | Ngày | Việc | Mục đề |
 |---|---|---|
-| 09/12 | Database `uit-crm-dominos-pizza` đã tạo bằng `?edu`. Còn lại: cài app tối thiểu: CRM, Sales, Invoicing, Contacts, Calendar, Employees, Helpdesk, Studio, Dashboards; cài Tiếng Việt; mời Lan, Ái Linh và thầy (thầy: Administration); cấp quyền Administration cho Ái Linh (làm A1, A2) và Lan (import); ghi URL vào file thành viên, gửi thầy ngay | mục 1-2 đề |
+| 09/12 | Database `uit-crm-dominos` đã tạo bằng `?edu`. Còn lại: cài app tối thiểu: CRM, Sales, Invoicing, Contacts, Calendar, Employees, Helpdesk, Studio, Dashboards; cài Tiếng Việt; mời Lan, Ái Linh và thầy (thầy: Administration); cấp quyền Administration cho Ái Linh (làm A1, A2) và Lan (import); ghi URL vào file thành viên, gửi thầy ngay | mục 1-2 đề |
 | 10/12 | **ĐÃ LÀM model** "Phản hồi khách hàng" (`integrations/b7_phan_hoi/`). Studio: model mới cho B7: ≥5 field tự tạo, ≥1 Many2one đến Liên hệ hoặc Lead, có form và list. **B7:** viết ≥1 script ngoài gọi JSON-2 ghi dữ liệu vào model đó (hoặc 1 rule Execute Code); mô tả trigger, điều kiện, hành động; mã nguồn vào phụ lục | A6a, B7 |
 | 11/12 | Studio › Reports: mẫu in PDF **mới** (không sửa mẫu có sẵn) có logo, bảng dữ liệu, dòng tổng, in thử | A6b, B8a |
 | 11/12 | **5 automation rule** trên Lead/Opportunity, mỗi rule gắn 1 pain point B1: ≥4 loại trigger (≥1 theo thời gian, ≥1 Stage is set to), ≥4 loại hành động, ≥1 rule nhiều hành động, rule nào cũng có domain, không Execute Code, tên không kết thúc bằng MSSV. Làm rule theo thời gian **sớm nhất** vì có thể trễ vài giờ mới chạy (C cần chụp cho B9). Thêm rule **On webhook** (form WordPress) và rule **Send Webhook Notification** khi sang Won (gửi `name`, `partner_id`, `expected_revenue`, `create_uid` sang n8n) | A7, B9 |
@@ -117,6 +117,6 @@ Thầy khuyến khích làm AI agent (dùng Claude, ChatGPT...), ví dụ một 
 
 **Khi làm B10 (12/12)**
 - Đăng nhập AI Studio bằng email trường có được không; không được thì dùng Gmail cá nhân để lấy Gemini API key.
-- Mở `https://uit-crm-dominos-pizza.odoo.com/doc` (bật Developer mode), đối chiếu tên field và method của `helpdesk.ticket`: `priority` (giá trị cho phép), `tag_ids`, `team_id`, `user_id`, `stage_id`, `partner_id`, `description`; kiểm tra `message_post` và `activity_schedule` gọi được qua JSON-2.
+- Mở `https://uit-crm-dominos.odoo.com/doc` (bật Developer mode), đối chiếu tên field và method của `helpdesk.ticket`: `priority` (giá trị cho phép), `tag_ids`, `team_id`, `user_id`, `stage_id`, `partner_id`, `description`; kiểm tra `message_post` và `activity_schedule` gọi được qua JSON-2.
 - Automation rule trên Helpdesk Ticket có hành động Send Webhook Notification không.
 - Database có app AI của Odoo không (Apps, tìm "AI"). Nếu có và miễn phí thì có thể làm agent ngay trong Odoo; không thì giữ cách n8n + Gemini.
