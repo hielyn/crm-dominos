@@ -55,7 +55,23 @@ Nguồn thiết kế: `docs/LO_TRINH.md` mục 8, `integrations/n8n/B10_cskh_ao.
 
 Ghi chú: log note của ticket #5 còn ghi nguồn "Gemini" do chạy lúc workflow đang chuyển sang Groq. Khi chụp minh chứng nên tạo thêm một ticket khiếu nại mới để log note ghi "AI Groq" thống nhất.
 
-[Chèn hình theo thứ tự: Hình [x]. Rule "CSKH ảo: gửi ticket mới sang n8n" (che URL webhook); Hình [x]. Workflow 1 trên n8n và một lần chạy thành công; Hình [x]. Ticket #5: Priority High, thẻ Giao trễ, log note CSKH ảo; Hình [x]. Ticket #6: thẻ Góp ý, log note; Hình [x]. Tin Telegram báo ticket mức cao (che chat ID); Hình [x]. Workflow 2 và tin tổng hợp Giám sát trên Telegram.]
+![Hình 10.1](../screenshots/B10_Nhom03/H10-01_rule_CSKH_ao_gui_n8n.jpg)
+**Hình 10.1.** Rule "CSKH ảo: gửi ticket mới sang n8n" trên Odoo (phần tác vụ webhook thu gọn, không lộ URL)
+
+[CHƯA CÓ ẢNH: Yến Linh chụp workflow 1 trên n8n và một lần chạy thành công, lưu tên `H10-02_n8n_workflow_1.jpg`]
+**Hình 10.2.** Workflow 1 "CSKH ảo" trên n8n và một lần chạy thành công
+
+![Hình 10.3](../screenshots/B10_Nhom03/H10-04_phieu_00005_giao_tre_log_note.jpg)
+**Hình 10.3.** Phiếu #00005: mức ưu tiên cao, thẻ Giao trễ, log note "CSKH ảo đề xuất"
+
+![Hình 10.4](../screenshots/B10_Nhom03/H10-05_phieu_00006_gop_y_log_note.jpg)
+**Hình 10.4.** Phiếu #00006: thẻ Góp ý, log note "CSKH ảo đề xuất"
+
+[CHƯA CÓ ẢNH: Yến Linh chụp tin Telegram báo phiếu mức cao (che chat ID), lưu tên `H10-06_telegram_canh_bao.jpg`]
+**Hình 10.5.** Tin Telegram báo phiếu mức cao (đã che chat ID)
+
+[CHƯA CÓ ẢNH: Yến Linh chụp workflow 2 và tin tổng hợp Giám sát trên Telegram, lưu tên `H10-07_n8n_workflow_2_giam_sat.jpg`]
+**Hình 10.6.** Workflow 2 "Giám sát" và tin tổng hợp trên Telegram
 
 ### 10.3. Giá trị mang lại
 

@@ -78,7 +78,7 @@ Ghi chú:
 ![Hình 9.8](../screenshots/B9_Nhom03/H9-08_R4_thoa_Le_Quy_Don.jpg)
 **Hình 9.8.** R4 thỏa: cơ hội Lê Quý Đôn (ngày đóng 17/12) có hoạt động "Chốt cơ hội trước ngày tiệc"
 
-[CHƯA CÓ ẢNH: Ái Linh tự chụp cơ hội Đặng Khánh Thảo (thấy URL và tên user), lưu tên `H9-09_R4_khong_thoa_Dang_Khanh_Thao.jpg`]
+![Hình 9.9](../screenshots/B9_Nhom03/H9-09_R4_khong_thoa_Dang_Khanh_Thao.jpg)
 **Hình 9.9.** R4 không thỏa: cơ hội "Đặt tiệc họp nhóm bạn - Đặng Khánh Thảo" đã Thắng, không có hoạt động "Chốt cơ hội trước ngày tiệc"
 
 ![Hình 9.10](../screenshots/B9_Nhom03/H9-10_R5_thoa_Phu_Gia.jpg)
