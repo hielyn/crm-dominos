@@ -56,13 +56,13 @@ Nguồn thiết kế: `docs/LO_TRINH.md` mục 8, `integrations/n8n/B10_cskh_ao.
 Ghi chú: log note của ticket #5 còn ghi nguồn "Gemini" do chạy lúc workflow đang chuyển sang Groq. Khi chụp minh chứng nên tạo thêm một ticket khiếu nại mới để log note ghi "AI Groq" thống nhất.
 
 ![Hình 10.1](../screenshots/B10_Nhom03/H10-01_rule_CSKH_ao_gui_n8n.jpg)
-**Hình 10.1.** Rule "CSKH ảo: gửi ticket mới sang n8n" trên Odoo (phần tác vụ webhook thu gọn, không lộ URL)
+**Hình 10.1.** Rule "CSKH ảo: gửi ticket mới sang n8n" trên Odoo (tác vụ webhook thu gọn, không hiện URL)
 
 [CHƯA CÓ ẢNH: Yến Linh chụp workflow 1 trên n8n và một lần chạy thành công, lưu tên `H10-02_n8n_workflow_1.jpg`]
 **Hình 10.2.** Workflow 1 "CSKH ảo" trên n8n và một lần chạy thành công
 
 ![Hình 10.3](../screenshots/B10_Nhom03/H10-04_phieu_00005_giao_tre_log_note.jpg)
-**Hình 10.3.** Phiếu #00005: mức ưu tiên cao, thẻ Giao trễ, log note "CSKH ảo đề xuất"
+**Hình 10.3.** Phiếu #00005: mức ưu tiên cao, thẻ Giao trễ, log note "CSKH ảo đề xuất" lúc 16:08 (tiêu đề log note ghi Gemini, khác với Groq ở phiếu #00006)
 
 ![Hình 10.4](../screenshots/B10_Nhom03/H10-05_phieu_00006_gop_y_log_note.jpg)
 **Hình 10.4.** Phiếu #00006: thẻ Góp ý, log note "CSKH ảo đề xuất"
